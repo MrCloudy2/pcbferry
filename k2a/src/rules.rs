@@ -76,6 +76,15 @@ impl Writer<'_> {
     }
 }
 
+/// KiCad's DRC passes a gap that misses its rule by up to 0.0005 mm (its DRC epsilon); Altium
+/// has no such margin, and flagged video's 0.1995 mm gaps against 0.2 mm by the dozen
+const DRC_EPSILON: Nm = 500;
+
+/// A clearance as Altium checks it, KiCad's less its DRC epsilon
+fn gap(g: Nm) -> String {
+    mil((g - DRC_EPSILON).max(0))
+}
+
 /// A name inside a query's quotes
 fn quote(name: &str) -> String {
     name.replace('\'', "''")
@@ -205,8 +214,8 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
                 "All",
                 prio,
                 |p| {
-                    p.set("GAP", mil(z.clearance))
-                        .set("GENERICCLEARANCE", mil(z.clearance));
+                    p.set("GAP", gap(z.clearance))
+                        .set("GENERICCLEARANCE", gap(z.clearance));
                 },
             );
             prio += 1;
@@ -221,15 +230,15 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
                 "All",
                 prio,
                 |p| {
-                    p.set("GAP", mil(g)).set("GENERICCLEARANCE", mil(g));
+                    p.set("GAP", gap(g)).set("GENERICCLEARANCE", gap(g));
                 },
             );
             prio += 1;
         }
     }
     w.rule(kind::CLEARANCE, "Clearance", "All", "All", prio, |p| {
-        p.set("GAP", mil(base_clear))
-            .set("GENERICCLEARANCE", mil(base_clear));
+        p.set("GAP", gap(base_clear))
+            .set("GENERICCLEARANCE", gap(base_clear));
     });
 
     // Track width: preferred from the class, the minimum from the board, the maximum what is used.
@@ -344,7 +353,7 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
             "All",
             1,
             |p| {
-                p.set("GAP", mil(g)).bool("ALLOWSTACKEDMICROVIAS", false);
+                p.set("GAP", gap(g)).bool("ALLOWSTACKEDMICROVIAS", false);
             },
         );
     }
@@ -370,7 +379,7 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
             "All",
             1,
             |p| {
-                p.set("GAP", mil(g)).set("GENERICCLEARANCE", mil(g));
+                p.set("GAP", gap(g)).set("GENERICCLEARANCE", gap(g));
             },
         );
     }
@@ -595,7 +604,8 @@ mod tests {
             (*id, c["SCOPE1EXPRESSION"].as_str(), c["PRIORITY"].as_str()),
             (0, "InNetClass('pwr')", "1")
         );
-        assert_eq!(c["GAP"], "11.811mil");
+        // KiCad's 0.3 mm less its 0.0005 mm DRC epsilon
+        assert_eq!(c["GAP"], "11.7913mil");
         let (_, c) = find("Clearance");
         assert_eq!(
             (
@@ -603,14 +613,14 @@ mod tests {
                 c["PRIORITY"].as_str(),
                 c["GAP"].as_str()
             ),
-            ("All", "2", "7.874mil")
+            ("All", "2", "7.8543mil")
         );
         let (id, w) = find("Width_pwr");
         assert_eq!(
             (*id, w["PREFEREDWIDTH"].as_str(), w["MINLIMIT"].as_str()),
             (2, "19.685mil", "5.9055mil")
         );
-        assert_eq!(find("HoleToHoleClearance").1["GAP"], "9.8425mil");
+        assert_eq!(find("HoleToHoleClearance").1["GAP"], "9.8228mil");
         // The class lists its nets
         let c = String::from_utf8_lossy(&doc.storages["Classes6"].data).into_owned();
         assert!(
