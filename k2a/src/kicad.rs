@@ -149,6 +149,9 @@ pub struct Pad {
     pub primitives: Vec<Drawing>,
     /// Custom pads: the anchor is round (else rectangular)
     pub anchor_circle: bool,
+    /// Thermal spokes, in degrees from the pad's own axes: KiCad's default is 45 for round pads
+    /// (and custom pads with a round anchor), 90 for the rest
+    pub spoke_angle: f64,
 }
 
 impl Pad {
@@ -578,6 +581,10 @@ fn pad(e: &Sexpr, place: &Placement, nets: &mut Nets) -> Option<Pad> {
         }
     }
     let anchor_circle = e.child("options").and_then(|o| o.arg_text("anchor", 0)) == Some("circle");
+    let round = shape == PadShape::Circle || (shape == PadShape::Custom && anchor_circle);
+    let spoke_angle =
+        e.arg_num("thermal_bridge_angle", 0)
+            .unwrap_or(if round { 45.0 } else { 90.0 });
     Some(Pad {
         number,
         kind,
@@ -595,6 +602,7 @@ fn pad(e: &Sexpr, place: &Placement, nets: &mut Nets) -> Option<Pad> {
         paste_margin: e.arg_num("solder_paste_margin", 0).map(mm),
         primitives,
         anchor_circle,
+        spoke_angle,
     })
 }
 

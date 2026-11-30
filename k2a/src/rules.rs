@@ -101,6 +101,60 @@ fn scope_polygon(name: &str) -> String {
     format!("IsPolygon And (Name = '{}')", quote(name))
 }
 
+/// Whether KiCad runs a pad's thermal spokes diagonally: Altium's relief has only two angles,
+/// along the pad's axes ("90 Angle") or across them ("45 Angle")
+fn diagonal(p: &crate::kicad::Pad) -> bool {
+    let a = p.spoke_angle.rem_euclid(90.0);
+    (22.5..67.5).contains(&a)
+}
+
+/// The pads of a zone's net on its layers that KiCad joins with diagonal spokes, as a query, or
+/// None when there are none. A part whose every such pad is diagonal is named whole, else its
+/// pads one by one
+fn diagonal_pads(b: &Board, z: &crate::kicad::Zone) -> Option<String> {
+    use std::collections::BTreeMap;
+    // designator -> pad name -> (pads, diagonal pads)
+    let mut parts: BTreeMap<&str, BTreeMap<&str, (usize, usize)>> = BTreeMap::new();
+    for fp in &b.footprints {
+        if fp.reference.is_empty() {
+            continue;
+        }
+        for p in &fp.pads {
+            if p.net != z.net || !z.layers.iter().any(|l| p.on(l)) {
+                continue;
+            }
+            let e = parts
+                .entry(&fp.reference)
+                .or_default()
+                .entry(&p.number)
+                .or_default();
+            e.0 += 1;
+            e.1 += diagonal(p) as usize;
+        }
+    }
+    let mut terms = Vec::new();
+    for (part, pads) in &parts {
+        let diag: Vec<&str> = pads
+            .iter()
+            .filter(|(_, &(n, d))| 2 * d >= n && d > 0)
+            .map(|(name, _)| *name)
+            .collect();
+        if diag.is_empty() {
+            continue;
+        }
+        if diag.len() == pads.len() {
+            terms.push(format!("InComponent('{}')", quote(part)));
+        } else {
+            // A pad's Name in a query is "designator-number", though the pad shows the number
+            terms.extend(
+                diag.iter()
+                    .map(|n| format!("(Name = '{}')", quote(&format!("{part}-{n}")))),
+            );
+        }
+    }
+    (!terms.is_empty()).then(|| format!("IsPad And ({})", terms.join(" Or ")))
+}
+
 /// Sizes the board actually uses, so maximum limits never flag what is already there
 struct Used {
     min_track: Nm,
@@ -472,14 +526,34 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
         }
         for name in polygons.get(zi).into_iter().flatten() {
             let poly = scope_polygon(name);
-            let relief = |p: &mut Props| {
-                p.set("CONNECTSTYLE", "Relief")
-                    .set("RELIEFCONDUCTORWIDTH", mil(z.thermal_bridge));
-                p.set("AIRGAPWIDTH", mil(z.thermal_gap))
-                    .num("RELIEFENTRIES", 4)
-                    .set("POLYGONRELIEFANGLE", "90 Angle");
+            let relief_at = |angle: &'static str| {
+                move |p: &mut Props| {
+                    p.set("CONNECTSTYLE", "Relief")
+                        .set("RELIEFCONDUCTORWIDTH", mil(z.thermal_bridge));
+                    p.set("AIRGAPWIDTH", mil(z.thermal_gap))
+                        .num("RELIEFENTRIES", 4)
+                        .set("POLYGONRELIEFANGLE", angle);
+                }
             };
+            let relief = relief_at("90 Angle");
             let rule_name = format!("PolygonConnect_{name}");
+            // Pads KiCad joins with diagonal spokes (round pads, by default), ahead of the
+            // zone's own rule: spokes along the axes of a fine-pitch grid run into the
+            // neighbouring pads and Altium leaves the pad cut off (jetson's J18)
+            let diag = diagonal_pads(b, z);
+            let diagonal_rule = |w: &mut Writer, prio: &mut usize| {
+                if let Some(scope) = &diag {
+                    w.rule(
+                        kind::POLYGON_CONNECT,
+                        &format!("{rule_name}_45"),
+                        scope,
+                        &poly,
+                        *prio,
+                        relief_at("45 Angle"),
+                    );
+                    *prio += 1;
+                }
+            };
             match z.connect.as_str() {
                 "solid" => w.rule(
                     kind::POLYGON_CONNECT,
@@ -510,6 +584,7 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
                         direct,
                     );
                     prio += 1;
+                    diagonal_rule(&mut w, &mut prio);
                     w.rule(
                         kind::POLYGON_CONNECT,
                         &rule_name,
@@ -519,14 +594,17 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
                         relief,
                     );
                 }
-                _ => w.rule(
-                    kind::POLYGON_CONNECT,
-                    &rule_name,
-                    "IsPad",
-                    &poly,
-                    prio,
-                    relief,
-                ),
+                _ => {
+                    diagonal_rule(&mut w, &mut prio);
+                    w.rule(
+                        kind::POLYGON_CONNECT,
+                        &rule_name,
+                        "IsPad",
+                        &poly,
+                        prio,
+                        relief,
+                    )
+                }
             }
             prio += 1;
         }
@@ -708,5 +786,69 @@ mod tests {
             s("IsPad", "IsPolygon And (Name = 'Polygon 1')", "4", "Relief")
         );
         assert_eq!(get("PolygonConnect").2, "5");
+    }
+
+    /// Round pads get KiCad's 45 degree spokes, the others stay along the pad's axes
+    #[test]
+    fn diagonal_spokes_where_kicad_has_them() {
+        let pad = |n: &str, shape: &str, net: &str, extra: &str| {
+            format!(
+                r#"(pad "{n}" smd {shape} (at 0 0) (size 0.64 0.64) (layers "F.Cu") (net {net}){extra})"#
+            )
+        };
+        let fp = |r: &str, pads: &[String]| {
+            format!(
+                r#"(footprint "x" (layer "F.Cu") (at 0 0) (property "Reference" "{r}" (at 0 0) (layer "F.SilkS")) {})"#,
+                pads.join(" ")
+            )
+        };
+        let src = format!(
+            r#"(kicad_pcb (version 20240108) (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
+                (net 0 "") (net 1 "A") (net 2 "B")
+                {} {} {} {}
+                (zone (net 1) (net_name "A") (layer "F.Cu") (connect_pads (clearance 0.1))
+                  (fill yes (thermal_gap 0.5) (thermal_bridge_width 0.5))
+                  (polygon (pts (xy 0 0) (xy 9 0) (xy 9 9)))))"#,
+            // every pad of U1 on A is round: the part is named whole
+            fp(
+                "U1",
+                &[
+                    pad("1", "circle", "1 \"A\"", ""),
+                    pad("2", "rect", "2 \"B\"", "")
+                ]
+            ),
+            // U2 mixes them, and its pad 3 asks for 90 degrees
+            fp(
+                "U2",
+                &[
+                    pad("1", "circle", "1 \"A\"", ""),
+                    pad("2", "rect", "1 \"A\"", ""),
+                    pad("3", "circle", "1 \"A\"", " (thermal_bridge_angle 90)"),
+                    pad("4", "rect", "1 \"A\"", " (thermal_bridge_angle 45)"),
+                ]
+            ),
+            // nothing round on A
+            fp("U3", &[pad("1", "roundrect", "1 \"A\"", "")]),
+            fp("U4", &[pad("1", "circle", "2 \"B\"", "")]),
+        );
+        let b = crate::kicad::read(&src).unwrap();
+        let mut doc = Doc::default();
+        write(&mut doc, &b, None, &[vec!["Polygon 0".to_string()]]);
+        let r = rules(&doc);
+        let get = |name: &str| {
+            r.iter()
+                .find(|(_, kv)| kv["NAME"] == name)
+                .map(|(_, kv)| kv.clone())
+        };
+        let diag = get("PolygonConnect_Polygon 0_45").unwrap();
+        assert_eq!(
+            diag["SCOPE1EXPRESSION"],
+            "IsPad And (InComponent('U1') Or (Name = 'U2-1') Or (Name = 'U2-4'))"
+        );
+        assert_eq!(diag["POLYGONRELIEFANGLE"], "45 Angle");
+        assert_eq!(diag["RELIEFCONDUCTORWIDTH"], "19.685mil");
+        let zone = get("PolygonConnect_Polygon 0").unwrap();
+        assert_eq!(zone["POLYGONRELIEFANGLE"], "90 Angle");
+        assert!(diag["PRIORITY"] < zone["PRIORITY"]);
     }
 }
