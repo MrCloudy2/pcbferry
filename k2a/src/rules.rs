@@ -76,8 +76,20 @@ impl Writer<'_> {
     }
 }
 
+/// A name inside a query's quotes
+fn quote(name: &str) -> String {
+    name.replace('\'', "''")
+}
+
 fn scope_class(name: &str) -> String {
-    format!("InNetClass('{}')", name.replace('\'', "''"))
+    format!("InNetClass('{}')", quote(name))
+}
+
+/// The polygon itself, as a Polygon Connect rule's second scope must name it. InNamedPolygon
+/// matches only the copper a polygon has poured, so a connect rule scoped with it never reaches
+/// the pour being built and Altium falls back to the board-wide rule
+fn scope_polygon(name: &str) -> String {
+    format!("IsPolygon And (Name = '{}')", quote(name))
 }
 
 /// Sizes the board actually uses, so maximum limits never flag what is already there
@@ -177,26 +189,9 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
         .and_then(|d| d.clearance)
         .or(pr.rules.min_clearance)
         .unwrap_or(200_000);
-    for (i, c) in classes.iter().enumerate() {
-        if let Some(g) = c.clearance {
-            w.rule(
-                kind::CLEARANCE,
-                &format!("Clearance_{}", c.name),
-                &scope_class(&c.name),
-                "All",
-                i + 1,
-                |p| {
-                    p.set("GAP", mil(g)).set("GENERICCLEARANCE", mil(g));
-                },
-            );
-        }
-    }
-    w.rule(kind::CLEARANCE, "Clearance", "All", "All", last, |p| {
-        p.set("GAP", mil(base_clear))
-            .set("GENERICCLEARANCE", mil(base_clear));
-    });
-
-    // Polygon clearance where a zone asks for more than the board does
+    // Polygon clearance where a zone asks for more than the board does. These come first: Altium
+    // takes only the first rule that matches a pair, and a class rule or the board-wide one
+    // ahead of them would leave the pour at the smaller gap
     let mut prio = 1;
     for (zi, z) in b.zones.iter().enumerate() {
         if z.keepout || z.clearance <= base_clear {
@@ -206,7 +201,7 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
             w.rule(
                 kind::CLEARANCE,
                 &format!("Clearance_{name}"),
-                &format!("InNamedPolygon('{name}')"),
+                &format!("InNamedPolygon('{}')", quote(name)),
                 "All",
                 prio,
                 |p| {
@@ -217,6 +212,25 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
             prio += 1;
         }
     }
+    for c in &classes {
+        if let Some(g) = c.clearance {
+            w.rule(
+                kind::CLEARANCE,
+                &format!("Clearance_{}", c.name),
+                &scope_class(&c.name),
+                "All",
+                prio,
+                |p| {
+                    p.set("GAP", mil(g)).set("GENERICCLEARANCE", mil(g));
+                },
+            );
+            prio += 1;
+        }
+    }
+    w.rule(kind::CLEARANCE, "Clearance", "All", "All", prio, |p| {
+        p.set("GAP", mil(base_clear))
+            .set("GENERICCLEARANCE", mil(base_clear));
+    });
 
     // Track width: preferred from the class, the minimum from the board, the maximum what is used.
     // Altium takes a minimum of 0 as no limit at all (its DRC report shows Min=99999mil), so
@@ -426,35 +440,83 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
         },
     );
 
-    // How pads join polygons: each zone as KiCad set it
-    let mut prio = 1;
+    // How copper joins polygons. The first scope is the pad or via, the second the polygon.
+    // KiCad joins vias to a zone solidly whatever the zone says about pads
+    let direct = |p: &mut Props| {
+        p.set("CONNECTSTYLE", "Direct");
+    };
+    w.rule(
+        kind::POLYGON_CONNECT,
+        "PolygonConnect_Vias",
+        "IsVia",
+        "IsPolygon",
+        1,
+        direct,
+    );
+    // Then pads, each zone as KiCad set it
+    let mut prio = 2;
     for (zi, z) in b.zones.iter().enumerate() {
         if z.keepout {
             continue;
         }
         for name in polygons.get(zi).into_iter().flatten() {
-            w.rule(
-                kind::POLYGON_CONNECT,
-                &format!("PolygonConnect_{name}"),
-                &format!("InNamedPolygon('{name}')"),
-                "All",
-                prio,
-                |p| match z.connect.as_str() {
-                    "solid" => {
-                        p.set("CONNECTSTYLE", "Direct");
-                    }
-                    "none" => {
+            let poly = scope_polygon(name);
+            let relief = |p: &mut Props| {
+                p.set("CONNECTSTYLE", "Relief")
+                    .set("RELIEFCONDUCTORWIDTH", mil(z.thermal_bridge));
+                p.set("AIRGAPWIDTH", mil(z.thermal_gap))
+                    .num("RELIEFENTRIES", 4)
+                    .set("POLYGONRELIEFANGLE", "90 Angle");
+            };
+            let rule_name = format!("PolygonConnect_{name}");
+            match z.connect.as_str() {
+                "solid" => w.rule(
+                    kind::POLYGON_CONNECT,
+                    &rule_name,
+                    "All",
+                    &poly,
+                    prio,
+                    direct,
+                ),
+                "none" => w.rule(
+                    kind::POLYGON_CONNECT,
+                    &rule_name,
+                    "IsPad",
+                    &poly,
+                    prio,
+                    |p| {
                         p.set("CONNECTSTYLE", "NoConnect");
-                    }
-                    _ => {
-                        p.set("CONNECTSTYLE", "Relief")
-                            .set("RELIEFCONDUCTORWIDTH", mil(z.thermal_bridge));
-                        p.set("AIRGAPWIDTH", mil(z.thermal_gap))
-                            .num("RELIEFENTRIES", 4)
-                            .set("POLYGONRELIEFANGLE", "90 Angle");
-                    }
-                },
-            );
+                    },
+                ),
+                "thru_hole_only" => {
+                    // Surface pads solid, through-hole pads with thermals
+                    w.rule(
+                        kind::POLYGON_CONNECT,
+                        &format!("{rule_name}_SMD"),
+                        "IsPad And (HoleSize = 0)",
+                        &poly,
+                        prio,
+                        direct,
+                    );
+                    prio += 1;
+                    w.rule(
+                        kind::POLYGON_CONNECT,
+                        &rule_name,
+                        "IsPad",
+                        &poly,
+                        prio,
+                        relief,
+                    );
+                }
+                _ => w.rule(
+                    kind::POLYGON_CONNECT,
+                    &rule_name,
+                    "IsPad",
+                    &poly,
+                    prio,
+                    relief,
+                ),
+            }
             prio += 1;
         }
     }
@@ -553,5 +615,86 @@ mod tests {
             c.contains("|NAME=pwr|KIND=0") && c.contains("|M0=+5V|") && !c.contains("SIG"),
             "{c}"
         );
+    }
+
+    #[test]
+    fn zone_rules_reach_their_polygons() {
+        let zone = |connect: &str, clearance| crate::kicad::Zone {
+            net: 1,
+            layers: vec!["F.Cu".into()],
+            outline: Vec::new(),
+            keepout: false,
+            no_vias: false,
+            no_tracks: false,
+            no_pour: false,
+            no_pads: false,
+            no_footprints: false,
+            priority: 0,
+            clearance,
+            connect: connect.into(),
+            thermal_gap: 250_000,
+            thermal_bridge: 300_000,
+            min_thickness: 250_000,
+            fills: Vec::new(),
+        };
+        let b = Board {
+            nets: vec!["".into(), "GND".into()],
+            zones: vec![zone("solid", 500_000), zone("thru_hole_only", 0)],
+            ..Default::default()
+        };
+        let p = crate::project::parse(
+            r#"{"net_settings": {"classes": [{"name": "Default", "clearance": 0.2},
+                                             {"name": "pwr", "clearance": 0.3}],
+                                 "netclass_patterns": [{"netclass": "pwr", "pattern": "GND"}]}}"#,
+        )
+        .unwrap();
+        let mut doc = Doc::default();
+        let polys = vec![vec!["Polygon 0".to_string()], vec!["Polygon 1".to_string()]];
+        write(&mut doc, &b, Some(&p), &polys);
+        let r = rules(&doc);
+        let get = |name: &str| {
+            let kv = &r
+                .iter()
+                .find(|(_, kv)| kv["NAME"] == name)
+                .unwrap_or_else(|| panic!("{name}"))
+                .1;
+            (
+                kv["SCOPE1EXPRESSION"].clone(),
+                kv["SCOPE2EXPRESSION"].clone(),
+                kv["PRIORITY"].clone(),
+                kv.get("CONNECTSTYLE").cloned().unwrap_or_default(),
+            )
+        };
+        let s = |a: &str, b: &str, p: &str, c: &str| (a.into(), b.into(), p.into(), c.into());
+        // The zone's own clearance ahead of the class and the board
+        assert_eq!(
+            get("Clearance_Polygon 0"),
+            s("InNamedPolygon('Polygon 0')", "All", "1", "")
+        );
+        assert_eq!(get("Clearance_pwr").2, "2");
+        assert_eq!(get("Clearance").2, "3");
+        // Vias always solid; pads by the zone, named as the polygon itself
+        assert_eq!(
+            get("PolygonConnect_Vias"),
+            s("IsVia", "IsPolygon", "1", "Direct")
+        );
+        assert_eq!(
+            get("PolygonConnect_Polygon 0"),
+            s("All", "IsPolygon And (Name = 'Polygon 0')", "2", "Direct")
+        );
+        assert_eq!(
+            get("PolygonConnect_Polygon 1_SMD"),
+            s(
+                "IsPad And (HoleSize = 0)",
+                "IsPolygon And (Name = 'Polygon 1')",
+                "3",
+                "Direct"
+            )
+        );
+        assert_eq!(
+            get("PolygonConnect_Polygon 1"),
+            s("IsPad", "IsPolygon And (Name = 'Polygon 1')", "4", "Relief")
+        );
+        assert_eq!(get("PolygonConnect").2, "5");
     }
 }
