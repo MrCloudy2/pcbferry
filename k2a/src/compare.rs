@@ -422,6 +422,43 @@ pub fn compare(orig: &Board, back: &Board) -> Comparison {
     for t in orig.tracks.iter().filter(|t| tiny(t.start, t.end)) {
         expect.push((t.layer.clone(), mv(t.start), mv(t.end)));
     }
+    // A via that comes back with lands removed: pcbferry's importer joins each track or arc of
+    // its net that ends on the land with a stub to the via's centre (Altium connects anywhere on
+    // the land, KiCad only at the centre once the land may go)
+    {
+        let index = crate::vias::Index::new(orig);
+        // track and arc ends by 1 mm cell: layer, point, width, net
+        type End<'b> = (&'b str, Pt, Nm, usize);
+        let mut ends: HashMap<(i64, i64), Vec<End>> = HashMap::new();
+        let cell = |p: Pt| (p.x.div_euclid(1_000_000), p.y.div_euclid(1_000_000));
+        let pieces = orig
+            .tracks
+            .iter()
+            .map(|t| (&t.layer, t.start, t.end, t.width, t.net))
+            .chain(
+                orig.arcs
+                    .iter()
+                    .map(|a| (&a.layer, a.start, a.end, a.width, a.net)),
+            );
+        for (layer, a, b, w, n) in pieces {
+            for p in [a, b] {
+                ends.entry(cell(p)).or_default().push((layer, p, w, n));
+            }
+        }
+        for v in orig.vias.iter().filter(|v| !index.removed(v).is_empty()) {
+            let (cx, cy) = cell(v.at);
+            for dx in -1..=1 {
+                for dy in -1..=1 {
+                    for &(layer, p, w, n) in ends.get(&(cx + dx, cy + dy)).into_iter().flatten() {
+                        let d = ((p.x - v.at.x) as f64).hypot((p.y - v.at.y) as f64);
+                        if n == v.net && p != v.at && d <= (v.size / 2 + w / 2) as f64 {
+                            expect.push((layer.to_string(), mv(p), mv(v.at)));
+                        }
+                    }
+                }
+            }
+        }
+    }
     let expected = |q: &crate::kicad::Track| {
         tiny(q.start, q.end)
             || expect.iter().any(|(l, u, v)| {
