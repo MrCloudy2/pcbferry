@@ -14,6 +14,7 @@ pub mod rules;
 pub mod sch;
 pub mod sexpr;
 mod templates;
+pub mod vias;
 pub mod zones;
 
 use std::path::Path;

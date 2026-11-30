@@ -626,7 +626,8 @@ impl Ctx<'_> {
 }
 
 impl Ctx<'_> {
-    fn via(&mut self, v: &crate::kicad::Via) {
+    /// `removed`: the copper layers KiCad draws no pad on (`remove_unused_layers`)
+    fn via(&mut self, v: &crate::kicad::Via, removed: &[String]) {
         let (Some(top), Some(bot)) = (self.layer(&v.top.clone()), self.layer(&v.bottom.clone()))
         else {
             return;
@@ -654,6 +655,12 @@ impl Ctx<'_> {
             .u8(74, 0); // simple: one diameter on every layer
         for k in 0..32 {
             Patch(&mut b).i32(75 + 4 * k, units(v.size));
+        }
+        // a flag per copper layer, at 208 + the layer's V6 number, for a pad left out there
+        for l in removed {
+            if let Some(l) = self.layer(l) {
+                Patch(&mut b).u8(208 + l.v6 as usize, 1);
+            }
         }
         let mut r = Buf::default();
         r.u8(3).block(&b);
@@ -1293,8 +1300,9 @@ pub fn convert(
             c.push_arc3(l, a.start, a.mid, a.end, a.width, a.net, NONE16);
         }
     }
+    let index = crate::vias::Index::new(b);
     for v in &b.vias {
-        c.via(v);
+        c.via(v, &index.removed(v));
     }
     for d in &b.drawings {
         if d.layer != "Edge.Cuts" {

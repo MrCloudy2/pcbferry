@@ -98,6 +98,12 @@ pub struct Via {
     pub net: usize,
     pub tented_front: bool,
     pub tented_back: bool,
+    /// KiCad leaves out the via's pad on copper layers where nothing connects to it
+    pub remove_unused: bool,
+    /// ... except on its first and last layer
+    pub keep_end_layers: bool,
+    /// The inner layers a zone connects to it on, as KiCad saved them
+    pub zone_layers: Vec<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -857,6 +863,17 @@ pub fn read(source: &str) -> Result<Board, Box<dyn std::error::Error>> {
                     net: nets.of(e),
                     tented_front: tent.map(|t| t.has_atom("front")).unwrap_or(false),
                     tented_back: tent.map(|t| t.has_atom("back")).unwrap_or(false),
+                    remove_unused: e.flag("remove_unused_layers").unwrap_or(false),
+                    keep_end_layers: e.flag("keep_end_layers").unwrap_or(false),
+                    zone_layers: e
+                        .child("zone_layer_connections")
+                        .map(|c| {
+                            c.args()
+                                .iter()
+                                .filter_map(|v| v.text().map(String::from))
+                                .collect()
+                        })
+                        .unwrap_or_default(),
                 });
             }
             Some("footprint") | Some("module") => b.footprints.extend(footprint(e, &mut nets)),
