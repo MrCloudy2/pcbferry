@@ -553,17 +553,28 @@ impl Ctx<'_> {
             // pad's layer as the low half of its layer stack id (top 0x0001, mid n 0x00nn,
             // bottom 0xFFFF), a through-hole pad 0x000F with byte 116 = 3. AD26 reads an SMD
             // 0x0020 as a Mid-Layer 31 (adds it to the stack and drops the pad), and a
-            // through-hole 0x0001 as a pad on the top layer only, which no bottom track reaches
+            // through-hole 0x0001 as a pad on the top layer only, which no bottom track reaches.
+            // Bytes 114-117 are the layer's whole id: a paste or mask aperture is on
+            // 0x0103_0006..0x0103_000B (overlay, paste, mask), and written as bottom copper it
+            // became a pad with no net on the bottom layer, shorting the pad it sits on
             .u16(
                 114,
                 match layer {
                     _ if !smd => 0x000F,
                     2..=31 => layer as u16,
-                    32 | 34 | 36 | 38 => 0xFFFF,
+                    33..=38 => (layer - 33 + 6) as u16,
+                    32 => 0xFFFF,
                     _ => 1,
                 },
             )
-            .u8(116, if smd { 0 } else { 3 })
+            .u8(
+                116,
+                if !smd || (33..=38).contains(&layer) {
+                    3
+                } else {
+                    0
+                },
+            )
             // KiCad's importer reads byte 117 as a "from layer", but Altium Designer writes 1 here
             // on every pad (top, bottom and through-hole alike) and AD26 refuses the whole Pads6
             // storage ("Catastrophic failure") when it is anything else
