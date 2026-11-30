@@ -872,5 +872,87 @@ pub fn read(source: &str) -> Result<Board, Box<dyn std::error::Error>> {
         }
     }
     b.nets = nets.names;
+    join_unconnected_pads(&mut b);
     Ok(b)
+}
+
+/// Pads of one footprint with the same number are one pin (a thermal pad and the vias through
+/// it, say). KiCad lets them touch whatever their nets, and gives each unconnected one a net of
+/// its own, "unconnected-(U30C-DRAIN2-Pad52)_3"; Altium sees copper of different nets touching
+/// and reports a short. Such pads take the pin's one real net, or without one the first
+/// unconnected net among them
+fn join_unconnected_pads(b: &mut Board) {
+    let unconnected = |n: usize| {
+        b.nets
+            .get(n)
+            .is_some_and(|s| s.starts_with("unconnected-("))
+    };
+    let mut to: HashMap<usize, usize> = HashMap::new();
+    for fp in &b.footprints {
+        let mut pins: HashMap<&str, Vec<usize>> = HashMap::new();
+        for p in &fp.pads {
+            if !p.number.is_empty() && p.net != 0 {
+                pins.entry(p.number.as_str()).or_default().push(p.net);
+            }
+        }
+        for nets in pins.values() {
+            let real: Vec<usize> = nets.iter().copied().filter(|&n| !unconnected(n)).collect();
+            let target = match real.as_slice() {
+                [] => nets[0],
+                [r, rest @ ..] if rest.iter().all(|x| x == r) => *r,
+                _ => continue, // pads of one number on different real nets: left as they are
+            };
+            for &n in nets {
+                if n != target && unconnected(n) {
+                    to.insert(n, target);
+                }
+            }
+        }
+    }
+    if to.is_empty() {
+        return;
+    }
+    let map = |n: &mut usize| {
+        if let Some(&t) = to.get(n) {
+            *n = t;
+        }
+    };
+    for fp in &mut b.footprints {
+        for p in &mut fp.pads {
+            map(&mut p.net);
+            p.primitives.iter_mut().for_each(|d| map(&mut d.net));
+        }
+        fp.drawings.iter_mut().for_each(|d| map(&mut d.net));
+    }
+    b.tracks.iter_mut().for_each(|t| map(&mut t.net));
+    b.arcs.iter_mut().for_each(|a| map(&mut a.net));
+    b.vias.iter_mut().for_each(|v| map(&mut v.net));
+    b.zones.iter_mut().for_each(|z| map(&mut z.net));
+    b.drawings.iter_mut().for_each(|d| map(&mut d.net));
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn same_number_pads_share_an_unconnected_net() {
+        let b = super::read(
+            r#"(kicad_pcb (version 20241229) (generator "pcbnew")
+  (net 0 "") (net 1 "unconnected-(U1-EP-Pad57)") (net 2 "unconnected-(U1-EP-Pad57)_1")
+  (net 3 "GND") (net 4 "unconnected-(U1-GND-Pad3)")
+  (footprint "x" (layer "F.Cu") (at 10 10)
+    (pad "57" smd rect (at 0 0) (size 2 2) (layers "F.Cu") (net 1 "unconnected-(U1-EP-Pad57)"))
+    (pad "57" thru_hole circle (at 0.5 0) (size 0.6 0.6) (drill 0.3) (layers "*.Cu") (net 2 "unconnected-(U1-EP-Pad57)_1"))
+    (pad "3" thru_hole circle (at 3 0) (size 0.6 0.6) (drill 0.3) (layers "*.Cu") (net 4 "unconnected-(U1-GND-Pad3)"))
+    (pad "3" smd rect (at 3 0) (size 1 1) (layers "F.Cu") (net 3 "GND"))
+    (pad "4" smd rect (at 5 0) (size 1 1) (layers "F.Cu") (net 2 "unconnected-(U1-EP-Pad57)_1"))))"#,
+        )
+        .unwrap();
+        let net = |i: usize| b.nets[b.footprints[0].pads[i].net].as_str();
+        assert_eq!(net(0), "unconnected-(U1-EP-Pad57)");
+        assert_eq!(net(1), "unconnected-(U1-EP-Pad57)");
+        // A real net wins over an unconnected one
+        assert_eq!(net(2), "GND");
+        // The net changes everywhere, so another pad on it follows
+        assert_eq!(net(4), "unconnected-(U1-EP-Pad57)");
+    }
 }
