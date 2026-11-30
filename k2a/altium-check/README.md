@@ -7,10 +7,11 @@ saved back, repoured and DRC-checked by DelphiScript driven from the shell. The 
 branch makes, and what is still open, are in its pull request.
 
 First run 2026-11-19; boards and schematics checked again on 2026-11-30, after the fixes for
-Altium's repour and DRC: pic_programmer, StickHub and video at `c6ba86b`, the other boards and
-the schematics at `9ea744a` (the commit between adds only KiCad's 0.0005 mm clearance
-tolerance, which would remove 5 of jetson's clearance violations, 3.921-3.929 mil against
-3.937 mil, and 1 of vme-wren's). Before any of the fixes (the PcbDocs of CI run
+Altium's repour and DRC: pic_programmer, StickHub and video at `c6ba86b`, vme-wren and jetson at
+`9130f05` (which adds the via pads KiCad leaves out; the four other boards have no such vias, so
+their output is the same), ecc83-pp_v2 and the schematics at `9ea744a` (the commits since change
+only board clearances, by KiCad's 0.0005 mm tolerance, and those via pads; ecc83-pp_v2 had no
+violation to lose and has no vias). Before any of the fixes (the PcbDocs of CI run
 44501452423) every board failed to open: "The following exception occurred whilst loading
 section Board6 / Pads6: Catastrophic failure", and came up with no pads and no layer stack.
 
@@ -55,8 +56,8 @@ repour), for the boards the brief names. Each board's report: [ecc83-pp_v2](ecc8
 | pic_programmer | 0 | 2 | 0 | 3 | 1 board edge (copper text) | **6** | 191 |
 | StickHub | 0 | 0 | 0 | 0 | 0 | **0** | 500 (stopped) |
 | video | 0 | 0 | 0 | 0 | 0 | **0** | 500 (stopped) |
-| vme-wren (134 pours) | 0 | 7 | 0 | 28 | 77 net antennae | **112** | 500 (stopped) |
-| jetson-agx-thor-baseboard (100 pours) | 0 | 0 | 6 | 36 | 2 annular ring | **44** | 500 (stopped) |
+| vme-wren (134 pours) | 0 | 6 | 0 | 17 | 77 net antennae | **100** | 500 (stopped) |
+| jetson-agx-thor-baseboard (100 pours) | 0 | 0 | 6 | 0 | 2 annular ring | **8** | 500 (stopped) |
 
 No dialog on open on any of them, and Repour All runs without error. What is left, board by board:
 
@@ -66,12 +67,10 @@ No dialog on open on any of them, and Repour All runs without error. What is lef
   is between two pours of the POWER class, which Altium's repour left 0.25 mm apart against the
   class's 0.28 mm (not looked into further).
 - **vme-wren**: the 77 net antennae are vias with nothing on them, which KiCad's own DRC reports
-  too (92 dangling vias). The rest are inner-layer tracks passing a via where KiCad leaves the
-  via's pad out (`remove_unused_layers`, on 4370 of its 4379 vias), which kicad2altium does not
-  yet carry over, and layer-number texts inside a keep-out (Altium's keep-outs take copper text,
+  too (92 dangling vias). The shorts and clearance violations are all copper text: the glyphs
+  above, and 12 layer-number texts inside a keep-out (Altium's keep-outs take copper text,
   KiCad's rule areas do not).
-- **jetson**: of the 36 clearance violations, 31 are the same inner-layer tracks by vias with
-  unused pads left out, and 5 are within KiCad's tolerance (gone with `c6ba86b`). The 6 un-routed connections are pads of the FMC connector J18 that KiCad joins
+- **jetson**: no clearance violation is left. The 6 un-routed connections are pads of the FMC connector J18 that KiCad joins
   through 0.5 mm thermal spokes at a 1.27 mm pitch, where Altium's relief of the same size leaves
   them cut off. KiCad's own DRC of jetson reports 357 zone clearance errors against its custom
   1 mm rule, a different check.
@@ -87,7 +86,12 @@ same-net via too, and small pours repoured to nothing), zones poured in KiCad's 
 zone clearances ahead of the net class rules, paste and mask apertures on their own layer
 instead of as copper pads, one net for the copies of one pin, the board outline clearance for
 copper only, KiCad's 0.0005 mm DRC tolerance on clearances, and silk-to-mask and mask sliver
-rules from KiCad's settings in place of Altium's 10 mil defaults.
+rules from KiCad's settings in place of Altium's 10 mil defaults. At `9ea744a` vme-wren still had
+112 violations and jetson 44, with 35 inner-layer tracks flagged by vias whose pad KiCad leaves
+out on that layer (`remove_unused_layers`, on 4370 of vme-wren's 4374 vias and 466 of jetson's).
+Those pads are now left out in Altium too: kicad2altium works out the layers as KiCad's
+`PCB_VIA::FlashLayer` does, which matches KiCad's own answer on all 4374 vias of vme-wren
+(34871 pads), and Altium's ASCII save shows every one of them back as removed (2519 on jetson).
 
 ## Schematics
 
