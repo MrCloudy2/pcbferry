@@ -361,10 +361,12 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
         );
     }
     if let Some(g) = pr.rules.min_copper_edge {
+        // KiCad's is copper to edge; Altium's takes every object, silkscreen too, which
+        // KiCad checks against its own silk clearance instead
         w.rule(
             kind::BOARD_OUTLINE,
             "BoardOutlineClearance",
-            "All",
+            "OnCopper Or OnMultiLayer",
             "All",
             1,
             |p| {
