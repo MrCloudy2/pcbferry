@@ -48,7 +48,7 @@ docker run --rm -v "$PWD:/work" -w /work ghcr.io/mrcloudy2/pcbferry Board.PrjPcb
 
 ## KiCad plugin (preview)
 
-Coming with v0.2.0; v0.1.0 has no plugin. It has been tried on Linux. On macOS (Apple
+Since v0.2.0. It has been tried on Linux. On macOS (Apple
 Silicon) the engine is tested but the plugin hasn't been tried inside KiCad yet, and on
 Windows KiCad can't start the plugin's launcher (a shell script): use the container there.
 
