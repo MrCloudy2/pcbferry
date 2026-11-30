@@ -1,4 +1,4 @@
-     0  Clearance Constraint (Gap=5.906mil) (All),(All)
+     0  Clearance Constraint (Gap=5.886mil) (All),(All)
      0  Short-Circuit Constraint (Allowed=No) (All),(All)
      0  Un-Routed Net Constraint ( (All) )
      0  Modified Polygon (Allow modified: No), (Allow shelved: No)
@@ -7,11 +7,11 @@
      0  Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
      0  Minimum Annular Ring (Minimum=3.937mil) (All)
      0  Hole Size Constraint (Min=9.842mil) (Max=157.48mil) (All)
-     0  Hole To Hole Clearance (Gap=9.842mil) (All),(All)
-     0  Minimum Solder Mask Sliver (Gap=10mil) (All),(All)
-   498  Silk To Solder Mask (Clearance=10mil) (IsPad),(All)
+     0  Hole To Hole Clearance (Gap=9.823mil) (All),(All)
+     0  Minimum Solder Mask Sliver (Gap=0mil) (All),(All)
+     0  Silk To Solder Mask (Clearance=0mil) (All),(All)
      0  Silk to Silk (Clearance=0mil) (All),(All)
-     2  Net Antennae (Tolerance=0mil) (All)
-     0  Board Clearance Constraint (Gap=0mil) (All)
+     0  Net Antennae (Tolerance=0mil) (All)
+     0  Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
      0  Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
-   500  TOTAL
+     0  TOTAL

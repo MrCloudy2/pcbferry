@@ -34,7 +34,7 @@ kicad2altium printed: 94 components, 278 pads, 87 vias, 2074 tracks, 526 arcs, 2
 | polygons | 5 | 5 |
 | regions | 240 | 24 |
 | component bodies | 0 | 0 |
-| rules | 42 | 42 |
+| rules | 43 | 43 |
 | classes | 17 | 17 |
 
 Inside components (group iterator): pads=278 tracks=918 arcs=346 texts=26 regions=224 fills=0 bodies=16.
@@ -43,14 +43,14 @@ Altium's board iterator does not visit every primitive inside components; their 
 
 ## 5. Polygons
 
-Repour All: before polygons=5 pour primitives=11; after polygons=5 pour primitives=66. No error or dialog.
+Repour All: before polygons=5 pour primitives=11; after polygons=5 pour primitives=27. No error or dialog. Polygons left with no copper after the repour: 0.
 
 ## 6. DRC
 
 Default options, after the repour. Violations per rule (Altium stops at 500):
 
 ```
-0  Clearance Constraint (Gap=5.906mil) (All),(All)
+0  Clearance Constraint (Gap=5.886mil) (All),(All)
      0  Short-Circuit Constraint (Allowed=No) (All),(All)
      0  Un-Routed Net Constraint ( (All) )
      0  Modified Polygon (Allow modified: No), (Allow shelved: No)
@@ -59,14 +59,14 @@ Default options, after the repour. Violations per rule (Altium stops at 500):
      0  Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
      0  Minimum Annular Ring (Minimum=3.937mil) (All)
      0  Hole Size Constraint (Min=9.842mil) (Max=157.48mil) (All)
-     0  Hole To Hole Clearance (Gap=9.842mil) (All),(All)
-     0  Minimum Solder Mask Sliver (Gap=10mil) (All),(All)
-   498  Silk To Solder Mask (Clearance=10mil) (IsPad),(All)
+     0  Hole To Hole Clearance (Gap=9.823mil) (All),(All)
+     0  Minimum Solder Mask Sliver (Gap=0mil) (All),(All)
+     0  Silk To Solder Mask (Clearance=0mil) (All),(All)
      0  Silk to Silk (Clearance=0mil) (All),(All)
-     2  Net Antennae (Tolerance=0mil) (All)
-     0  Board Clearance Constraint (Gap=0mil) (All)
+     0  Net Antennae (Tolerance=0mil) (All)
+     0  Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
      0  Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
-   500  TOTAL
+     0  TOTAL
 ```
 
 ## 7. Saved back

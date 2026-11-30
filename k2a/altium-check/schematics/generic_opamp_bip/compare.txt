@@ -1,0 +1,1 @@
+kicad nets 10 (with 2+ pins 10), altium nets 10 (2+ pins 10); pins kicad 32 altium 32 common 32; split 0 merged 0

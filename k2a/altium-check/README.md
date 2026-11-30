@@ -6,14 +6,18 @@ Professional 26.11.1. KiCad's demos at 10.0.7 were converted by kicad2altium fro
 saved back, repoured and DRC-checked by DelphiScript driven from the shell. The fixes that
 branch makes, and what is still open, are in its pull request.
 
-Before those fixes (the PcbDocs of CI run 44501452423) every board failed to open: "The following
-exception occurred whilst loading section Board6 / Pads6: Catastrophic failure", and came up with
-no pads and no layer stack.
+First run 2026-11-19; boards and schematics checked again on 2026-11-30, after the fixes for
+Altium's repour and DRC: pic_programmer, StickHub and video at `c6ba86b`, the other boards and
+the schematics at `9ea744a` (the commit between adds only KiCad's 0.0005 mm clearance
+tolerance, which would remove 5 of jetson's clearance violations, 3.921-3.929 mil against
+3.937 mil, and 1 of vme-wren's). Before any of the fixes (the PcbDocs of CI run
+44501452423) every board failed to open: "The following exception occurred whilst loading
+section Board6 / Pads6: Catastrophic failure", and came up with no pads and no layer stack.
 
 ## Boards: open
 
-Every demo board, as Altium reads it. Pads include those in components; all counts equal what
-kicad2altium printed for the board, and the copper layer count equals KiCad's.
+Every demo board, as Altium reads it (2026-11-19). Pads include those in components; all counts
+equal what kicad2altium printed for the board, and the copper layer count equals KiCad's.
 
 | board | dialogs | copper | components | nets | pads | vias | polygons |
 |---|---|---|---|---|---|---|---|
@@ -39,68 +43,111 @@ kicad2altium printed for the board, and the copper layer count equals KiCad's.
 
 ## Boards: the full check
 
-Open, layer stack, counts, Repour All, DRC (default options) and both save-backs, for the boards
-the brief names: [ecc83-pp_v2](ecc83-pp_v2/report.md), [pic_programmer](pic_programmer/report.md),
-[StickHub](StickHub/report.md), [video](video/report.md), [vme-wren](vme-wren/report.md),
-[jetson-agx-thor-baseboard](jetson-agx-thor-baseboard/report.md). In short:
+Open, layer stack, counts, both save-backs, Repour All and DRC (default options, after the
+repour), for the boards the brief names. Each board's report: [ecc83-pp_v2](ecc83-pp_v2/report.md),
+[pic_programmer](pic_programmer/report.md), [StickHub](StickHub/report.md),
+[video](video/report.md), [vme-wren](vme-wren/report.md),
+[jetson-agx-thor-baseboard](jetson-agx-thor-baseboard/report.md).
 
-- No dialog on open; Repour All runs without error on all six.
-- No short circuit or clearance violation from the conversion on ecc83-pp_v2, StickHub, video
-  and jetson. pic_programmer: 2 shorts and 3 clearance violations, all copper texts ("1=>>",
-  "PWR ON") touching pads or tracks.
-- vme-wren: 463 un-routed connections after Repour All, on power nets between neighbouring
-  capacitors and vias that KiCad's fill connects: Altium's repour of those polygons does not.
-- Silk To Solder Mask, Minimum Solder Mask Sliver and Board Clearance (silk on the edge) are
-  Altium rules with no KiCad counterpart, at Altium's defaults.
+| board | empty pours after Repour All | short | un-routed | clearance | other | total | 2026-11-19 |
+|---|---|---|---|---|---|---|---|
+| ecc83-pp_v2 | 0 | 0 | 0 | 0 | 0 | **0** | 55 |
+| pic_programmer | 0 | 2 | 0 | 3 | 1 board edge (copper text) | **6** | 191 |
+| StickHub | 0 | 0 | 0 | 0 | 0 | **0** | 500 (stopped) |
+| video | 0 | 0 | 0 | 0 | 0 | **0** | 500 (stopped) |
+| vme-wren (134 pours) | 0 | 7 | 0 | 28 | 77 net antennae | **112** | 500 (stopped) |
+| jetson-agx-thor-baseboard (100 pours) | 0 | 0 | 6 | 36 | 2 annular ring | **44** | 500 (stopped) |
+
+No dialog on open on any of them, and Repour All runs without error. What is left, board by board:
+
+- **Copper text** (pic_programmer "1=>>", "PWR ON"; vme-wren "EDA-XXXXX-V0", "PP/TW 2024"):
+  Altium's stroke font is not KiCad's, so a glyph lands where KiCad's did not and touches a pad
+  or track next to it. KiCad's own DRC passes them. pic_programmer's third clearance violation
+  is between two pours of the POWER class, which Altium's repour left 0.25 mm apart against the
+  class's 0.28 mm (not looked into further).
+- **vme-wren**: the 77 net antennae are vias with nothing on them, which KiCad's own DRC reports
+  too (92 dangling vias). The rest are inner-layer tracks passing a via where KiCad leaves the
+  via's pad out (`remove_unused_layers`, on 4370 of its 4379 vias), which kicad2altium does not
+  yet carry over, and layer-number texts inside a keep-out (Altium's keep-outs take copper text,
+  KiCad's rule areas do not).
+- **jetson**: of the 36 clearance violations, 31 are the same inner-layer tracks by vias with
+  unused pads left out, and 5 are within KiCad's tolerance (gone with `c6ba86b`). The 6 un-routed connections are pads of the FMC connector J18 that KiCad joins
+  through 0.5 mm thermal spokes at a 1.27 mm pitch, where Altium's relief of the same size leaves
+  them cut off. KiCad's own DRC of jetson reports 357 zone clearance errors against its custom
+  1 mm rule, a different check.
+
+The earlier figures (right column) were cut short: Altium stops a DRC at 500 violations, and on
+StickHub, video, vme-wren and jetson the first rules took them all, so later rules were never
+reached. The 2026-11-19 statement that StickHub, video and jetson had no short circuit or
+clearance violation was wrong for that reason. On 2026-11-27, with the pour order fixed, Repour
+All still left 23 of vme-wren's polygons and 12 of jetson's with no copper, and vme-wren had 405
+un-routed connections. What changed in between, in the converter: Polygon Connect rules that reach the
+polygon being poured (before, every pour used the board-wide 0.5 mm relief, round every
+same-net via too, and small pours repoured to nothing), zones poured in KiCad's priority order,
+zone clearances ahead of the net class rules, paste and mask apertures on their own layer
+instead of as copper pads, one net for the copies of one pin, the board outline clearance for
+copper only, KiCad's 0.0005 mm DRC tolerance on clearances, and silk-to-mask and mask sliver
+rules from KiCad's settings in place of Altium's 10 mil defaults.
 
 ## Schematics
 
-Each demo project's SchDocs, opened as a project (a `.PrjPcb` listing the sheet where the
-converter wrote none) and compiled. Altium shows its Messages panel by itself only for errors:
-"no errors" means the compile raised none (warnings, if any, were not captured).
-The top sheet of each is in `schematics/<project>/sheet.png`, the messages in `messages.png`.
+Each demo project's SchDocs, opened as a project (a `.PrjPcb` listing the sheets where the
+converter wrote none), compiled, and its compiled netlist compared net by net with KiCad's
+(`kicad-cli sch export netlist`), on 2026-11-30. A net is *split* when KiCad's pins fall into
+more than one Altium net, *merged* when one Altium net holds pins of more than one KiCad net;
+nets with a single pin are counted but not compared. No dialog came up on any project.
 
-| project | sheets | components | nets | compile |
-|---|---|---|---|---|
-| RoyalBlue54L-NFC-Antenna | 1 | 1 | 1 | no errors (Messages panel not shown) |
-| a-multi | 1 | 4 | 4 | no errors (Messages panel not shown) |
-| up-down-c | 1 | 3 | 6 | errors, see messages.png |
-| rectifier | 1 | 5 | 4 | no errors (Messages panel not shown) |
-| mult_vca810 | 1 | 5 | 6 | errors, see messages.png |
-| buck_conv | 1 | 8 | 6 | no errors (Messages panel not shown) |
-| sallen_key | 1 | 8 | 7 | no errors (Messages panel not shown) |
-| laser_driver | 1 | 13 | 9 | no errors (Messages panel not shown) |
-| generic_opamp_bip | 1 | 14 | 10 | no errors (Messages panel not shown) |
-| ecc83-pp | 1 | 15 | 13 | no errors (Messages panel not shown) |
-| power_supply | 1 | 14 | 9 | no errors (Messages panel not shown) |
-| ecc83-pp_v2 | 1 | 15 | 13 | no errors (Messages panel not shown) |
-| royer1 | 1 | 17 | 10 | no errors (Messages panel not shown) |
-| ibis | 1 | 19 | 9 | no errors (Messages panel not shown) |
-| smps-com | 1 | 21 | 15 | no errors (Messages panel not shown) |
-| amplifier-ac | 1 | 23 | 13 | no errors (Messages panel not shown) |
-| hv_converter | 1 | 25 | 14 | no errors (Messages panel not shown) |
-| mainsheet | 3 | 13 | 8 | no errors (Messages panel not shown) |
-| Class-D | 1 | 39 | 23 | errors, see messages.png |
-| v_i_sources | 1 | 36 | 19 | no errors (Messages panel not shown) |
-| sonde xilinx | 1 | 25 | 42 | no errors (Messages panel not shown) |
-| interf_u | 1 | 24 | 175 | no errors (Messages panel not shown) |
-| complex_hierarchy | 3 | 68 | 48 | no errors (Messages panel not shown) |
-| pic_programmer | 2 | 66 | 115 | errors, see messages.png |
-| Q17ng | 1 | 84 | 46 | no errors (Messages panel not shown) |
-| StickHub | 1 | 94 | 47 | no errors (Messages panel not shown) |
-| kit-dev-coldfire-xilinx_5213 | 3 | 160 | 304 | errors, see messages.png |
-| tinytapeout-demo | 2 | 150 | 113 | no errors (Messages panel not shown) |
-| One-Air-Max | 3 | 204 | 155 | errors, see messages.png |
-| CM5_MINIMA_3 | 8 | 84 | 273 | errors, see messages.png |
-| multichannel_mixer | 5 | 114 | 80 | no errors (Messages panel not shown) |
-| video | 8 | 189 | 845 | errors, see messages.png |
-| RoyalBlue54L-Feather | 5 | 71 | 153 | errors, see messages.png |
-| jetson-agx-thor-baseboard | 15 | 1123 | 1658 | errors, see messages.png |
-| vme-wren | 73 | 1507 | 2629 | errors, see messages.png |
+| project | KiCad nets (2+ pins) | Altium nets (2+ pins) | pins KiCad / Altium | split | merged |
+|---|---|---|---|---|---|
+| RoyalBlue54L-NFC-Antenna | 1 (1) | 1 (1) | 2 / 2 | 0 | 0 |
+| a-multi | 4 (4) | 4 (4) | 9 / 9 | 0 | 0 |
+| up-down-c | 6 (3) | 6 (3) | 9 / 9 | 0 | 0 |
+| rectifier | 4 (4) | 4 (4) | 10 / 10 | 0 | 0 |
+| mult_vca810 | 7 (5) | 6 (5) | 16 / 15 | 0 | 0 |
+| buck_conv | 6 (6) | 6 (6) | 17 / 17 | 0 | 0 |
+| sallen_key | 7 (7) | 7 (7) | 19 / 19 | 0 | 0 |
+| laser_driver | 9 (9) | 9 (9) | 30 / 30 | 0 | 0 |
+| generic_opamp_bip | 10 (10) | 10 (10) | 32 / 32 | 0 | 0 |
+| ecc83-pp | 13 (9) | 13 (9) | 33 / 33 | 0 | 0 |
+| power_supply | 9 (9) | 9 (9) | 33 / 33 | 0 | 0 |
+| ecc83-pp_v2 | 13 (9) | 13 (9) | 33 / 33 | 0 | 0 |
+| royer1 | 10 (10) | 10 (10) | 36 / 36 | 0 | 0 |
+| ibis | 9 (9) | 9 (9) | 38 / 38 | 0 | 0 |
+| smps-com | 15 (15) | 15 (15) | 48 / 48 | 0 | 0 |
+| amplifier-ac | 13 (13) | 13 (13) | 49 / 49 | 0 | 0 |
+| hv_converter | 14 (14) | 14 (14) | 51 / 51 | 0 | 0 |
+| mainsheet | 8 (8) | 8 (8) | 26 / 26 | 0 | 0 |
+| Class-D | 23 (22) | 23 (22) | 87 / 87 | 0 | 0 |
+| v_i_sources | 19 (19) | 19 (19) | 72 / 72 | 0 | 0 |
+| sonde xilinx | 42 (26) | 42 (26) | 108 / 108 | 0 | 0 |
+| interf_u | 173 (110) | 175 (110) | 373 / 373 | 0 | 0 |
+| complex_hierarchy | 52 (50) | 52 (50) | 164 / 164 | 0 | 0 |
+| pic_programmer | 111 (34) | 111 (34) | 236 / 236 | 0 | 0 |
+| Q17ng | 49 (46) | 46 (46) | 189 / 186 | 0 | 0 |
+| StickHub | 47 (45) | 47 (45) | 266 / 266 | 0 | 0 |
+| kit-dev-coldfire-xilinx_5213 | 278 (209) | 283 (209) | 803 / 803 | 0 | 0 |
+| tinytapeout-demo | 114 (108) | 113 (108) | 584 / 583 | 0 | 0 |
+| One-Air-Max | 155 (120) | 155 (120) | 647 / 647 | 0 | 0 |
+| CM5_MINIMA_3 | 221 (95) | 228 (95) | 603 / 597 | 2 | 0 |
+| multichannel_mixer | 80 (79) | 80 (79) | 280 / 280 | 0 | 0 |
+| video | 588 (371) | 602 (371) | 2033 / 2033 | 0 | 0 |
+| RoyalBlue54L-Feather | 95 (68) | 113 (68) | 313 / 313 | 1 | 0 |
+| jetson-agx-thor-baseboard | 1355 (893) | 1501 (851) | 4712 / 4667 | 60 | 0 |
+| vme-wren | 1800 (1307) | 2018 (1245) | 6811 / 6811 | 108 | 0 |
 
-Errors left: the single-sheet ones are Altium's ERC on simulation and test circuits (nets with one
-pin, missing footprints of SPICE sources). The hierarchical ones (video, kit-dev-coldfire,
-CM5_MINIMA_3, One-Air-Max, RoyalBlue54L-Feather, jetson, vme-wren) report "Duplicate Net Names"
-and "Net ... has only one pin" for signals and bus members that cross sheets: Altium counts more
-nets than the board has (video 845 for 588). pic_programmer also has a label `VPP{slash}MCLR`
-left escaped and custom VPP power symbols written as components.
+- 31 of 35 projects have every pin on the same net as in KiCad, and no extra net with two or
+  more pins. mult_vca810, Q17ng and tinytapeout-demo have one to three pins fewer: unconnected
+  NC pins (KiCad's `unconnected-(U1-NC-Pad4)`), which Altium leaves out of its netlist.
+- CM5_MINIMA_3 (2) and RoyalBlue54L-Feather (1): members of a group bus that leave it on the top
+  sheet. Altium needs a harness connector there, and one on the top sheet renames the members
+  when KiCad's importer reads the SchDoc back, so kicad2altium writes none.
+- jetson (60): groups whose prefix carries KiCad markup (`PCIe_{C2x1}`, `I2C_{CAM}`) are not
+  written as harnesses: KiCad's importer tells harness ports apart by the text before the first
+  brace.
+- vme-wren (108): buses joined by position across different names (`F_PP_OUT[0..7]` on
+  `USERIO_A.IO[8..15]`), which KiCad allows and Altium does not, and members of the `IOEXP` group
+  that leave it on a sheet below the one that names them.
+
+Each project's differences, net by net, are in `schematics/<project>/compare.txt`, the summary in
+[schematics/nets-summary.txt](schematics/nets-summary.txt). The top sheet of each project, as
+Altium draws it, is in `schematics/<project>/sheet.png` (2026-11-19).

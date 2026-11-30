@@ -34,7 +34,7 @@ kicad2altium printed: 15 components, 34 pads, 0 vias, 429 tracks, 14 arcs, 45 te
 | polygons | 1 | 1 |
 | regions | 2 | 2 |
 | component bodies | 0 | 0 |
-| rules | 39 | 39 |
+| rules | 40 | 40 |
 | classes | 17 | 17 |
 
 Inside components (group iterator): pads=34 tracks=376 arcs=14 texts=15 regions=0 fills=0 bodies=0.
@@ -43,7 +43,7 @@ Altium's board iterator does not visit every primitive inside components; their 
 
 ## 5. Polygons
 
-Repour All: before polygons=1 pour primitives=1; after polygons=1 pour primitives=12. No error or dialog.
+Repour All: before polygons=1 pour primitives=1; after polygons=1 pour primitives=12. No error or dialog. Polygons left with no copper after the repour: 0.
 
 ## 6. DRC
 
@@ -61,13 +61,13 @@ Default options, after the repour. Violations per rule (Altium stops at 500):
      0  Minimum Annular Ring (Minimum=1.968mil) (All)
      0  Hole Size Constraint (Min=11.811mil) (Max=125.984mil) (All)
      0  Hole To Hole Clearance (Gap=9.842mil) (All),(All)
-     0  Minimum Solder Mask Sliver (Gap=10mil) (All),(All)
-    55  Silk To Solder Mask (Clearance=10mil) (IsPad),(All)
+     0  Minimum Solder Mask Sliver (Gap=0mil) (All),(All)
+     0  Silk To Solder Mask (Clearance=0mil) (All),(All)
      0  Silk to Silk (Clearance=0mil) (All),(All)
      0  Net Antennae (Tolerance=0mil) (All)
-     0  Board Clearance Constraint (Gap=0mil) (All)
+     0  Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
      0  Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
-    55  TOTAL
+     0  TOTAL
 ```
 
 ## 7. Saved back

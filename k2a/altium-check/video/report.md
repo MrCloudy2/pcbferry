@@ -34,7 +34,7 @@ kicad2altium printed: 189 components, 2118 pads, 808 vias, 10254 tracks, 26 arcs
 | polygons | 2 | 2 |
 | regions | 25 | 9 |
 | component bodies | 0 | 0 |
-| rules | 44 | 44 |
+| rules | 45 | 45 |
 | classes | 18 | 18 |
 
 Inside components (group iterator): pads=2118 tracks=2306 arcs=26 texts=165 regions=20 fills=0 bodies=0.
@@ -43,34 +43,34 @@ Altium's board iterator does not visit every primitive inside components; their 
 
 ## 5. Polygons
 
-Repour All: before polygons=2 pour primitives=8; after polygons=2 pour primitives=89. No error or dialog.
+Repour All: before polygons=2 pour primitives=8; after polygons=2 pour primitives=86. No error or dialog. Polygons left with no copper after the repour: 0.
 
 ## 6. DRC
 
 Default options, after the repour. Violations per rule (Altium stops at 500):
 
 ```
-0  Clearance Constraint (Gap=7.874mil) (All),(All)
-     0  Clearance Constraint (Gap=7.874mil) (InNetClass('pwr')),(All)
-     0  Clearance Constraint (Gap=15.748mil) (InNamedPolygon('Polygon 1')),(All)
-     0  Clearance Constraint (Gap=15.748mil) (InNamedPolygon('Polygon 0')),(All)
+0  Clearance Constraint (Gap=7.854mil) (InNetClass('pwr')),(All)
+     0  Clearance Constraint (Gap=15.728mil) (InNamedPolygon('Polygon 0')),(All)
+     0  Clearance Constraint (Gap=15.728mil) (InNamedPolygon('Polygon 1')),(All)
+     0  Clearance Constraint (Gap=7.854mil) (All),(All)
      0  Short-Circuit Constraint (Allowed=No) (All),(All)
      0  Un-Routed Net Constraint ( (All) )
      0  Modified Polygon (Allow modified: No), (Allow shelved: No)
-     0  Width Constraint (Min=7.874mil) (Max=10mil) (Preferred=9.842mil) (InNetClass('pwr'))
      0  Width Constraint (Min=7.874mil) (Max=10mil) (Preferred=7.874mil) (All)
+     0  Width Constraint (Min=7.874mil) (Max=10mil) (Preferred=9.842mil) (InNetClass('pwr'))
      0  Routing Topology Rule(Topology=Shortest) (All)
      0  Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
      0  Minimum Annular Ring (Minimum=1.968mil) (All)
      0  Hole Size Constraint (Min=15.748mil) (Max=125.984mil) (All)
-     0  Hole To Hole Clearance (Gap=9.842mil) (All),(All)
-   203  Minimum Solder Mask Sliver (Gap=10mil) (All),(All)
-   297  Silk To Solder Mask (Clearance=10mil) (IsPad),(All)
+     0  Hole To Hole Clearance (Gap=9.823mil) (All),(All)
+     0  Minimum Solder Mask Sliver (Gap=0mil) (All),(All)
+     0  Silk To Solder Mask (Clearance=0mil) (All),(All)
      0  Silk to Silk (Clearance=0mil) (All),(All)
      0  Net Antennae (Tolerance=0mil) (All)
-     0  Board Clearance Constraint (Gap=0mil) (All)
+     0  Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
      0  Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
-   500  TOTAL
+     0  TOTAL
 ```
 
 ## 7. Saved back

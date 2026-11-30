@@ -1,0 +1,3 @@
+kicad nets 221 (with 2+ pins 95), altium nets 228 (2+ pins 95); pins kicad 603 altium 597 common 597; split 2 merged 0
+SPLIT /USB_C.D_N USB_C{D_P D_N}.D_N:Module302-103 | USB_C.D_N:D101-2,J101-A7,J101-B7
+SPLIT /USB_C.D_P USB_C{D_P D_N}.D_P:Module302-105 | USB_C.D_P:D101-1,J101-A6,J101-B6
