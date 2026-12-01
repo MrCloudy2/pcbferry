@@ -1,0 +1,207 @@
+Protel Design System Design Rule Check
+PCB File : C:\altium-check\results\full18\jetson-agx-thor-baseboard\jetson-agx-thor-baseboard.altium-ascii.PcbDoc
+Date     : 01/12/2026
+Time     : 16:23:07
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 46')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 45')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 44')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 51')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 48')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 47')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 43')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 35')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 34')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 33')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 40')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 39')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 37')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 57')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 95')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 94')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 93')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=3.917mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 97')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 96')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 92')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 72')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 67')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 60')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 91')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 90')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 89')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 12')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 10')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 14')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 16')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 15')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 9')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 3')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 1')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 4')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 7')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 6')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 17')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 29')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 28')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 30')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 32')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 31')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 27')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 19')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 18')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 20')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 26')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 24')),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+Rule Violations :0
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=3.815mil) (Max=78.74mil) (Preferred=3.937mil) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Minimum Annular Ring (Minimum=4.921mil) (IsVia Or (IsPad And (PadIsPlated = 'True')))
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=3.937mil) (Max=175.197mil) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=9.823mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=0mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk to Silk (Clearance=0mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (Disabled)(IsVia)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (Disabled)(IsTrack Or IsArc)
+Rule Violations :0
+
+Processing Rule : Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
+Rule Violations :0
+
+
+Violations Detected : 0
+Waived Violations : 0
+Time Elapsed        : 00:00:17

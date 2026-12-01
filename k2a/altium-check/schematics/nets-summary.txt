@@ -1,0 +1,37 @@
+Altium Designer 26.11.1 netlists against KiCad 10.0.7, 12/01/2026 17:26:34
+RoyalBlue54L-NFC-Antenna             dialogs=0 kicad nets 1 (with 2+ pins 1), altium nets 1 (2+ pins 1); pins kicad 2 altium 2 common 2; split 0 merged 0
+a-multi                              dialogs=0 kicad nets 4 (with 2+ pins 4), altium nets 4 (2+ pins 4); pins kicad 9 altium 9 common 9; split 0 merged 0
+up-down-c                            dialogs=0 kicad nets 6 (with 2+ pins 3), altium nets 6 (2+ pins 3); pins kicad 9 altium 9 common 9; split 0 merged 0
+rectifier                            dialogs=0 kicad nets 4 (with 2+ pins 4), altium nets 4 (2+ pins 4); pins kicad 10 altium 10 common 10; split 0 merged 0
+mult_vca810                          dialogs=0 kicad nets 7 (with 2+ pins 5), altium nets 6 (2+ pins 5); pins kicad 16 altium 15 common 15; split 0 merged 0
+buck_conv                            dialogs=0 kicad nets 6 (with 2+ pins 6), altium nets 6 (2+ pins 6); pins kicad 17 altium 17 common 17; split 0 merged 0
+sallen_key                           dialogs=0 kicad nets 7 (with 2+ pins 7), altium nets 7 (2+ pins 7); pins kicad 19 altium 19 common 19; split 0 merged 0
+laser_driver                         dialogs=0 kicad nets 9 (with 2+ pins 9), altium nets 9 (2+ pins 9); pins kicad 30 altium 30 common 30; split 0 merged 0
+generic_opamp_bip                    dialogs=0 kicad nets 10 (with 2+ pins 10), altium nets 10 (2+ pins 10); pins kicad 32 altium 32 common 32; split 0 merged 0
+ecc83-pp                             dialogs=0 kicad nets 13 (with 2+ pins 9), altium nets 13 (2+ pins 9); pins kicad 33 altium 33 common 33; split 0 merged 0
+power_supply                         dialogs=0 kicad nets 9 (with 2+ pins 9), altium nets 9 (2+ pins 9); pins kicad 33 altium 33 common 33; split 0 merged 0
+ecc83-pp_v2                          dialogs=0 kicad nets 13 (with 2+ pins 9), altium nets 13 (2+ pins 9); pins kicad 33 altium 33 common 33; split 0 merged 0
+royer1                               dialogs=0 kicad nets 10 (with 2+ pins 10), altium nets 10 (2+ pins 10); pins kicad 36 altium 36 common 36; split 0 merged 0
+ibis                                 dialogs=0 kicad nets 9 (with 2+ pins 9), altium nets 9 (2+ pins 9); pins kicad 38 altium 38 common 38; split 0 merged 0
+smps-com                             dialogs=0 kicad nets 15 (with 2+ pins 15), altium nets 15 (2+ pins 15); pins kicad 48 altium 48 common 48; split 0 merged 0
+amplifier-ac                         dialogs=0 kicad nets 13 (with 2+ pins 13), altium nets 13 (2+ pins 13); pins kicad 49 altium 49 common 49; split 0 merged 0
+hv_converter                         dialogs=0 kicad nets 14 (with 2+ pins 14), altium nets 14 (2+ pins 14); pins kicad 51 altium 51 common 51; split 0 merged 0
+mainsheet                            dialogs=0 kicad nets 8 (with 2+ pins 8), altium nets 8 (2+ pins 8); pins kicad 26 altium 26 common 26; split 0 merged 0
+Class-D                              dialogs=0 kicad nets 23 (with 2+ pins 22), altium nets 23 (2+ pins 22); pins kicad 87 altium 87 common 87; split 0 merged 0
+v_i_sources                          dialogs=0 kicad nets 19 (with 2+ pins 19), altium nets 19 (2+ pins 19); pins kicad 72 altium 72 common 72; split 0 merged 0
+sonde xilinx                         dialogs=0 kicad nets 42 (with 2+ pins 26), altium nets 42 (2+ pins 26); pins kicad 108 altium 108 common 108; split 0 merged 0
+interf_u                             dialogs=0 kicad nets 173 (with 2+ pins 110), altium nets 175 (2+ pins 110); pins kicad 373 altium 373 common 373; split 0 merged 0
+complex_hierarchy                    dialogs=0 kicad nets 52 (with 2+ pins 50), altium nets 52 (2+ pins 50); pins kicad 164 altium 164 common 164; split 0 merged 0
+pic_programmer                       dialogs=0 kicad nets 111 (with 2+ pins 34), altium nets 111 (2+ pins 34); pins kicad 236 altium 236 common 236; split 0 merged 0
+Q17ng                                dialogs=0 kicad nets 49 (with 2+ pins 46), altium nets 46 (2+ pins 46); pins kicad 189 altium 186 common 186; split 0 merged 0
+StickHub                             dialogs=0 kicad nets 47 (with 2+ pins 45), altium nets 47 (2+ pins 45); pins kicad 266 altium 266 common 266; split 0 merged 0
+kit-dev-coldfire-xilinx_5213         dialogs=0 kicad nets 278 (with 2+ pins 209), altium nets 283 (2+ pins 209); pins kicad 803 altium 803 common 803; split 0 merged 0
+tinytapeout-demo                     dialogs=0 kicad nets 114 (with 2+ pins 108), altium nets 113 (2+ pins 108); pins kicad 584 altium 583 common 583; split 0 merged 0
+One-Air-Max                          dialogs=0 kicad nets 155 (with 2+ pins 120), altium nets 155 (2+ pins 120); pins kicad 647 altium 647 common 647; split 0 merged 0
+CM5_MINIMA_3                         dialogs=0 kicad nets 221 (with 2+ pins 95), altium nets 226 (2+ pins 95); pins kicad 603 altium 597 common 597; split 0 merged 0
+multichannel_mixer                   dialogs=0 kicad nets 80 (with 2+ pins 79), altium nets 80 (2+ pins 79); pins kicad 280 altium 280 common 280; split 0 merged 0
+video                                dialogs=0 kicad nets 588 (with 2+ pins 371), altium nets 602 (2+ pins 371); pins kicad 2033 altium 2033 common 2033; split 0 merged 0
+RoyalBlue54L-Feather                 dialogs=0 kicad nets 95 (with 2+ pins 68), altium nets 112 (2+ pins 68); pins kicad 313 altium 313 common 313; split 0 merged 0
+jetson-agx-thor-baseboard            dialogs=0 kicad nets 1355 (with 2+ pins 893), altium nets 1482 (2+ pins 893); pins kicad 4712 altium 4667 common 4667; split 0 merged 0
+vme-wren                             dialogs=0 kicad nets 1800 (with 2+ pins 1307), altium nets 1912 (2+ pins 1307); pins kicad 6811 altium 6811 common 6811; split 0 merged 0
+done

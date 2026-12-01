@@ -1,0 +1,1 @@
+kicad nets 1800 (with 2+ pins 1307), altium nets 1912 (2+ pins 1307); pins kicad 6811 altium 6811 common 6811; split 0 merged 0
