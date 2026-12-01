@@ -9,7 +9,8 @@ branch makes, and what is still open, are in its pull request.
 First run 2026-11-19; boards and schematics checked again on 2026-11-30 and 2026-12-01, after
 the fixes for Altium's repour and DRC: the six boards at `ea308dc` (pic_programmer) and
 `776f7e9` (the other five, whose output is the same at `ea308dc`), the schematics at `9ea744a`
-(the commits since change only boards). Before any of the fixes (the PcbDocs of CI run
+(the commits since change only boards) and again on 2026-12-01 at `409d78b` (branch
+`k2a-sch-harness`, the harness fixes stacked on `k2a-ad26-open`). Before any of the fixes (the PcbDocs of CI run
 44501452423) every board failed to open: "The following exception occurred whilst loading
 section Board6 / Pads6: Catastrophic failure", and came up with no pads and no layer stack.
 
@@ -117,7 +118,7 @@ Altium checks differently from KiCad, fixed on 2026-12-01:
 
 Each demo project's SchDocs, opened as a project (a `.PrjPcb` listing the sheets where the
 converter wrote none), compiled, and its compiled netlist compared net by net with KiCad's
-(`kicad-cli sch export netlist`), on 2026-11-30. A net is *split* when KiCad's pins fall into
+(`kicad-cli sch export netlist`), on 2026-12-01 (`409d78b`). A net is *split* when KiCad's pins fall into
 more than one Altium net, *merged* when one Altium net holds pins of more than one KiCad net;
 nets with a single pin are counted but not compared. No dialog came up on any project.
 
@@ -152,25 +153,31 @@ nets with a single pin are counted but not compared. No dialog came up on any pr
 | kit-dev-coldfire-xilinx_5213 | 278 (209) | 283 (209) | 803 / 803 | 0 | 0 |
 | tinytapeout-demo | 114 (108) | 113 (108) | 584 / 583 | 0 | 0 |
 | One-Air-Max | 155 (120) | 155 (120) | 647 / 647 | 0 | 0 |
-| CM5_MINIMA_3 | 221 (95) | 228 (95) | 603 / 597 | 2 | 0 |
+| CM5_MINIMA_3 | 221 (95) | 226 (95) | 603 / 597 | 0 | 0 |
 | multichannel_mixer | 80 (79) | 80 (79) | 280 / 280 | 0 | 0 |
 | video | 588 (371) | 602 (371) | 2033 / 2033 | 0 | 0 |
-| RoyalBlue54L-Feather | 95 (68) | 113 (68) | 313 / 313 | 1 | 0 |
-| jetson-agx-thor-baseboard | 1355 (893) | 1501 (851) | 4712 / 4667 | 60 | 0 |
-| vme-wren | 1800 (1307) | 2018 (1245) | 6811 / 6811 | 108 | 0 |
+| RoyalBlue54L-Feather | 95 (68) | 112 (68) | 313 / 313 | 0 | 0 |
+| jetson-agx-thor-baseboard | 1355 (893) | 1482 (893) | 4712 / 4667 | 0 | 0 |
+| vme-wren | 1800 (1307) | 1912 (1307) | 6811 / 6811 | 0 | 0 |
 
-- 31 of 35 projects have every pin on the same net as in KiCad, and no extra net with two or
-  more pins. mult_vca810, Q17ng and tinytapeout-demo have one to three pins fewer: unconnected
-  NC pins (KiCad's `unconnected-(U1-NC-Pad4)`), which Altium leaves out of its netlist.
-- CM5_MINIMA_3 (2) and RoyalBlue54L-Feather (1): members of a group bus that leave it on the top
-  sheet. Altium needs a harness connector there, and one on the top sheet renames the members
-  when KiCad's importer reads the SchDoc back, so kicad2altium writes none.
-- jetson (60): groups whose prefix carries KiCad markup (`PCIe_{C2x1}`, `I2C_{CAM}`) are not
-  written as harnesses: KiCad's importer tells harness ports apart by the text before the first
-  brace.
-- vme-wren (108): buses joined by position across different names (`F_PP_OUT[0..7]` on
-  `USERIO_A.IO[8..15]`), which KiCad allows and Altium does not, and members of the `IOEXP` group
-  that leave it on a sheet below the one that names them.
+- All 35 projects have every pin on the same net as in KiCad, and no extra net with two or more
+  pins. mult_vca810, Q17ng and tinytapeout-demo have one to three pins fewer: unconnected NC
+  pins (KiCad's `unconnected-(U1-NC-Pad4)`), which Altium leaves out of its netlist. Jetson's 45
+  pins fewer are each alone on a KiCad net too.
+- On 2026-11-30 four projects still had split nets; `k2a-sch-harness` fixes them:
+  - CM5_MINIMA_3 (2), RoyalBlue54L-Feather (1) and most of vme-wren (`IOEXP`, `VMEF`,
+    `WR_CLK`, `USERIO_A.DIR`): members of a group bus that leave it to wires on a sheet where
+    the bus also reaches sheet entries. A signal harness there now carries a net label of its
+    name, and a harness connector beside the sheet, on a short harness labelled alike, takes
+    the members to net labels of their names; Altium joins the two harnesses by that label.
+  - jetson (60): groups whose prefix carries KiCad markup (`PCIe_{C2x1}`, `I2C_{CAM}`) are
+    harnesses now, with an importer patch (`0028`) that reads the group as the brace pair that
+    ends the text, as KiCad does.
+  - vme-wren (the last 32, `USERIO_A.IO0`...`IO31`): `{USERIO_A}` taken apart on vector buses
+    (`USERIO_A.IO[8..15]`) that KiCad joins to the group by name only. The port's members now
+    leave through its connector to net labels of their names; the `F_PP_OUT[0..7]` sheet
+    entries on those buses then join by position, as in KiCad.
+  The 31 other projects' comparisons are unchanged, line for line.
 
 Each project's differences, net by net, are in `schematics/<project>/compare.txt`, the summary in
 [schematics/nets-summary.txt](schematics/nets-summary.txt). The top sheet of each project, as

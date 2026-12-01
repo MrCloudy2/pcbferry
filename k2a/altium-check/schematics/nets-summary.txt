@@ -1,4 +1,4 @@
-Altium Designer 26.11.1 netlists against KiCad 10.0.7, 11/30/2026 18:20:00
+Altium Designer 26.11.1 netlists against KiCad 10.0.7, 12/01/2026 17:26:34
 RoyalBlue54L-NFC-Antenna             dialogs=0 kicad nets 1 (with 2+ pins 1), altium nets 1 (2+ pins 1); pins kicad 2 altium 2 common 2; split 0 merged 0
 a-multi                              dialogs=0 kicad nets 4 (with 2+ pins 4), altium nets 4 (2+ pins 4); pins kicad 9 altium 9 common 9; split 0 merged 0
 up-down-c                            dialogs=0 kicad nets 6 (with 2+ pins 3), altium nets 6 (2+ pins 3); pins kicad 9 altium 9 common 9; split 0 merged 0
@@ -28,10 +28,10 @@ StickHub                             dialogs=0 kicad nets 47 (with 2+ pins 45), 
 kit-dev-coldfire-xilinx_5213         dialogs=0 kicad nets 278 (with 2+ pins 209), altium nets 283 (2+ pins 209); pins kicad 803 altium 803 common 803; split 0 merged 0
 tinytapeout-demo                     dialogs=0 kicad nets 114 (with 2+ pins 108), altium nets 113 (2+ pins 108); pins kicad 584 altium 583 common 583; split 0 merged 0
 One-Air-Max                          dialogs=0 kicad nets 155 (with 2+ pins 120), altium nets 155 (2+ pins 120); pins kicad 647 altium 647 common 647; split 0 merged 0
-CM5_MINIMA_3                         dialogs=0 kicad nets 221 (with 2+ pins 95), altium nets 228 (2+ pins 95); pins kicad 603 altium 597 common 597; split 2 merged 0
+CM5_MINIMA_3                         dialogs=0 kicad nets 221 (with 2+ pins 95), altium nets 226 (2+ pins 95); pins kicad 603 altium 597 common 597; split 0 merged 0
 multichannel_mixer                   dialogs=0 kicad nets 80 (with 2+ pins 79), altium nets 80 (2+ pins 79); pins kicad 280 altium 280 common 280; split 0 merged 0
 video                                dialogs=0 kicad nets 588 (with 2+ pins 371), altium nets 602 (2+ pins 371); pins kicad 2033 altium 2033 common 2033; split 0 merged 0
-RoyalBlue54L-Feather                 dialogs=0 kicad nets 95 (with 2+ pins 68), altium nets 113 (2+ pins 68); pins kicad 313 altium 313 common 313; split 1 merged 0
-jetson-agx-thor-baseboard            dialogs=0 kicad nets 1355 (with 2+ pins 893), altium nets 1501 (2+ pins 851); pins kicad 4712 altium 4667 common 4667; split 60 merged 0
-vme-wren                             dialogs=0 kicad nets 1800 (with 2+ pins 1307), altium nets 2018 (2+ pins 1245); pins kicad 6811 altium 6811 common 6811; split 108 merged 0
+RoyalBlue54L-Feather                 dialogs=0 kicad nets 95 (with 2+ pins 68), altium nets 112 (2+ pins 68); pins kicad 313 altium 313 common 313; split 0 merged 0
+jetson-agx-thor-baseboard            dialogs=0 kicad nets 1355 (with 2+ pins 893), altium nets 1482 (2+ pins 893); pins kicad 4712 altium 4667 common 4667; split 0 merged 0
+vme-wren                             dialogs=0 kicad nets 1800 (with 2+ pins 1307), altium nets 1912 (2+ pins 1307); pins kicad 6811 altium 6811 common 6811; split 0 merged 0
 done
