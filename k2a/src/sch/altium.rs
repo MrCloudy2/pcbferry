@@ -1463,7 +1463,21 @@ pub fn convert(
             .push(format!("symbol {m} is not in the schematic's library"));
     }
 
-    for (kind, segs) in [(27, &sch.wires), (26, &sch.buses)] {
+    // KiCad connects a label anywhere along a wire, Altium a port or power port (what global
+    // and hierarchical labels become) only at a wire's end, as KiCad's importer does: the wire
+    // is split where such a label sits on it
+    let cuts: Vec<P> = sch
+        .labels
+        .iter()
+        .filter(|l| l.kind != LabelKind::Local)
+        .map(|l| l.at)
+        .collect();
+    let wires: Vec<(P, P)> = sch
+        .wires
+        .iter()
+        .flat_map(|&(a, b)| split_at(a, b, &cuts))
+        .collect();
+    for (kind, segs) in [(27, &wires), (26, &sch.buses)] {
         for (i, (a, b)) in segs.iter().enumerate() {
             if kind == 26 && out.plan.harness_segments.contains(&i) {
                 // A bus joining harness ports and entries only: a signal harness
@@ -1634,6 +1648,52 @@ pub fn convert(
     ));
     doc.streams.insert("Storage".into(), storage.encode());
     (doc, out.report)
+}
+
+/// The wire from `a` to `b` in pieces, split at each of `cuts` that lies on it between its ends
+fn split_at(a: P, b: P, cuts: &[P]) -> Vec<(P, P)> {
+    let inside = |q: &P| {
+        let cross =
+            (b.x - a.x) as i128 * (q.y - a.y) as i128 - (b.y - a.y) as i128 * (q.x - a.x) as i128;
+        cross == 0
+            && *q != a
+            && *q != b
+            && q.x >= a.x.min(b.x)
+            && q.x <= a.x.max(b.x)
+            && q.y >= a.y.min(b.y)
+            && q.y <= a.y.max(b.y)
+    };
+    let mut pts: Vec<P> = cuts.iter().copied().filter(inside).collect();
+    pts.sort_by_key(|q| (q.x - a.x).abs() + (q.y - a.y).abs());
+    pts.dedup();
+    let mut out = Vec::with_capacity(pts.len() + 1);
+    let mut from = a;
+    for q in pts {
+        out.push((from, q));
+        from = q;
+    }
+    out.push((from, b));
+    out
+}
+
+#[cfg(test)]
+#[test]
+fn wires_split_under_ports() {
+    let p = |x, y| P { x, y };
+    // A global label part way along a wire: two wires meeting at the label
+    assert_eq!(
+        split_at(p(0, 0), p(100, 0), &[p(40, 0), p(40, 1), p(100, 0)]),
+        vec![(p(0, 0), p(40, 0)), (p(40, 0), p(100, 0))]
+    );
+    // Drawn the other way, two labels on it
+    assert_eq!(
+        split_at(p(0, 100), p(0, 0), &[p(0, 30), p(0, 60)]),
+        vec![
+            (p(0, 100), p(0, 60)),
+            (p(0, 60), p(0, 30)),
+            (p(0, 30), p(0, 0))
+        ]
+    );
 }
 
 /// Division rounding up, for lengths that are never negative
