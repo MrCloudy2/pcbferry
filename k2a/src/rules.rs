@@ -17,6 +17,7 @@ mod kind {
     pub const SHORT_CIRCUIT: (u16, &str) = (15, "ShortCircuit");
     pub const UNROUTED_NET: (u16, &str) = (16, "UnRoutedNet");
     pub const MINIMUM_ANNULAR_RING: (u16, &str) = (19, "MinimumAnnularRing");
+    pub const NET_ANTENNAE: (u16, &str) = (56, "NetAntennae");
     pub const POLYGON_CONNECT: (u16, &str) = (20, "PolygonConnect");
     pub const HOLE_SIZE: (u16, &str) = (42, "HoleSize");
     pub const DIFF_PAIRS_ROUTING: (u16, &str) = (51, "DiffPairsRouting");
@@ -412,16 +413,38 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
         );
     }
     if let Some(r) = pr.rules.min_annular {
+        // KiCad checks the ring of vias and plated holes, not of unplated ones (jetson's J2
+        // mounting holes: 3 mm in a 3.05 mm pad)
         w.rule(
             kind::MINIMUM_ANNULAR_RING,
             "MinimumAnnularRing",
-            "All",
+            "IsVia Or (IsPad And (PadIsPlated = 'True'))",
             "All",
             1,
             |p| {
                 p.set("MINIMUMRING", mil(r));
             },
         );
+    }
+    // Dangling vias and tracks are warnings in KiCad unless the board says otherwise: the rules
+    // are written disabled then, so Altium does not add its own default for every object
+    for (name, scope, on) in [
+        ("NetAntennae_Vias", "IsVia", pr.rules.dangling_via_error),
+        (
+            "NetAntennae",
+            "IsTrack Or IsArc",
+            pr.rules.dangling_track_error,
+        ),
+    ] {
+        w.rule(kind::NET_ANTENNAE, name, scope, "All", 1, |p| {
+            p.remove("ENABLED")
+                .bool("ENABLED", on)
+                .set("NETANTENNAETOLERANCE", "0mil");
+            if !on {
+                p.remove("COMMENT")
+                    .set("COMMENT", "KiCad reports this as a warning");
+            }
+        });
     }
     if let Some(g) = pr.rules.min_copper_edge {
         // KiCad's is copper to edge; Altium's takes every object, silkscreen too, which
@@ -850,5 +873,49 @@ mod tests {
         let zone = get("PolygonConnect_Polygon 0").unwrap();
         assert_eq!(zone["POLYGONRELIEFANGLE"], "90 Angle");
         assert!(diag["PRIORITY"] < zone["PRIORITY"]);
+    }
+
+    /// The annular ring of vias and plated pads only; dangling copper checked only where KiCad
+    /// calls it an error
+    #[test]
+    fn annular_ring_and_antennae_as_kicad_checks_them() {
+        let p = crate::project::parse(
+            r#"{"board": {"design_settings": {"rules": {"min_via_annular_width": 0.1},
+                 "rule_severities": {"via_dangling": "error", "track_dangling": "warning"}}}}"#,
+        )
+        .unwrap();
+        let mut doc = Doc::default();
+        write(&mut doc, &Board::default(), Some(&p), &[]);
+        let r = rules(&doc);
+        let get = |name: &str| {
+            r.iter()
+                .find(|(_, kv)| kv["NAME"] == name)
+                .unwrap()
+                .1
+                .clone()
+        };
+        assert_eq!(
+            get("MinimumAnnularRing")["SCOPE1EXPRESSION"],
+            "IsVia Or (IsPad And (PadIsPlated = 'True'))"
+        );
+        let (vias, tracks) = (get("NetAntennae_Vias"), get("NetAntennae"));
+        assert_eq!(
+            (vias["ENABLED"].as_str(), vias["SCOPE1EXPRESSION"].as_str()),
+            ("TRUE", "IsVia")
+        );
+        assert_eq!(
+            (
+                tracks["ENABLED"].as_str(),
+                tracks["SCOPE1EXPRESSION"].as_str()
+            ),
+            ("FALSE", "IsTrack Or IsArc")
+        );
+        // each key once: Altium reads the first
+        let d = String::from_utf8_lossy(&doc.storages["Rules6"].data).into_owned();
+        let rule = d.split("NAME=NetAntennae|").nth(1).unwrap();
+        assert_eq!(
+            rule.split('\0').next().unwrap().matches("ENABLED=").count(),
+            1
+        );
     }
 }

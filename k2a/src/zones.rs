@@ -106,16 +106,15 @@ fn highest_priority_pours_first() {
 }
 
 /// A rule area as Altium keep-out regions: on the Keep-Out layer when it covers every copper
-/// layer, else one per copper layer
+/// layer, else one per copper layer. Keeping pours out is a polygon cutout on each layer instead:
+/// a keep-out's Copper restriction also takes copper text, which KiCad's rule areas leave alone
+/// (vme-wren's layer numbers, in a rule area that keeps everything out)
 fn keepout(doc: &mut Doc, b: &Board, z: &crate::kicad::Zone, report: &mut Report) {
     if z.outline.len() < 3 {
         return;
     }
-    let bits = (z.no_vias as u8)
-        | (z.no_tracks as u8) << 1
-        | (z.no_pour as u8) << 2
-        | if z.no_pads { 0x18 } else { 0 };
-    if bits == 0 {
+    let bits = (z.no_vias as u8) | (z.no_tracks as u8) << 1 | if z.no_pads { 0x18 } else { 0 };
+    if bits == 0 && !z.no_pour {
         if !z.no_footprints {
             return;
         }
@@ -137,17 +136,26 @@ fn keepout(doc: &mut Doc, b: &Board, z: &crate::kicad::Zone, report: &mut Report
     }
     cu.sort();
     cu.dedup();
-    let all = cu.len() == b.copper.len();
-    let kind = crate::convert::RegionKind::Keepout(bits);
-    if all {
-        let l = crate::convert::Layer {
-            v6: 56,
-            v7: 0x0103_000d,
-        };
-        crate::convert::region(doc, l, &z.outline, 0, 0xffff, kind);
-    } else {
-        for c in cu {
-            if let Some(l) = layer_for_zone(b, &c) {
+    if bits != 0 {
+        let kind = crate::convert::RegionKind::Keepout(bits);
+        if cu.len() == b.copper.len() {
+            let l = crate::convert::Layer {
+                v6: 56,
+                v7: 0x0103_000d,
+            };
+            crate::convert::region(doc, l, &z.outline, 0, 0xffff, kind);
+        } else {
+            for c in &cu {
+                if let Some(l) = layer_for_zone(b, c) {
+                    crate::convert::region(doc, l, &z.outline, 0, 0xffff, kind);
+                }
+            }
+        }
+    }
+    if z.no_pour {
+        for c in &cu {
+            if let Some(l) = layer_for_zone(b, c) {
+                let kind = crate::convert::RegionKind::PolygonCutout;
                 crate::convert::region(doc, l, &z.outline, 0, 0xffff, kind);
             }
         }
@@ -185,4 +193,52 @@ fn fill(doc: &mut Doc, l: crate::convert::Layer, pts: &[Pt], net: usize, polygon
     let mut r = Buf::default();
     r.u8(11).block(&s.0);
     doc.storage("Regions6").push(&r.0);
+}
+
+/// A rule area that keeps everything out: one keep-out for vias, tracks and pads on the Keep-Out
+/// layer, and a polygon cutout per copper layer, so copper text inside it stays allowed
+#[test]
+fn pour_keepouts_are_polygon_cutouts() {
+    let b = crate::kicad::read(
+        r#"(kicad_pcb (version 20240108) (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
+            (net 0 "")
+            (zone (net 0) (net_name "") (layers "*.Cu")
+              (keepout (tracks not_allowed) (vias not_allowed) (pads not_allowed)
+                       (copperpour not_allowed) (footprints allowed))
+              (polygon (pts (xy 0 0) (xy 5 0) (xy 5 5) (xy 0 5))))
+            (zone (net 0) (net_name "") (layer "F.Cu")
+              (keepout (tracks allowed) (vias allowed) (pads allowed)
+                       (copperpour not_allowed) (footprints allowed))
+              (polygon (pts (xy 10 0) (xy 15 0) (xy 15 5) (xy 10 5)))))"#,
+    )
+    .unwrap();
+    let mut doc = Doc::default();
+    write(&mut doc, &b, &mut Report::default());
+    // (layer, keep-out flag, KIND, KEEPOUTRESTRICTIONS) of each region
+    let d = &doc.storages["Regions6"].data;
+    let mut regions = Vec::new();
+    let mut i = 0;
+    while i < d.len() {
+        let n = u32::from_le_bytes(d[i + 1..i + 5].try_into().unwrap()) as usize;
+        let r = &d[i + 5..i + 5 + n];
+        let text = String::from_utf8_lossy(r);
+        let prop = |k: &str| {
+            text.split('|')
+                .find_map(|kv| kv.strip_prefix(&format!("{k}=")))
+                .map(|v| v.split('\0').next().unwrap_or_default().to_string())
+        };
+        regions.push((r[0], r[2], prop("KIND"), prop("KEEPOUTRESTRICTIONS")));
+        i += 5 + n;
+    }
+    let s = |v: &str| Some(v.to_string());
+    // Keep-out first, then the cutouts layer by layer (B.Cu is 32, F.Cu 1)
+    assert_eq!(
+        regions,
+        vec![
+            (56, 2, s("0"), s("27")),
+            (32, 0, s("1"), None),
+            (1, 0, s("1"), None),
+            (1, 0, s("1"), None),
+        ]
+    );
 }

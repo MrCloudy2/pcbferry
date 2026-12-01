@@ -335,6 +335,8 @@ pub(crate) enum RegionKind {
     BoardCutout,
     /// A keep-out with Altium's restriction bits
     Keepout(u8),
+    /// Keeps polygons from pouring there, and nothing else
+    PolygonCutout,
 }
 
 impl Ctx<'_> {
@@ -349,7 +351,14 @@ pub(crate) fn region(doc: &mut Doc, l: Layer, pts: &[Pt], net: usize, comp: u16,
     {
         let mut props = Props::new();
         props.set("V7_LAYER", layer_name_v7(l));
-        props.num("KIND", 0);
+        props.num(
+            "KIND",
+            if kind == RegionKind::PolygonCutout {
+                1
+            } else {
+                0
+            },
+        );
         props.bool("ISBOARDCUTOUT", kind == RegionKind::BoardCutout);
         props.bool("ISSHAPEBASED", false);
         props.num("SUBPOLYINDEX", -1);

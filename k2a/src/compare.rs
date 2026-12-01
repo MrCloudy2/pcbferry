@@ -623,14 +623,23 @@ pub fn compare(orig: &Board, back: &Board) -> Comparison {
         .filter(|z| z.keepout && (z.no_vias || z.no_tracks || z.no_pour || z.no_pads))
     {
         let (s, a) = (sig(orig, z), poly_area(&z.outline));
-        // Altium keep-outs are on one copper layer or on all of them
-        let parts: Vec<_> = if s.0.len() == orig.copper.len() {
-            vec![s]
-        } else {
-            s.0.iter()
-                .map(|l| (vec![l.clone()], s.1, s.2, s.3, s.4))
-                .collect()
-        };
+        // Altium keep-outs are on one copper layer or on all of them, and keep out vias,
+        // tracks and pads; pours are kept out by a polygon cutout on each layer, which comes
+        // back as a rule area of its own
+        let mut parts: Vec<_> = Vec::new();
+        if s.1 || s.2 || s.4 {
+            if s.0.len() == orig.copper.len() {
+                parts.push((s.0.clone(), s.1, s.2, false, s.4));
+            } else {
+                parts.extend(s.0.iter().map(|l| (vec![l.clone()], s.1, s.2, false, s.4)));
+            }
+        }
+        if s.3 {
+            parts.extend(
+                s.0.iter()
+                    .map(|l| (vec![l.clone()], false, false, true, false)),
+            );
+        }
         for s in parts {
             ck.total += 1;
             match kb
