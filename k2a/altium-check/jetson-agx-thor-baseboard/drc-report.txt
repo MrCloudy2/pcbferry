@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
-PCB File : C:\altium-check\results\full15\jetson-agx-thor-baseboard\jetson-agx-thor-baseboard.altium-ascii.PcbDoc
-Date     : 30/11/2026
-Time     : 19:40:09
+PCB File : C:\altium-check\out16\chk-jetson\jetson-agx-thor-baseboard.altium-ascii.PcbDoc
+Date     : 01/12/2026
+Time     : 00:04:19
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 46')),(All)
 Rule Violations :0
@@ -157,13 +157,7 @@ Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
 Rule Violations :0
 
 Processing Rule : Un-Routed Net Constraint ( (All) )
-   Violation between Un-Routed Net Constraint: Net /Expansion connector/+12V_FMC Between Pad J18-C37(823.819mil,1143.504mil) on Bottom Layer And Pad J18-C35(823.819mil,1243.504mil) on Bottom Layer 
-   Violation between Un-Routed Net Constraint: Net /Expansion connector/+12V_FMC Between Pad J18-L37(423.819mil,1143.504mil) on Bottom Layer And Pad J18-C37(823.819mil,1143.504mil) on Bottom Layer 
-   Violation between Un-Routed Net Constraint: Net /Expansion connector/+V_{ADJ} Between Pad J18-F40(673.819mil,993.504mil) on Bottom Layer And Pad J18-E39(723.819mil,1043.504mil) on Bottom Layer 
-   Violation between Un-Routed Net Constraint: Net /Expansion connector/+V_{ADJ} Between Pad J18-H40(573.819mil,993.504mil) on Bottom Layer And Pad J18-G39(623.819mil,1043.504mil) on Bottom Layer 
-   Violation between Un-Routed Net Constraint: Net /Expansion connector/+12V_FMC Between Pad J18-L37(423.819mil,1143.504mil) on Bottom Layer And Pad J18-L36(423.819mil,1193.504mil) on Bottom Layer 
-   Violation between Un-Routed Net Constraint: Net /Expansion connector/+12V_FMC Between Pad J18-L40(423.819mil,993.504mil) on Bottom Layer And Pad J18-L37(423.819mil,1143.504mil) on Bottom Layer 
-Rule Violations :6
+Rule Violations :0
 
 Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
 Rule Violations :0
@@ -207,6 +201,6 @@ Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (
 Rule Violations :0
 
 
-Violations Detected : 8
+Violations Detected : 2
 Waived Violations : 0
-Time Elapsed        : 00:00:21
+Time Elapsed        : 00:00:19

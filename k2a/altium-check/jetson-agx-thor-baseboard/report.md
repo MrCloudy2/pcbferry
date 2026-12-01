@@ -34,7 +34,7 @@ kicad2altium printed: 1125 components, 4862 pads, 3235 vias, 361308 tracks, 3282
 | polygons | 100 | 100 |
 | regions | 309 | 173 |
 | component bodies | 0 | 0 |
-| rules | 187 | 187 |
+| rules | 191 | 191 |
 | classes | 23 | 23 |
 
 Inside components (group iterator): pads=4862 tracks=222900 arcs=966 texts=3411 regions=136 fills=0 bodies=0.
@@ -43,7 +43,7 @@ Altium's board iterator does not visit every primitive inside components; their 
 
 ## 5. Polygons
 
-Repour All: before polygons=100 pour primitives=120; after polygons=100 pour primitives=709. No error or dialog. Polygons left with no copper after the repour: 0.
+Repour All: before polygons=100 pour primitives=120; after polygons=100 pour primitives=703. No error or dialog. Polygons left with no copper after the repour: 0.
 
 ## 6. DRC
 
@@ -101,7 +101,7 @@ Default options, after the repour. Violations per rule (Altium stops at 500):
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 24')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 20')),(All)
      0  Short-Circuit Constraint (Allowed=No) (All),(All)
-     6  Un-Routed Net Constraint ( (All) )
+     0  Un-Routed Net Constraint ( (All) )
      0  Modified Polygon (Allow modified: No), (Allow shelved: No)
      0  Width Constraint (Min=3.815mil) (Max=78.74mil) (Preferred=3.937mil) (All)
      0  Routing Topology Rule(Topology=Shortest) (All)
@@ -115,7 +115,7 @@ Default options, after the repour. Violations per rule (Altium stops at 500):
      0  Net Antennae (Tolerance=0mil) (All)
      0  Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
      0  Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
-     8  TOTAL
+     2  TOTAL
 ```
 
 ## 7. Saved back

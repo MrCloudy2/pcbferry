@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
-PCB File : C:\altium-check\results\full13\video\video.altium-ascii.PcbDoc
-Date     : 30/11/2026
-Time     : 18:54:24
+PCB File : C:\altium-check\out16\chk-video\video.altium-ascii.PcbDoc
+Date     : 01/12/2026
+Time     : 00:12:19
 
 Processing Rule : Clearance Constraint (Gap=7.854mil) (InNetClass('pwr')),(All)
 Rule Violations :0

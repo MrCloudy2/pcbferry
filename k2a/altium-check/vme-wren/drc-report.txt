@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
-PCB File : C:\altium-check\results\full15\vme-wren\vme-wren.altium-ascii.PcbDoc
-Date     : 30/11/2026
-Time     : 19:34:16
+PCB File : C:\altium-check\out16\chk-vme-wren\vme-wren.altium-ascii.PcbDoc
+Date     : 01/12/2026
+Time     : 00:17:11
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 108')),(All)
 Rule Violations :0
@@ -476,4 +476,4 @@ Rule Violations :0
 
 Violations Detected : 100
 Waived Violations : 0
-Time Elapsed        : 00:00:17
+Time Elapsed        : 00:00:15

@@ -1,12 +1,12 @@
 Protel Design System Design Rule Check
-PCB File : C:\altium-check\results\full13\ecc83-pp_v2\ecc83-pp_v2.altium-ascii.PcbDoc
-Date     : 30/11/2026
-Time     : 17:34:12
+PCB File : C:\altium-check\out16\chk-ecc83-pp_v2\ecc83-pp_v2.altium-ascii.PcbDoc
+Date     : 01/12/2026
+Time     : 00:06:40
 
-Processing Rule : Clearance Constraint (Gap=20mil) (All),(All)
+Processing Rule : Clearance Constraint (Gap=19.98mil) (All),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=25mil) (InNamedPolygon('Polygon 0')),(All)
+Processing Rule : Clearance Constraint (Gap=24.98mil) (InNamedPolygon('Polygon 0')),(All)
 Rule Violations :0
 
 Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
@@ -33,7 +33,7 @@ Rule Violations :0
 Processing Rule : Hole Size Constraint (Min=11.811mil) (Max=125.984mil) (All)
 Rule Violations :0
 
-Processing Rule : Hole To Hole Clearance (Gap=9.842mil) (All),(All)
+Processing Rule : Hole To Hole Clearance (Gap=9.823mil) (All),(All)
 Rule Violations :0
 
 Processing Rule : Minimum Solder Mask Sliver (Gap=0mil) (All),(All)

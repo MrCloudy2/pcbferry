@@ -6,12 +6,11 @@ Professional 26.11.1. KiCad's demos at 10.0.7 were converted by kicad2altium fro
 saved back, repoured and DRC-checked by DelphiScript driven from the shell. The fixes that
 branch makes, and what is still open, are in its pull request.
 
-First run 2026-11-19; boards and schematics checked again on 2026-11-30, after the fixes for
-Altium's repour and DRC: pic_programmer, StickHub and video at `c6ba86b`, vme-wren and jetson at
-`9130f05` (which adds the via pads KiCad leaves out; the four other boards have no such vias, so
-their output is the same), ecc83-pp_v2 and the schematics at `9ea744a` (the commits since change
-only board clearances, by KiCad's 0.0005 mm tolerance, and those via pads; ecc83-pp_v2 had no
-violation to lose and has no vias). Before any of the fixes (the PcbDocs of CI run
+First run 2026-11-19; boards and schematics checked again on 2026-11-30 and 2026-12-01, after
+the fixes for Altium's repour and DRC: ecc83-pp_v2, pic_programmer, video, vme-wren and jetson at
+`f74052e` (which gives round pads KiCad's 45° thermal spokes), StickHub at `c6ba86b` (its output
+is the same at `f74052e`: no via pads to leave out and no round pad in a pour), the schematics at
+`9ea744a` (the commits since change only boards). Before any of the fixes (the PcbDocs of CI run
 44501452423) every board failed to open: "The following exception occurred whilst loading
 section Board6 / Pads6: Catastrophic failure", and came up with no pads and no layer stack.
 
@@ -57,7 +56,7 @@ repour), for the boards the brief names. Each board's report: [ecc83-pp_v2](ecc8
 | StickHub | 0 | 0 | 0 | 0 | 0 | **0** | 500 (stopped) |
 | video | 0 | 0 | 0 | 0 | 0 | **0** | 500 (stopped) |
 | vme-wren (134 pours) | 0 | 6 | 0 | 17 | 77 net antennae | **100** | 500 (stopped) |
-| jetson-agx-thor-baseboard (100 pours) | 0 | 0 | 6 | 0 | 2 annular ring | **8** | 500 (stopped) |
+| jetson-agx-thor-baseboard (100 pours) | 0 | 0 | 0 | 0 | 2 annular ring | **2** | 500 (stopped) |
 
 No dialog on open on any of them, and Repour All runs without error. What is left, board by board:
 
@@ -70,10 +69,9 @@ No dialog on open on any of them, and Repour All runs without error. What is lef
   too (92 dangling vias). The shorts and clearance violations are all copper text: the glyphs
   above, and 12 layer-number texts inside a keep-out (Altium's keep-outs take copper text,
   KiCad's rule areas do not).
-- **jetson**: no clearance violation is left. The 6 un-routed connections are pads of the FMC connector J18 that KiCad joins
-  through 0.5 mm thermal spokes at a 1.27 mm pitch, where Altium's relief of the same size leaves
-  them cut off. KiCad's own DRC of jetson reports 357 zone clearance errors against its custom
-  1 mm rule, a different check.
+- **jetson**: no clearance or un-routed violation is left; the 2 are the annular ring of two
+  pads of J2 (0.025 mm against the 0.125 mm minimum written from KiCad's settings). KiCad's own DRC of jetson
+  reports 357 zone clearance errors against its custom 1 mm rule, a different check.
 
 The earlier figures (right column) were cut short: Altium stops a DRC at 500 violations, and on
 StickHub, video, vme-wren and jetson the first rules took them all, so later rules were never
@@ -92,6 +90,13 @@ out on that layer (`remove_unused_layers`, on 4370 of vme-wren's 4374 vias and 4
 Those pads are now left out in Altium too: kicad2altium works out the layers as KiCad's
 `PCB_VIA::FlashLayer` does, which matches KiCad's own answer on all 4374 vias of vme-wren
 (34871 pads), and Altium's ASCII save shows every one of them back as removed (2519 on jetson).
+That left jetson with 8: 2 annular ring and 6 pads of the FMC connector J18 (0.64 mm round, at a
+1.27 mm pitch) cut off from their pours. Every relief was written at "90 Angle", along the pad's
+axes, where Altium's 0.5 mm spokes run into the neighbouring pads' clearance; KiCad runs a round
+pad's spokes at 45° unless the pad sets `thermal_bridge_angle`, so between the neighbours. Those
+pads now get a "45 Angle" Polygon Connect rule of their own, ahead of their zone's rule. On
+ecc83-pp_v2, pic_programmer, video and vme-wren it reaches other parts' round pads in a pour, and
+their results are the same as before it (the same violations, line for line, and no pour empty).
 
 ## Schematics
 

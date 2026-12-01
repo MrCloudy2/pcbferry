@@ -49,7 +49,7 @@
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 24')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 20')),(All)
      0  Short-Circuit Constraint (Allowed=No) (All),(All)
-     6  Un-Routed Net Constraint ( (All) )
+     0  Un-Routed Net Constraint ( (All) )
      0  Modified Polygon (Allow modified: No), (Allow shelved: No)
      0  Width Constraint (Min=3.815mil) (Max=78.74mil) (Preferred=3.937mil) (All)
      0  Routing Topology Rule(Topology=Shortest) (All)
@@ -63,4 +63,4 @@
      0  Net Antennae (Tolerance=0mil) (All)
      0  Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
      0  Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
-     8  TOTAL
+     2  TOTAL

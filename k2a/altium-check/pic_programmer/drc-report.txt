@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
-PCB File : C:\altium-check\results\full13\pic_programmer\pic_programmer.altium-ascii.PcbDoc
-Date     : 30/11/2026
-Time     : 18:48:37
+PCB File : C:\altium-check\out16\chk-pic_programmer\pic_programmer.altium-ascii.PcbDoc
+Date     : 01/12/2026
+Time     : 00:10:23
 
 Processing Rule : Clearance Constraint (Gap=9.823mil) (All),(All)
    Violation between Clearance Constraint: (Collision < 9.823mil) Between Text "1=>>" (4772.531mil,1192.14mil) on top_layer And Track (4775mil,1025mil)(4775mil,1900mil) on top_layer 

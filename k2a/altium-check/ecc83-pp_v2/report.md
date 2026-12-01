@@ -34,7 +34,7 @@ kicad2altium printed: 15 components, 34 pads, 0 vias, 429 tracks, 14 arcs, 45 te
 | polygons | 1 | 1 |
 | regions | 2 | 2 |
 | component bodies | 0 | 0 |
-| rules | 40 | 40 |
+| rules | 41 | 41 |
 | classes | 17 | 17 |
 
 Inside components (group iterator): pads=34 tracks=376 arcs=14 texts=15 regions=0 fills=0 bodies=0.
@@ -50,8 +50,8 @@ Repour All: before polygons=1 pour primitives=1; after polygons=1 pour primitive
 Default options, after the repour. Violations per rule (Altium stops at 500):
 
 ```
-0  Clearance Constraint (Gap=20mil) (All),(All)
-     0  Clearance Constraint (Gap=25mil) (InNamedPolygon('Polygon 0')),(All)
+0  Clearance Constraint (Gap=19.98mil) (All),(All)
+     0  Clearance Constraint (Gap=24.98mil) (InNamedPolygon('Polygon 0')),(All)
      0  Short-Circuit Constraint (Allowed=No) (All),(All)
      0  Un-Routed Net Constraint ( (All) )
      0  Modified Polygon (Allow modified: No), (Allow shelved: No)
@@ -60,7 +60,7 @@ Default options, after the repour. Violations per rule (Altium stops at 500):
      0  Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
      0  Minimum Annular Ring (Minimum=1.968mil) (All)
      0  Hole Size Constraint (Min=11.811mil) (Max=125.984mil) (All)
-     0  Hole To Hole Clearance (Gap=9.842mil) (All),(All)
+     0  Hole To Hole Clearance (Gap=9.823mil) (All),(All)
      0  Minimum Solder Mask Sliver (Gap=0mil) (All),(All)
      0  Silk To Solder Mask (Clearance=0mil) (All),(All)
      0  Silk to Silk (Clearance=0mil) (All),(All)

@@ -34,7 +34,7 @@ kicad2altium printed: 63 components, 247 pads, 6 vias, 1394 tracks, 65 arcs, 223
 | polygons | 1 | 1 |
 | regions | 8 | 4 |
 | component bodies | 0 | 0 |
-| rules | 43 | 43 |
+| rules | 44 | 44 |
 | classes | 18 | 18 |
 
 Inside components (group iterator): pads=247 tracks=1024 arcs=65 texts=78 regions=4 fills=0 bodies=0.
