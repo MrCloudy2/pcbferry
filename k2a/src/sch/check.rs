@@ -173,7 +173,12 @@ pub fn roundtrip(cli: &Path, input: &Path, doc: &Path) -> Result<Diff, Box<dyn s
         got.as_os_str(),
         back.as_os_str(),
     ])?;
-    let w = parse_netlist(&std::fs::read_to_string(&want)?)?;
+    let mut w = parse_netlist(&std::fs::read_to_string(&want)?)?;
+    // Net names as written for Altium: a backslash as '/' (see altium::net_name), which KiCad
+    // escapes in a net name
+    for (name, _) in w.nets.iter_mut() {
+        *name = name.replace('\\', "{slash}");
+    }
     let g = parse_netlist(&std::fs::read_to_string(&got)?)?;
     if std::env::var_os("K2A_KEEP").is_none() {
         let _ = std::fs::remove_dir_all(&dir);

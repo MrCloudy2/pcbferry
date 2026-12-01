@@ -238,7 +238,7 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
             .filter(|n| pr.class_of(n) == c.name)
             .enumerate()
         {
-            p.set(&format!("M{k}"), n.as_str());
+            p.set(&format!("M{k}"), crate::altium::net_name(n));
         }
         p.bool("SELECTED", false)
             .set("UNIQUEID", crate::convert::unique_id(2_000_000 + i));
