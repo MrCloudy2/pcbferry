@@ -276,6 +276,44 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
             prio += 1;
         }
     }
+    // KiCad's local clearances, a pad's over its footprint's, both over the net classes (the
+    // pads of pic_programmer's solder jumper are 0.25 mm apart, as their footprint allows, in a
+    // 0.28 mm class). After the zones', so a pour keeps its own distance from them
+    let mut local: Vec<(String, String, Nm)> = Vec::new();
+    for fp in b.footprints.iter().filter(|f| !f.reference.is_empty()) {
+        for p in &fp.pads {
+            if let Some(c) = p.clearance {
+                let name = format!("{}-{}", fp.reference, p.number);
+                local.push((name.clone(), format!("(Name = '{}')", quote(&name)), c));
+            }
+        }
+    }
+    for fp in b.footprints.iter().filter(|f| !f.reference.is_empty()) {
+        if let Some(c) = fp.clearance {
+            local.push((
+                fp.reference.clone(),
+                format!("InComponent('{}')", quote(&fp.reference)),
+                c,
+            ));
+        }
+    }
+    let mut seen = std::collections::HashSet::new();
+    for (name, scope, c) in local {
+        if !seen.insert(scope.clone()) {
+            continue;
+        }
+        w.rule(
+            kind::CLEARANCE,
+            &format!("Clearance_{name}"),
+            &scope,
+            "All",
+            prio,
+            |p| {
+                p.set("GAP", gap(c)).set("GENERICCLEARANCE", gap(c));
+            },
+        );
+        prio += 1;
+    }
     for c in &classes {
         if let Some(g) = c.clearance {
             w.rule(
@@ -916,6 +954,45 @@ mod tests {
         assert_eq!(
             rule.split('\0').next().unwrap().matches("ENABLED=").count(),
             1
+        );
+    }
+
+    /// A pad's own clearance, then its footprint's, ahead of the net classes
+    #[test]
+    fn local_clearances_over_the_classes() {
+        let b = crate::kicad::read(
+            r#"(kicad_pcb (version 20240108) (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
+                (net 0 "") (net 1 "VCC")
+                (footprint "x" (layer "F.Cu") (at 0 0)
+                  (property "Reference" "JP1" (at 0 0) (layer "F.SilkS"))
+                  (clearance 0.25)
+                  (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net 1 "VCC") (clearance 0.4))
+                  (pad "2" smd rect (at 2 0) (size 1 1) (layers "F.Cu") (net 1 "VCC"))))"#,
+        )
+        .unwrap();
+        let p = crate::project::parse(
+            r#"{"net_settings": {"classes": [{"name": "Default", "clearance": 0.2},
+                                             {"name": "POWER", "clearance": 0.28}],
+                                 "netclass_patterns": [{"netclass": "POWER", "pattern": "VCC"}]}}"#,
+        )
+        .unwrap();
+        let mut doc = Doc::default();
+        write(&mut doc, &b, Some(&p), &[]);
+        let r = rules(&doc);
+        let order: Vec<(String, String)> = r
+            .iter()
+            .filter(|(id, _)| *id == kind::CLEARANCE.0)
+            .map(|(_, kv)| (kv["SCOPE1EXPRESSION"].clone(), kv["PRIORITY"].clone()))
+            .collect();
+        let s = |a: &str, p: &str| (a.to_string(), p.to_string());
+        assert_eq!(
+            order,
+            vec![
+                s("(Name = 'JP1-1')", "1"),
+                s("InComponent('JP1')", "2"),
+                s("InNetClass('POWER')", "3"),
+                s("All", "4"),
+            ]
         );
     }
 }

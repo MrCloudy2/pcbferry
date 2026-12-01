@@ -152,6 +152,8 @@ pub struct Pad {
     /// Thermal spokes, in degrees from the pad's own axes: KiCad's default is 45 for round pads
     /// (and custom pads with a round anchor), 90 for the rest
     pub spoke_angle: f64,
+    /// The pad's own clearance, over its footprint's and its net class's
+    pub clearance: Option<Nm>,
 }
 
 impl Pad {
@@ -208,6 +210,8 @@ pub struct Footprint {
     /// `(attr ... exclude_from_bom board_only)`
     pub exclude_from_bom: bool,
     pub board_only: bool,
+    /// The footprint's own clearance for its pads, over their net class's
+    pub clearance: Option<Nm>,
     pub pads: Vec<Pad>,
     /// Graphics, already at their place on the board
     pub drawings: Vec<Drawing>,
@@ -603,6 +607,7 @@ fn pad(e: &Sexpr, place: &Placement, nets: &mut Nets) -> Option<Pad> {
         primitives,
         anchor_circle,
         spoke_angle,
+        clearance: e.arg_num("clearance", 0).map(mm),
     })
 }
 
@@ -625,6 +630,7 @@ fn footprint(e: &Sexpr, nets: &mut Nets) -> Option<Footprint> {
             .child("attr")
             .is_some_and(|a| a.has_atom("exclude_from_bom")),
         board_only: e.child("attr").is_some_and(|a| a.has_atom("board_only")),
+        clearance: e.arg_num("clearance", 0).map(mm),
         pads: Vec::new(),
         drawings: Vec::new(),
         texts: Vec::new(),
