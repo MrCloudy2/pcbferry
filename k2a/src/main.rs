@@ -121,7 +121,11 @@ fn run_check(input: &Path, doc: &Path) -> Result<bool, Box<dyn std::error::Error
         )
         .into());
     }
-    let orig = pcbferry_k2a::kicad::read(&std::fs::read_to_string(input)?)?;
+    let mut orig = pcbferry_k2a::kicad::read(&std::fs::read_to_string(input)?)?;
+    // Net names as written for Altium (a backslash as '/'; the conversion notes them)
+    for n in orig.nets.iter_mut() {
+        *n = pcbferry_k2a::altium::net_name(n);
+    }
     let got = pcbferry_k2a::kicad::read(&std::fs::read_to_string(&back)?)?;
     let c = pcbferry_k2a::compare::compare(&orig, &got);
     let _ = std::fs::remove_dir_all(&dir);

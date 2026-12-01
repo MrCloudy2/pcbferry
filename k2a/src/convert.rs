@@ -1313,6 +1313,9 @@ pub fn convert(
 
     c.board6();
 
+    for w in crate::altium::net_name_notes(b.nets.iter().skip(1).map(String::as_str)) {
+        c.report.warn(w);
+    }
     for (i, name) in b.nets.iter().enumerate().skip(1) {
         let mut p = Props::new();
         p.set("LAYER", "TOP")
@@ -1322,7 +1325,7 @@ pub fn convert(
         p.bool("KEEPOUT", false)
             .num("UNIONINDEX", 0)
             .bool("PRIMITIVELOCK", false);
-        p.set("NAME", name.as_str())
+        p.set("NAME", crate::altium::net_name(name))
             .bool("VISIBLE", true)
             .set("UNIQUEID", unique_id(1_000_000 + i));
         c.doc.storage("Nets6").push(&p.encode());

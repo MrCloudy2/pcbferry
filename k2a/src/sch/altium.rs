@@ -650,7 +650,7 @@ impl Out<'_> {
         } else {
             3
         };
-        let value = unescape(net);
+        let value = crate::altium::net_name(&unescape(net));
         let ground = orient == 3 || value.to_uppercase().contains("GND");
         let mut p = record(17);
         p.num("IndexInSheet", -1)
@@ -1167,7 +1167,7 @@ fn bus_members_spell_out_vectors() {
 /// A bus label naming an alias, `{ALIAS}` or `PREFIX{ALIAS}`, with the alias's members spelled
 /// out: an alias is a KiCad definition the SchDoc has no place for
 pub fn expand_alias(text: &str, aliases: &HashMap<String, Vec<String>>) -> String {
-    let t = unescape(&expand(text, aliases));
+    let t = crate::altium::net_name(&unescape(&expand(text, aliases)));
     // A group's vector members bit by bit: Altium reads `[a..b]` anywhere in a port's name as a
     // bus, and KiCad names the bits of `G{D[0..1]}` and `G{D0 D1}` alike (G.D0, G.D1). A group
     // without a prefix whose members share one (`{IOEXP.A IOEXP.B}`) is written with it
@@ -1617,6 +1617,21 @@ pub fn convert(
     }
     let warnings = std::mem::take(&mut out.plan.warnings);
     out.report.warnings.extend(warnings);
+    // Labels and sheet entries named with a backslash (see altium::net_name)
+    let names: std::collections::BTreeSet<String> = sch
+        .labels
+        .iter()
+        .map(|l| l.text.as_str())
+        .chain(
+            sch.sheets
+                .iter()
+                .flat_map(|s| s.pins.iter().map(|p| p.name.as_str())),
+        )
+        .map(unescape)
+        .collect();
+    out.report.warnings.extend(crate::altium::net_name_notes(
+        names.iter().map(String::as_str),
+    ));
     doc.streams.insert("Storage".into(), storage.encode());
     (doc, out.report)
 }
