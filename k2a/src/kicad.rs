@@ -98,6 +98,12 @@ pub struct Via {
     pub net: usize,
     pub tented_front: bool,
     pub tented_back: bool,
+    /// KiCad leaves out the via's pad on copper layers where nothing connects to it
+    pub remove_unused: bool,
+    /// ... except on its first and last layer
+    pub keep_end_layers: bool,
+    /// The inner layers a zone connects to it on, as KiCad saved them
+    pub zone_layers: Vec<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -143,6 +149,11 @@ pub struct Pad {
     pub primitives: Vec<Drawing>,
     /// Custom pads: the anchor is round (else rectangular)
     pub anchor_circle: bool,
+    /// Thermal spokes, in degrees from the pad's own axes: KiCad's default is 45 for round pads
+    /// (and custom pads with a round anchor), 90 for the rest
+    pub spoke_angle: f64,
+    /// The pad's own clearance, over its footprint's and its net class's
+    pub clearance: Option<Nm>,
 }
 
 impl Pad {
@@ -199,6 +210,8 @@ pub struct Footprint {
     /// `(attr ... exclude_from_bom board_only)`
     pub exclude_from_bom: bool,
     pub board_only: bool,
+    /// The footprint's own clearance for its pads, over their net class's
+    pub clearance: Option<Nm>,
     pub pads: Vec<Pad>,
     /// Graphics, already at their place on the board
     pub drawings: Vec<Drawing>,
@@ -572,6 +585,10 @@ fn pad(e: &Sexpr, place: &Placement, nets: &mut Nets) -> Option<Pad> {
         }
     }
     let anchor_circle = e.child("options").and_then(|o| o.arg_text("anchor", 0)) == Some("circle");
+    let round = shape == PadShape::Circle || (shape == PadShape::Custom && anchor_circle);
+    let spoke_angle =
+        e.arg_num("thermal_bridge_angle", 0)
+            .unwrap_or(if round { 45.0 } else { 90.0 });
     Some(Pad {
         number,
         kind,
@@ -589,6 +606,8 @@ fn pad(e: &Sexpr, place: &Placement, nets: &mut Nets) -> Option<Pad> {
         paste_margin: e.arg_num("solder_paste_margin", 0).map(mm),
         primitives,
         anchor_circle,
+        spoke_angle,
+        clearance: e.arg_num("clearance", 0).map(mm),
     })
 }
 
@@ -611,6 +630,7 @@ fn footprint(e: &Sexpr, nets: &mut Nets) -> Option<Footprint> {
             .child("attr")
             .is_some_and(|a| a.has_atom("exclude_from_bom")),
         board_only: e.child("attr").is_some_and(|a| a.has_atom("board_only")),
+        clearance: e.arg_num("clearance", 0).map(mm),
         pads: Vec::new(),
         drawings: Vec::new(),
         texts: Vec::new(),
@@ -857,6 +877,17 @@ pub fn read(source: &str) -> Result<Board, Box<dyn std::error::Error>> {
                     net: nets.of(e),
                     tented_front: tent.map(|t| t.has_atom("front")).unwrap_or(false),
                     tented_back: tent.map(|t| t.has_atom("back")).unwrap_or(false),
+                    remove_unused: e.flag("remove_unused_layers").unwrap_or(false),
+                    keep_end_layers: e.flag("keep_end_layers").unwrap_or(false),
+                    zone_layers: e
+                        .child("zone_layer_connections")
+                        .map(|c| {
+                            c.args()
+                                .iter()
+                                .filter_map(|v| v.text().map(String::from))
+                                .collect()
+                        })
+                        .unwrap_or_default(),
                 });
             }
             Some("footprint") | Some("module") => b.footprints.extend(footprint(e, &mut nets)),
@@ -872,5 +903,87 @@ pub fn read(source: &str) -> Result<Board, Box<dyn std::error::Error>> {
         }
     }
     b.nets = nets.names;
+    join_unconnected_pads(&mut b);
     Ok(b)
+}
+
+/// Pads of one footprint with the same number are one pin (a thermal pad and the vias through
+/// it, say). KiCad lets them touch whatever their nets, and gives each unconnected one a net of
+/// its own, "unconnected-(U30C-DRAIN2-Pad52)_3"; Altium sees copper of different nets touching
+/// and reports a short. Such pads take the pin's one real net, or without one the first
+/// unconnected net among them
+fn join_unconnected_pads(b: &mut Board) {
+    let unconnected = |n: usize| {
+        b.nets
+            .get(n)
+            .is_some_and(|s| s.starts_with("unconnected-("))
+    };
+    let mut to: HashMap<usize, usize> = HashMap::new();
+    for fp in &b.footprints {
+        let mut pins: HashMap<&str, Vec<usize>> = HashMap::new();
+        for p in &fp.pads {
+            if !p.number.is_empty() && p.net != 0 {
+                pins.entry(p.number.as_str()).or_default().push(p.net);
+            }
+        }
+        for nets in pins.values() {
+            let real: Vec<usize> = nets.iter().copied().filter(|&n| !unconnected(n)).collect();
+            let target = match real.as_slice() {
+                [] => nets[0],
+                [r, rest @ ..] if rest.iter().all(|x| x == r) => *r,
+                _ => continue, // pads of one number on different real nets: left as they are
+            };
+            for &n in nets {
+                if n != target && unconnected(n) {
+                    to.insert(n, target);
+                }
+            }
+        }
+    }
+    if to.is_empty() {
+        return;
+    }
+    let map = |n: &mut usize| {
+        if let Some(&t) = to.get(n) {
+            *n = t;
+        }
+    };
+    for fp in &mut b.footprints {
+        for p in &mut fp.pads {
+            map(&mut p.net);
+            p.primitives.iter_mut().for_each(|d| map(&mut d.net));
+        }
+        fp.drawings.iter_mut().for_each(|d| map(&mut d.net));
+    }
+    b.tracks.iter_mut().for_each(|t| map(&mut t.net));
+    b.arcs.iter_mut().for_each(|a| map(&mut a.net));
+    b.vias.iter_mut().for_each(|v| map(&mut v.net));
+    b.zones.iter_mut().for_each(|z| map(&mut z.net));
+    b.drawings.iter_mut().for_each(|d| map(&mut d.net));
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn same_number_pads_share_an_unconnected_net() {
+        let b = super::read(
+            r#"(kicad_pcb (version 20241229) (generator "pcbnew")
+  (net 0 "") (net 1 "unconnected-(U1-EP-Pad57)") (net 2 "unconnected-(U1-EP-Pad57)_1")
+  (net 3 "GND") (net 4 "unconnected-(U1-GND-Pad3)")
+  (footprint "x" (layer "F.Cu") (at 10 10)
+    (pad "57" smd rect (at 0 0) (size 2 2) (layers "F.Cu") (net 1 "unconnected-(U1-EP-Pad57)"))
+    (pad "57" thru_hole circle (at 0.5 0) (size 0.6 0.6) (drill 0.3) (layers "*.Cu") (net 2 "unconnected-(U1-EP-Pad57)_1"))
+    (pad "3" thru_hole circle (at 3 0) (size 0.6 0.6) (drill 0.3) (layers "*.Cu") (net 4 "unconnected-(U1-GND-Pad3)"))
+    (pad "3" smd rect (at 3 0) (size 1 1) (layers "F.Cu") (net 3 "GND"))
+    (pad "4" smd rect (at 5 0) (size 1 1) (layers "F.Cu") (net 2 "unconnected-(U1-EP-Pad57)_1"))))"#,
+        )
+        .unwrap();
+        let net = |i: usize| b.nets[b.footprints[0].pads[i].net].as_str();
+        assert_eq!(net(0), "unconnected-(U1-EP-Pad57)");
+        assert_eq!(net(1), "unconnected-(U1-EP-Pad57)");
+        // A real net wins over an unconnected one
+        assert_eq!(net(2), "GND");
+        // The net changes everywhere, so another pad on it follows
+        assert_eq!(net(4), "unconnected-(U1-EP-Pad57)");
+    }
 }

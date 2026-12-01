@@ -25,6 +25,9 @@ pub struct Rules {
     pub min_copper_edge: Option<Nm>,
     pub min_annular: Option<Nm>,
     pub min_silk_clearance: Option<Nm>,
+    /// KiCad reports a dangling via or track as an error, not its default warning
+    pub dangling_via_error: bool,
+    pub dangling_track_error: bool,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -78,6 +81,8 @@ pub fn parse(text: &str) -> Result<Project, serde_json::Error> {
         }
     }
     let r = &v["board"]["design_settings"]["rules"];
+    let sev = &v["board"]["design_settings"]["rule_severities"];
+    let error = |sev: &Value, key: &str| sev.get(key).and_then(Value::as_str) == Some("error");
     p.rules = Rules {
         min_clearance: len(r, "min_clearance"),
         min_track_width: len(r, "min_track_width"),
@@ -87,6 +92,8 @@ pub fn parse(text: &str) -> Result<Project, serde_json::Error> {
         min_copper_edge: len(r, "min_copper_edge_clearance"),
         min_annular: len(r, "min_via_annular_width"),
         min_silk_clearance: len(r, "min_silk_clearance"),
+        dangling_via_error: error(sev, "via_dangling"),
+        dangling_track_error: error(sev, "track_dangling"),
     };
     Ok(p)
 }

@@ -17,11 +17,13 @@ mod kind {
     pub const SHORT_CIRCUIT: (u16, &str) = (15, "ShortCircuit");
     pub const UNROUTED_NET: (u16, &str) = (16, "UnRoutedNet");
     pub const MINIMUM_ANNULAR_RING: (u16, &str) = (19, "MinimumAnnularRing");
+    pub const NET_ANTENNAE: (u16, &str) = (56, "NetAntennae");
     pub const POLYGON_CONNECT: (u16, &str) = (20, "PolygonConnect");
     pub const HOLE_SIZE: (u16, &str) = (42, "HoleSize");
     pub const DIFF_PAIRS_ROUTING: (u16, &str) = (51, "DiffPairsRouting");
     pub const HOLE_TO_HOLE: (u16, &str) = (52, "HoleToHoleClearance");
     pub const MASK_SLIVER: (u16, &str) = (53, "MinimumSolderMaskSliver");
+    pub const SILK_TO_MASK: (u16, &str) = (54, "SilkToSolderMaskClearance");
     pub const SILK_TO_SILK: (u16, &str) = (55, "SilkToSilkClearance");
     pub const BOARD_OUTLINE: (u16, &str) = (63, "BoardOutlineClearance");
 }
@@ -75,12 +77,88 @@ impl Writer<'_> {
     }
 }
 
+/// KiCad's DRC passes a gap that misses its rule by up to 0.0005 mm (its DRC epsilon); Altium
+/// has no such margin, and flagged video's 0.1995 mm gaps against 0.2 mm by the dozen
+const DRC_EPSILON: Nm = 500;
+
+/// A clearance as Altium checks it, KiCad's less its DRC epsilon
+fn gap(g: Nm) -> String {
+    mil((g - DRC_EPSILON).max(0))
+}
+
+/// A name inside a query's quotes
+fn quote(name: &str) -> String {
+    name.replace('\'', "''")
+}
+
 fn scope_class(name: &str) -> String {
-    format!("InNetClass('{}')", name.replace('\'', "''"))
+    format!("InNetClass('{}')", quote(name))
+}
+
+/// The polygon itself, as a Polygon Connect rule's second scope must name it. InNamedPolygon
+/// matches only the copper a polygon has poured, so a connect rule scoped with it never reaches
+/// the pour being built and Altium falls back to the board-wide rule
+fn scope_polygon(name: &str) -> String {
+    format!("IsPolygon And (Name = '{}')", quote(name))
+}
+
+/// Whether KiCad runs a pad's thermal spokes diagonally: Altium's relief has only two angles,
+/// along the pad's axes ("90 Angle") or across them ("45 Angle")
+fn diagonal(p: &crate::kicad::Pad) -> bool {
+    let a = p.spoke_angle.rem_euclid(90.0);
+    (22.5..67.5).contains(&a)
+}
+
+/// The pads of a zone's net on its layers that KiCad joins with diagonal spokes, as a query, or
+/// None when there are none. A part whose every such pad is diagonal is named whole, else its
+/// pads one by one
+fn diagonal_pads(b: &Board, z: &crate::kicad::Zone) -> Option<String> {
+    use std::collections::BTreeMap;
+    // designator -> pad name -> (pads, diagonal pads)
+    let mut parts: BTreeMap<&str, BTreeMap<&str, (usize, usize)>> = BTreeMap::new();
+    for fp in &b.footprints {
+        if fp.reference.is_empty() {
+            continue;
+        }
+        for p in &fp.pads {
+            if p.net != z.net || !z.layers.iter().any(|l| p.on(l)) {
+                continue;
+            }
+            let e = parts
+                .entry(&fp.reference)
+                .or_default()
+                .entry(&p.number)
+                .or_default();
+            e.0 += 1;
+            e.1 += diagonal(p) as usize;
+        }
+    }
+    let mut terms = Vec::new();
+    for (part, pads) in &parts {
+        let diag: Vec<&str> = pads
+            .iter()
+            .filter(|(_, &(n, d))| 2 * d >= n && d > 0)
+            .map(|(name, _)| *name)
+            .collect();
+        if diag.is_empty() {
+            continue;
+        }
+        if diag.len() == pads.len() {
+            terms.push(format!("InComponent('{}')", quote(part)));
+        } else {
+            // A pad's Name in a query is "designator-number", though the pad shows the number
+            terms.extend(
+                diag.iter()
+                    .map(|n| format!("(Name = '{}')", quote(&format!("{part}-{n}")))),
+            );
+        }
+    }
+    (!terms.is_empty()).then(|| format!("IsPad And ({})", terms.join(" Or ")))
 }
 
 /// Sizes the board actually uses, so maximum limits never flag what is already there
 struct Used {
+    min_track: Nm,
     max_track: Nm,
     max_via: Nm,
     max_via_drill: Nm,
@@ -95,6 +173,14 @@ fn used(b: &Board) -> Used {
         .map(|t| t.width)
         .chain(b.arcs.iter().map(|a| a.width))
         .max()
+        .unwrap_or(0);
+    let min_track = b
+        .tracks
+        .iter()
+        .map(|t| t.width)
+        .chain(b.arcs.iter().map(|a| a.width))
+        .filter(|&w| w > 0)
+        .min()
         .unwrap_or(0);
     let max_via = b.vias.iter().map(|v| v.size).max().unwrap_or(0);
     let max_via_drill = b.vias.iter().map(|v| v.drill).max().unwrap_or(0);
@@ -111,6 +197,7 @@ fn used(b: &Board) -> Used {
         max_hole = max_hole.max(h);
     }
     Used {
+        min_track,
         max_track,
         max_via,
         max_via_drill,
@@ -166,26 +253,9 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
         .and_then(|d| d.clearance)
         .or(pr.rules.min_clearance)
         .unwrap_or(200_000);
-    for (i, c) in classes.iter().enumerate() {
-        if let Some(g) = c.clearance {
-            w.rule(
-                kind::CLEARANCE,
-                &format!("Clearance_{}", c.name),
-                &scope_class(&c.name),
-                "All",
-                i + 1,
-                |p| {
-                    p.set("GAP", mil(g)).set("GENERICCLEARANCE", mil(g));
-                },
-            );
-        }
-    }
-    w.rule(kind::CLEARANCE, "Clearance", "All", "All", last, |p| {
-        p.set("GAP", mil(base_clear))
-            .set("GENERICCLEARANCE", mil(base_clear));
-    });
-
-    // Polygon clearance where a zone asks for more than the board does
+    // Polygon clearance where a zone asks for more than the board does. These come first: Altium
+    // takes only the first rule that matches a pair, and a class rule or the board-wide one
+    // ahead of them would leave the pour at the smaller gap
     let mut prio = 1;
     for (zi, z) in b.zones.iter().enumerate() {
         if z.keepout || z.clearance <= base_clear {
@@ -195,20 +265,83 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
             w.rule(
                 kind::CLEARANCE,
                 &format!("Clearance_{name}"),
-                &format!("InNamedPolygon('{name}')"),
+                &format!("InNamedPolygon('{}')", quote(name)),
                 "All",
                 prio,
                 |p| {
-                    p.set("GAP", mil(z.clearance))
-                        .set("GENERICCLEARANCE", mil(z.clearance));
+                    p.set("GAP", gap(z.clearance))
+                        .set("GENERICCLEARANCE", gap(z.clearance));
                 },
             );
             prio += 1;
         }
     }
+    // KiCad's local clearances, a pad's over its footprint's, both over the net classes (the
+    // pads of pic_programmer's solder jumper are 0.25 mm apart, as their footprint allows, in a
+    // 0.28 mm class). After the zones', so a pour keeps its own distance from them
+    let mut local: Vec<(String, String, Nm)> = Vec::new();
+    for fp in b.footprints.iter().filter(|f| !f.reference.is_empty()) {
+        for p in &fp.pads {
+            if let Some(c) = p.clearance {
+                let name = format!("{}-{}", fp.reference, p.number);
+                local.push((name.clone(), format!("(Name = '{}')", quote(&name)), c));
+            }
+        }
+    }
+    for fp in b.footprints.iter().filter(|f| !f.reference.is_empty()) {
+        if let Some(c) = fp.clearance {
+            local.push((
+                fp.reference.clone(),
+                format!("InComponent('{}')", quote(&fp.reference)),
+                c,
+            ));
+        }
+    }
+    let mut seen = std::collections::HashSet::new();
+    for (name, scope, c) in local {
+        if !seen.insert(scope.clone()) {
+            continue;
+        }
+        w.rule(
+            kind::CLEARANCE,
+            &format!("Clearance_{name}"),
+            &scope,
+            "All",
+            prio,
+            |p| {
+                p.set("GAP", gap(c)).set("GENERICCLEARANCE", gap(c));
+            },
+        );
+        prio += 1;
+    }
+    for c in &classes {
+        if let Some(g) = c.clearance {
+            w.rule(
+                kind::CLEARANCE,
+                &format!("Clearance_{}", c.name),
+                &scope_class(&c.name),
+                "All",
+                prio,
+                |p| {
+                    p.set("GAP", gap(g)).set("GENERICCLEARANCE", gap(g));
+                },
+            );
+            prio += 1;
+        }
+    }
+    w.rule(kind::CLEARANCE, "Clearance", "All", "All", prio, |p| {
+        p.set("GAP", gap(base_clear))
+            .set("GENERICCLEARANCE", gap(base_clear));
+    });
 
-    // Track width: preferred from the class, the minimum from the board, the maximum what is used
-    let min_w = pr.rules.min_track_width.unwrap_or(0);
+    // Track width: preferred from the class, the minimum from the board, the maximum what is used.
+    // Altium takes a minimum of 0 as no limit at all (its DRC report shows Min=99999mil), so
+    // without one from KiCad the narrowest track the board has is the minimum
+    let min_w = pr
+        .rules
+        .min_track_width
+        .filter(|&w| w > 0)
+        .unwrap_or(u.min_track);
     let widths: Vec<Nm> = pr.classes.iter().filter_map(|c| c.track_width).collect();
     let max_w = widths
         .iter()
@@ -313,15 +446,17 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
             "All",
             1,
             |p| {
-                p.set("GAP", mil(g)).bool("ALLOWSTACKEDMICROVIAS", false);
+                p.set("GAP", gap(g)).bool("ALLOWSTACKEDMICROVIAS", false);
             },
         );
     }
     if let Some(r) = pr.rules.min_annular {
+        // KiCad checks the ring of vias and plated holes, not of unplated ones (jetson's J2
+        // mounting holes: 3 mm in a 3.05 mm pad)
         w.rule(
             kind::MINIMUM_ANNULAR_RING,
             "MinimumAnnularRing",
-            "All",
+            "IsVia Or (IsPad And (PadIsPlated = 'True'))",
             "All",
             1,
             |p| {
@@ -329,18 +464,54 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
             },
         );
     }
+    // Dangling vias and tracks are warnings in KiCad unless the board says otherwise: the rules
+    // are written disabled then, so Altium does not add its own default for every object
+    for (name, scope, on) in [
+        ("NetAntennae_Vias", "IsVia", pr.rules.dangling_via_error),
+        (
+            "NetAntennae",
+            "IsTrack Or IsArc",
+            pr.rules.dangling_track_error,
+        ),
+    ] {
+        w.rule(kind::NET_ANTENNAE, name, scope, "All", 1, |p| {
+            p.remove("ENABLED")
+                .bool("ENABLED", on)
+                .set("NETANTENNAETOLERANCE", "0mil");
+            if !on {
+                p.remove("COMMENT")
+                    .set("COMMENT", "KiCad reports this as a warning");
+            }
+        });
+    }
     if let Some(g) = pr.rules.min_copper_edge {
+        // KiCad's is copper to edge; Altium's takes every object, silkscreen too, which
+        // KiCad checks against its own silk clearance instead
         w.rule(
             kind::BOARD_OUTLINE,
             "BoardOutlineClearance",
-            "All",
+            "OnCopper Or OnMultiLayer",
             "All",
             1,
             |p| {
-                p.set("GAP", mil(g)).set("GENERICCLEARANCE", mil(g));
+                p.set("GAP", gap(g)).set("GENERICCLEARANCE", gap(g));
             },
         );
     }
+    // Silkscreen to exposed copper and mask openings: KiCad's silk clearance, none without one
+    // (Altium otherwise adds its own 10 mil rule, which KiCad's demos break by the hundred)
+    let silk = pr.rules.min_silk_clearance.unwrap_or(0);
+    w.rule(
+        kind::SILK_TO_MASK,
+        "SilkToSolderMaskClearance",
+        "All",
+        "All",
+        1,
+        |p| {
+            p.set("MINSILKSCREENTOMASKGAP", mil(silk))
+                .bool("CLEARANCETOEXPOSEDCOPPER", true);
+        },
+    );
     if let Some(g) = pr.rules.min_silk_clearance {
         w.rule(
             kind::SILK_TO_SILK,
@@ -383,48 +554,119 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
             }
         },
     );
-    if b.mask_min_width > 0 {
-        w.rule(
-            kind::MASK_SLIVER,
-            "MinimumSolderMaskSliver",
-            "All",
-            "All",
-            1,
-            |p| {
-                p.set("MINSOLDERMASKWIDTH", mil(b.mask_min_width));
-            },
-        );
-    }
+    // KiCad's minimum mask web, 0 (no check) when it has none: Altium's own default is 10 mil
+    w.rule(
+        kind::MASK_SLIVER,
+        "MinimumSolderMaskSliver",
+        "All",
+        "All",
+        1,
+        |p| {
+            p.set("MINSOLDERMASKWIDTH", mil(b.mask_min_width));
+        },
+    );
 
-    // How pads join polygons: each zone as KiCad set it
-    let mut prio = 1;
+    // How copper joins polygons. The first scope is the pad or via, the second the polygon.
+    // KiCad joins vias to a zone solidly whatever the zone says about pads
+    let direct = |p: &mut Props| {
+        p.set("CONNECTSTYLE", "Direct");
+    };
+    w.rule(
+        kind::POLYGON_CONNECT,
+        "PolygonConnect_Vias",
+        "IsVia",
+        "IsPolygon",
+        1,
+        direct,
+    );
+    // Then pads, each zone as KiCad set it
+    let mut prio = 2;
     for (zi, z) in b.zones.iter().enumerate() {
         if z.keepout {
             continue;
         }
         for name in polygons.get(zi).into_iter().flatten() {
-            w.rule(
-                kind::POLYGON_CONNECT,
-                &format!("PolygonConnect_{name}"),
-                &format!("InNamedPolygon('{name}')"),
-                "All",
-                prio,
-                |p| match z.connect.as_str() {
-                    "solid" => {
-                        p.set("CONNECTSTYLE", "Direct");
-                    }
-                    "none" => {
+            let poly = scope_polygon(name);
+            let relief_at = |angle: &'static str| {
+                move |p: &mut Props| {
+                    p.set("CONNECTSTYLE", "Relief")
+                        .set("RELIEFCONDUCTORWIDTH", mil(z.thermal_bridge));
+                    p.set("AIRGAPWIDTH", mil(z.thermal_gap))
+                        .num("RELIEFENTRIES", 4)
+                        .set("POLYGONRELIEFANGLE", angle);
+                }
+            };
+            let relief = relief_at("90 Angle");
+            let rule_name = format!("PolygonConnect_{name}");
+            // Pads KiCad joins with diagonal spokes (round pads, by default), ahead of the
+            // zone's own rule: spokes along the axes of a fine-pitch grid run into the
+            // neighbouring pads and Altium leaves the pad cut off (jetson's J18)
+            let diag = diagonal_pads(b, z);
+            let diagonal_rule = |w: &mut Writer, prio: &mut usize| {
+                if let Some(scope) = &diag {
+                    w.rule(
+                        kind::POLYGON_CONNECT,
+                        &format!("{rule_name}_45"),
+                        scope,
+                        &poly,
+                        *prio,
+                        relief_at("45 Angle"),
+                    );
+                    *prio += 1;
+                }
+            };
+            match z.connect.as_str() {
+                "solid" => w.rule(
+                    kind::POLYGON_CONNECT,
+                    &rule_name,
+                    "All",
+                    &poly,
+                    prio,
+                    direct,
+                ),
+                "none" => w.rule(
+                    kind::POLYGON_CONNECT,
+                    &rule_name,
+                    "IsPad",
+                    &poly,
+                    prio,
+                    |p| {
                         p.set("CONNECTSTYLE", "NoConnect");
-                    }
-                    _ => {
-                        p.set("CONNECTSTYLE", "Relief")
-                            .set("RELIEFCONDUCTORWIDTH", mil(z.thermal_bridge));
-                        p.set("AIRGAPWIDTH", mil(z.thermal_gap))
-                            .num("RELIEFENTRIES", 4)
-                            .set("POLYGONRELIEFANGLE", "90 Angle");
-                    }
-                },
-            );
+                    },
+                ),
+                "thru_hole_only" => {
+                    // Surface pads solid, through-hole pads with thermals
+                    w.rule(
+                        kind::POLYGON_CONNECT,
+                        &format!("{rule_name}_SMD"),
+                        "IsPad And (HoleSize = 0)",
+                        &poly,
+                        prio,
+                        direct,
+                    );
+                    prio += 1;
+                    diagonal_rule(&mut w, &mut prio);
+                    w.rule(
+                        kind::POLYGON_CONNECT,
+                        &rule_name,
+                        "IsPad",
+                        &poly,
+                        prio,
+                        relief,
+                    );
+                }
+                _ => {
+                    diagonal_rule(&mut w, &mut prio);
+                    w.rule(
+                        kind::POLYGON_CONNECT,
+                        &rule_name,
+                        "IsPad",
+                        &poly,
+                        prio,
+                        relief,
+                    )
+                }
+            }
             prio += 1;
         }
     }
@@ -501,7 +743,8 @@ mod tests {
             (*id, c["SCOPE1EXPRESSION"].as_str(), c["PRIORITY"].as_str()),
             (0, "InNetClass('pwr')", "1")
         );
-        assert_eq!(c["GAP"], "11.811mil");
+        // KiCad's 0.3 mm less its 0.0005 mm DRC epsilon
+        assert_eq!(c["GAP"], "11.7913mil");
         let (_, c) = find("Clearance");
         assert_eq!(
             (
@@ -509,19 +752,247 @@ mod tests {
                 c["PRIORITY"].as_str(),
                 c["GAP"].as_str()
             ),
-            ("All", "2", "7.874mil")
+            ("All", "2", "7.8543mil")
         );
         let (id, w) = find("Width_pwr");
         assert_eq!(
             (*id, w["PREFEREDWIDTH"].as_str(), w["MINLIMIT"].as_str()),
             (2, "19.685mil", "5.9055mil")
         );
-        assert_eq!(find("HoleToHoleClearance").1["GAP"], "9.8425mil");
+        assert_eq!(find("HoleToHoleClearance").1["GAP"], "9.8228mil");
         // The class lists its nets
         let c = String::from_utf8_lossy(&doc.storages["Classes6"].data).into_owned();
         assert!(
             c.contains("|NAME=pwr|KIND=0") && c.contains("|M0=+5V|") && !c.contains("SIG"),
             "{c}"
+        );
+    }
+
+    #[test]
+    fn zone_rules_reach_their_polygons() {
+        let zone = |connect: &str, clearance| crate::kicad::Zone {
+            net: 1,
+            layers: vec!["F.Cu".into()],
+            outline: Vec::new(),
+            keepout: false,
+            no_vias: false,
+            no_tracks: false,
+            no_pour: false,
+            no_pads: false,
+            no_footprints: false,
+            priority: 0,
+            clearance,
+            connect: connect.into(),
+            thermal_gap: 250_000,
+            thermal_bridge: 300_000,
+            min_thickness: 250_000,
+            fills: Vec::new(),
+        };
+        let b = Board {
+            nets: vec!["".into(), "GND".into()],
+            zones: vec![zone("solid", 500_000), zone("thru_hole_only", 0)],
+            ..Default::default()
+        };
+        let p = crate::project::parse(
+            r#"{"net_settings": {"classes": [{"name": "Default", "clearance": 0.2},
+                                             {"name": "pwr", "clearance": 0.3}],
+                                 "netclass_patterns": [{"netclass": "pwr", "pattern": "GND"}]}}"#,
+        )
+        .unwrap();
+        let mut doc = Doc::default();
+        let polys = vec![vec!["Polygon 0".to_string()], vec!["Polygon 1".to_string()]];
+        write(&mut doc, &b, Some(&p), &polys);
+        let r = rules(&doc);
+        let get = |name: &str| {
+            let kv = &r
+                .iter()
+                .find(|(_, kv)| kv["NAME"] == name)
+                .unwrap_or_else(|| panic!("{name}"))
+                .1;
+            (
+                kv["SCOPE1EXPRESSION"].clone(),
+                kv["SCOPE2EXPRESSION"].clone(),
+                kv["PRIORITY"].clone(),
+                kv.get("CONNECTSTYLE").cloned().unwrap_or_default(),
+            )
+        };
+        let s = |a: &str, b: &str, p: &str, c: &str| (a.into(), b.into(), p.into(), c.into());
+        // The zone's own clearance ahead of the class and the board
+        assert_eq!(
+            get("Clearance_Polygon 0"),
+            s("InNamedPolygon('Polygon 0')", "All", "1", "")
+        );
+        assert_eq!(get("Clearance_pwr").2, "2");
+        assert_eq!(get("Clearance").2, "3");
+        // Vias always solid; pads by the zone, named as the polygon itself
+        assert_eq!(
+            get("PolygonConnect_Vias"),
+            s("IsVia", "IsPolygon", "1", "Direct")
+        );
+        assert_eq!(
+            get("PolygonConnect_Polygon 0"),
+            s("All", "IsPolygon And (Name = 'Polygon 0')", "2", "Direct")
+        );
+        assert_eq!(
+            get("PolygonConnect_Polygon 1_SMD"),
+            s(
+                "IsPad And (HoleSize = 0)",
+                "IsPolygon And (Name = 'Polygon 1')",
+                "3",
+                "Direct"
+            )
+        );
+        assert_eq!(
+            get("PolygonConnect_Polygon 1"),
+            s("IsPad", "IsPolygon And (Name = 'Polygon 1')", "4", "Relief")
+        );
+        assert_eq!(get("PolygonConnect").2, "5");
+    }
+
+    /// Round pads get KiCad's 45 degree spokes, the others stay along the pad's axes
+    #[test]
+    fn diagonal_spokes_where_kicad_has_them() {
+        let pad = |n: &str, shape: &str, net: &str, extra: &str| {
+            format!(
+                r#"(pad "{n}" smd {shape} (at 0 0) (size 0.64 0.64) (layers "F.Cu") (net {net}){extra})"#
+            )
+        };
+        let fp = |r: &str, pads: &[String]| {
+            format!(
+                r#"(footprint "x" (layer "F.Cu") (at 0 0) (property "Reference" "{r}" (at 0 0) (layer "F.SilkS")) {})"#,
+                pads.join(" ")
+            )
+        };
+        let src = format!(
+            r#"(kicad_pcb (version 20240108) (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
+                (net 0 "") (net 1 "A") (net 2 "B")
+                {} {} {} {}
+                (zone (net 1) (net_name "A") (layer "F.Cu") (connect_pads (clearance 0.1))
+                  (fill yes (thermal_gap 0.5) (thermal_bridge_width 0.5))
+                  (polygon (pts (xy 0 0) (xy 9 0) (xy 9 9)))))"#,
+            // every pad of U1 on A is round: the part is named whole
+            fp(
+                "U1",
+                &[
+                    pad("1", "circle", "1 \"A\"", ""),
+                    pad("2", "rect", "2 \"B\"", "")
+                ]
+            ),
+            // U2 mixes them, and its pad 3 asks for 90 degrees
+            fp(
+                "U2",
+                &[
+                    pad("1", "circle", "1 \"A\"", ""),
+                    pad("2", "rect", "1 \"A\"", ""),
+                    pad("3", "circle", "1 \"A\"", " (thermal_bridge_angle 90)"),
+                    pad("4", "rect", "1 \"A\"", " (thermal_bridge_angle 45)"),
+                ]
+            ),
+            // nothing round on A
+            fp("U3", &[pad("1", "roundrect", "1 \"A\"", "")]),
+            fp("U4", &[pad("1", "circle", "2 \"B\"", "")]),
+        );
+        let b = crate::kicad::read(&src).unwrap();
+        let mut doc = Doc::default();
+        write(&mut doc, &b, None, &[vec!["Polygon 0".to_string()]]);
+        let r = rules(&doc);
+        let get = |name: &str| {
+            r.iter()
+                .find(|(_, kv)| kv["NAME"] == name)
+                .map(|(_, kv)| kv.clone())
+        };
+        let diag = get("PolygonConnect_Polygon 0_45").unwrap();
+        assert_eq!(
+            diag["SCOPE1EXPRESSION"],
+            "IsPad And (InComponent('U1') Or (Name = 'U2-1') Or (Name = 'U2-4'))"
+        );
+        assert_eq!(diag["POLYGONRELIEFANGLE"], "45 Angle");
+        assert_eq!(diag["RELIEFCONDUCTORWIDTH"], "19.685mil");
+        let zone = get("PolygonConnect_Polygon 0").unwrap();
+        assert_eq!(zone["POLYGONRELIEFANGLE"], "90 Angle");
+        assert!(diag["PRIORITY"] < zone["PRIORITY"]);
+    }
+
+    /// The annular ring of vias and plated pads only; dangling copper checked only where KiCad
+    /// calls it an error
+    #[test]
+    fn annular_ring_and_antennae_as_kicad_checks_them() {
+        let p = crate::project::parse(
+            r#"{"board": {"design_settings": {"rules": {"min_via_annular_width": 0.1},
+                 "rule_severities": {"via_dangling": "error", "track_dangling": "warning"}}}}"#,
+        )
+        .unwrap();
+        let mut doc = Doc::default();
+        write(&mut doc, &Board::default(), Some(&p), &[]);
+        let r = rules(&doc);
+        let get = |name: &str| {
+            r.iter()
+                .find(|(_, kv)| kv["NAME"] == name)
+                .unwrap()
+                .1
+                .clone()
+        };
+        assert_eq!(
+            get("MinimumAnnularRing")["SCOPE1EXPRESSION"],
+            "IsVia Or (IsPad And (PadIsPlated = 'True'))"
+        );
+        let (vias, tracks) = (get("NetAntennae_Vias"), get("NetAntennae"));
+        assert_eq!(
+            (vias["ENABLED"].as_str(), vias["SCOPE1EXPRESSION"].as_str()),
+            ("TRUE", "IsVia")
+        );
+        assert_eq!(
+            (
+                tracks["ENABLED"].as_str(),
+                tracks["SCOPE1EXPRESSION"].as_str()
+            ),
+            ("FALSE", "IsTrack Or IsArc")
+        );
+        // each key once: Altium reads the first
+        let d = String::from_utf8_lossy(&doc.storages["Rules6"].data).into_owned();
+        let rule = d.split("NAME=NetAntennae|").nth(1).unwrap();
+        assert_eq!(
+            rule.split('\0').next().unwrap().matches("ENABLED=").count(),
+            1
+        );
+    }
+
+    /// A pad's own clearance, then its footprint's, ahead of the net classes
+    #[test]
+    fn local_clearances_over_the_classes() {
+        let b = crate::kicad::read(
+            r#"(kicad_pcb (version 20240108) (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
+                (net 0 "") (net 1 "VCC")
+                (footprint "x" (layer "F.Cu") (at 0 0)
+                  (property "Reference" "JP1" (at 0 0) (layer "F.SilkS"))
+                  (clearance 0.25)
+                  (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net 1 "VCC") (clearance 0.4))
+                  (pad "2" smd rect (at 2 0) (size 1 1) (layers "F.Cu") (net 1 "VCC"))))"#,
+        )
+        .unwrap();
+        let p = crate::project::parse(
+            r#"{"net_settings": {"classes": [{"name": "Default", "clearance": 0.2},
+                                             {"name": "POWER", "clearance": 0.28}],
+                                 "netclass_patterns": [{"netclass": "POWER", "pattern": "VCC"}]}}"#,
+        )
+        .unwrap();
+        let mut doc = Doc::default();
+        write(&mut doc, &b, Some(&p), &[]);
+        let r = rules(&doc);
+        let order: Vec<(String, String)> = r
+            .iter()
+            .filter(|(id, _)| *id == kind::CLEARANCE.0)
+            .map(|(_, kv)| (kv["SCOPE1EXPRESSION"].clone(), kv["PRIORITY"].clone()))
+            .collect();
+        let s = |a: &str, p: &str| (a.to_string(), p.to_string());
+        assert_eq!(
+            order,
+            vec![
+                s("(Name = 'JP1-1')", "1"),
+                s("InComponent('JP1')", "2"),
+                s("InNetClass('POWER')", "3"),
+                s("All", "4"),
+            ]
         );
     }
 }
