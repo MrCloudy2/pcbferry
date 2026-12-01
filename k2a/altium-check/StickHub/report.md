@@ -20,7 +20,7 @@ Mechanical layers in use: 1 Mechanical 1, 46 F.Fab, 47 B.Fab, 48 F.Courtyard, 49
 
 ## 4. Counts
 
-kicad2altium printed: 94 components, 278 pads, 87 vias, 2074 tracks, 526 arcs, 223 texts, 5 polygons, 247 regions, 47 nets, 4 models, 16 componentbodies
+kicad2altium printed: 94 components, 278 pads, 87 vias, 2074 tracks, 526 arcs, 228 texts, 5 polygons, 247 regions, 47 nets, 4 models, 16 componentbodies
 
 | | Altium (all) | not in a component |
 |---|---|---|
@@ -30,11 +30,11 @@ kicad2altium printed: 94 components, 278 pads, 87 vias, 2074 tracks, 526 arcs, 2
 | vias | 87 | 87 |
 | tracks | 1263 | 1152 |
 | arcs | 193 | 180 |
-| texts | 116 | 9 |
+| texts | 121 | 14 |
 | polygons | 5 | 5 |
 | regions | 240 | 24 |
 | component bodies | 0 | 0 |
-| rules | 43 | 43 |
+| rules | 44 | 44 |
 | classes | 17 | 17 |
 
 Inside components (group iterator): pads=278 tracks=918 arcs=346 texts=26 regions=224 fills=0 bodies=16.
@@ -57,13 +57,14 @@ Default options, after the repour. Violations per rule (Altium stops at 500):
      0  Width Constraint (Min=5.906mil) (Max=23.622mil) (Preferred=5.906mil) (All)
      0  Routing Topology Rule(Topology=Shortest) (All)
      0  Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
-     0  Minimum Annular Ring (Minimum=3.937mil) (All)
+     0  Minimum Annular Ring (Minimum=3.937mil) (IsVia Or (IsPad And (PadIsPlated = 'True')))
      0  Hole Size Constraint (Min=9.842mil) (Max=157.48mil) (All)
      0  Hole To Hole Clearance (Gap=9.823mil) (All),(All)
      0  Minimum Solder Mask Sliver (Gap=0mil) (All),(All)
      0  Silk To Solder Mask (Clearance=0mil) (All),(All)
      0  Silk to Silk (Clearance=0mil) (All),(All)
-     0  Net Antennae (Tolerance=0mil) (All)
+     0  Net Antennae (Tolerance=0mil) (Disabled)(IsVia)
+     0  Net Antennae (Tolerance=0mil) (Disabled)(IsTrack Or IsArc)
      0  Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
      0  Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
      0  TOTAL

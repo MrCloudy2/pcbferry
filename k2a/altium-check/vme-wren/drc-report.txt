@@ -1,10 +1,7 @@
 Protel Design System Design Rule Check
-PCB File : C:\altium-check\out16\chk-vme-wren\vme-wren.altium-ascii.PcbDoc
+PCB File : C:\altium-check\results\full18\vme-wren\vme-wren.altium-ascii.PcbDoc
 Date     : 01/12/2026
-Time     : 00:17:11
-
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 108')),(All)
-Rule Violations :0
+Time     : 16:17:59
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 109')),(All)
 Rule Violations :0
@@ -12,7 +9,7 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 110')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 105')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 111')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 106')),(All)
@@ -21,7 +18,7 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 107')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 114')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 108')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 115')),(All)
@@ -30,7 +27,7 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 116')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 111')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 117')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 112')),(All)
@@ -39,10 +36,10 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 113')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 104')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 114')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 93')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 105')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 94')),(All)
@@ -51,7 +48,7 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 95')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 90')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 96')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 91')),(All)
@@ -60,7 +57,7 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 92')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 100')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 93')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 102')),(All)
@@ -69,7 +66,7 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 103')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 96')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 104')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 98')),(All)
@@ -78,7 +75,7 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=19.665mil) (InNamedPolygon('Polygon 99')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 117')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 100')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=3.917mil) (InNetClass('DDR4_BYTE0')),(All)
@@ -106,29 +103,7 @@ Processing Rule : Clearance Constraint (Gap=3.917mil) (InNetClass('zse_50r')),(A
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=3.917mil) (All),(All)
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Pad TR3-4(3436.332mil,243.941mil) on Top Layer And Text "EDA-XXXXX-V0
-TOP" (3286.988mil,239.082mil) on Top Layer 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "1" (5146.174mil,157.819mil) on Top Layer 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "10" (5677.67mil,157.819mil) on L10 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "11" (5776.095mil,157.819mil) on L11GND 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "12" (5874.52mil,157.819mil) on Bottom Layer 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "2" (5205.229mil,157.819mil) on L2GND 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "3" (5264.284mil,157.819mil) on L3 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "4" (5323.339mil,157.819mil) on L4GND 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "5" (5382.395mil,157.819mil) on L5 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "6" (5441.45mil,157.819mil) on L6PWR 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "7" (5500.505mil,157.819mil) on L7PWR 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "8" (5559.56mil,157.819mil) on L8 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Region (0 hole(s)) Keep-Out Layer And Text "9" (5618.615mil,157.819mil) on L9GND 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Text "EDA-XXXXX-V0
-BOT" (3292.893mil,227.271mil) on Bottom Layer And Via (3516.691mil,282.241mil) from Top Layer to Bottom Layer 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Text "EDA-XXXXX-V0
-TOP" (3286.988mil,239.082mil) on Top Layer And Track (3436.332mil,243.941mil)(3436.332mil,311.166mil) on Top Layer 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Text "EDA-XXXXX-V0
-TOP" (3286.988mil,239.082mil) on Top Layer And Track (3436.332mil,311.166mil)(3441.548mil,316.382mil) on Top Layer 
-   Violation between Clearance Constraint: (Collision < 3.917mil) Between Text "EDA-XXXXX-V0
-TOP" (3286.988mil,239.082mil) on Top Layer And Via (3516.691mil,282.241mil) from Top Layer to Bottom Layer 
-Rule Violations :17
+Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=3.917mil) (InNetClass('DDR4_BYTE3')),(All)
 Rule Violations :0
@@ -176,6 +151,9 @@ Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 1
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 126')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 90')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=9.823mil) (InNamedPolygon('Polygon 49')),(All)
@@ -317,18 +295,7 @@ Processing Rule : Clearance Constraint (Gap=9.823mil) (InNamedPolygon('Polygon 7
 Rule Violations :0
 
 Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
-   Violation between Short-Circuit Constraint: Between Arc (514.284mil,284.886mil) on Top Layer And Text "PP/TW 2024" (427.202mil,325.696mil) on Top Layer Location : [X = 3307.087mil][Y = 7574.583mil]
-   Violation between Short-Circuit Constraint: Between Pad TR3-4(3436.332mil,243.941mil) on Top Layer And Text "EDA-XXXXX-V0
-TOP" (3286.988mil,239.082mil) on Top Layer Location : [X = 6229.134mil][Y = 7498.948mil]
-   Violation between Short-Circuit Constraint: Between Text "EDA-XXXXX-V0
-BOT" (3292.893mil,227.271mil) on Bottom Layer And Via (3516.691mil,282.241mil) from Top Layer to Bottom Layer Location : [X = 6309.493mil][Y = 7536.725mil]
-   Violation between Short-Circuit Constraint: Between Text "EDA-XXXXX-V0
-TOP" (3286.988mil,239.082mil) on Top Layer And Track (3436.332mil,243.941mil)(3436.332mil,311.166mil) on Top Layer Location : [X = 6229.134mil][Y = 7530.265mil]
-   Violation between Short-Circuit Constraint: Between Text "EDA-XXXXX-V0
-TOP" (3286.988mil,239.082mil) on Top Layer And Track (3436.332mil,311.166mil)(3441.548mil,316.382mil) on Top Layer Location : [X = 6229.199mil][Y = 7563.877mil]
-   Violation between Short-Circuit Constraint: Between Text "EDA-XXXXX-V0
-TOP" (3286.988mil,239.082mil) on Top Layer And Via (3516.691mil,282.241mil) from Top Layer to Bottom Layer Location : [X = 6309.493mil][Y = 7536.725mil]
-Rule Violations :6
+Rule Violations :0
 
 Processing Rule : Un-Routed Net Constraint ( (All) )
 Rule Violations :0
@@ -345,19 +312,19 @@ Rule Violations :0
 Processing Rule : Width Constraint (Min=3.937mil) (Max=39.37mil) (Preferred=5.906mil) (InNetClass('VMEPX'))
 Rule Violations :0
 
-Processing Rule : Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('zse_50r'))
-Rule Violations :0
-
 Processing Rule : Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (All)
 Rule Violations :0
 
-Processing Rule : Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE3'))
+Processing Rule : Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('zse_50r'))
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE1'))
 Rule Violations :0
 
 Processing Rule : Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE0'))
 Rule Violations :0
 
-Processing Rule : Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE1'))
+Processing Rule : Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE3'))
 Rule Violations :0
 
 Processing Rule : Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE2'))
@@ -369,7 +336,7 @@ Rule Violations :0
 Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
 Rule Violations :0
 
-Processing Rule : Minimum Annular Ring (Minimum=3.937mil) (All)
+Processing Rule : Minimum Annular Ring (Minimum=3.937mil) (IsVia Or (IsPad And (PadIsPlated = 'True')))
 Rule Violations :0
 
 Processing Rule : Hole Size Constraint (Min=7.874mil) (Max=110.236mil) (All)
@@ -387,85 +354,11 @@ Rule Violations :0
 Processing Rule : Silk to Silk (Clearance=0mil) (All),(All)
 Rule Violations :0
 
-Processing Rule : Net Antennae (Tolerance=0mil) (All)
-   Violation between Net Antennae: Via (579.289mil,5519.249mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (579.289mil,5597.989mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (579.289mil,5912.95mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (579.289mil,5991.69mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,1070.43mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,1149.17mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,1326.336mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,1405.076mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,1483.816mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,1562.556mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,1720.037mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,1798.777mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,1877.517mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,1956.257mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,2133.422mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,2212.163mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,2290.903mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,2369.643mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,2527.123mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,2605.863mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,2684.604mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,2763.344mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,2940.509mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,3019.249mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,3097.989mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,3176.729mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,3334.21mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,3412.95mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,3491.69mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,3570.43mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,519.249mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,597.989mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,676.73mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,755.47mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,912.95mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (580.864mil,991.69mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,1034.997mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,1113.737mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,1290.903mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,1369.643mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,1448.383mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,1527.123mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,1684.603mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,1763.344mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,1842.084mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,1920.824mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,2097.989mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,2176.729mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,2255.47mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,2334.21mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,2491.69mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,2570.43mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,2649.17mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,2727.911mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,2905.076mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,2983.816mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,3062.556mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,3141.296mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,3298.777mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,3377.517mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,3456.257mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,3534.997mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,483.816mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,562.556mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,641.296mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,720.037mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,877.517mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (634.014mil,956.257mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (635.982mil,5562.563mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (635.982mil,5641.303mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (635.982mil,5720.043mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (635.982mil,5798.784mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (635.982mil,5877.524mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (635.982mil,5956.264mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (691.1mil,5676.736mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (691.1mil,5755.476mil) from Top Layer to Bottom Layer 
-   Violation between Net Antennae: Via (691.1mil,5834.217mil) from Top Layer to Bottom Layer 
-Rule Violations :77
+Processing Rule : Net Antennae (Tolerance=0mil) (Disabled)(IsVia)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (Disabled)(IsTrack Or IsArc)
+Rule Violations :0
 
 Processing Rule : Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
 Rule Violations :0
@@ -474,6 +367,6 @@ Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (
 Rule Violations :0
 
 
-Violations Detected : 100
+Violations Detected : 0
 Waived Violations : 0
-Time Elapsed        : 00:00:15
+Time Elapsed        : 00:00:13

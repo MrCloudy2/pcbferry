@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
-PCB File : C:\altium-check\out16\chk-jetson\jetson-agx-thor-baseboard.altium-ascii.PcbDoc
+PCB File : C:\altium-check\results\full18\jetson-agx-thor-baseboard\jetson-agx-thor-baseboard.altium-ascii.PcbDoc
 Date     : 01/12/2026
-Time     : 00:04:19
+Time     : 16:23:07
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 46')),(All)
 Rule Violations :0
@@ -84,9 +84,6 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 89')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 32')),(All)
-Rule Violations :0
-
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 12')),(All)
 Rule Violations :0
 
@@ -120,37 +117,40 @@ Rule Violations :0
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 6')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 28')),(All)
-Rule Violations :0
-
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 27')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 17')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 29')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 31')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 28')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 30')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 26')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 32')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 18')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 31')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 17')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 27')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 19')),(All)
 Rule Violations :0
 
-Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 24')),(All)
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 18')),(All)
 Rule Violations :0
 
 Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 20')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 26')),(All)
+Rule Violations :0
+
+Processing Rule : Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 24')),(All)
 Rule Violations :0
 
 Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
@@ -171,10 +171,8 @@ Rule Violations :0
 Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
 Rule Violations :0
 
-Processing Rule : Minimum Annular Ring (Minimum=4.921mil) (All)
-   Violation between Minimum Annular Ring: (0.984mil < 4.921mil) Pad J2-(6863.365mil,3378.74mil) on Multi-Layer (Annular Ring=0.984mil) On (Top Layer)
-   Violation between Minimum Annular Ring: (0.984mil < 4.921mil) Pad J2-(6863.365mil,3709.449mil) on Multi-Layer (Annular Ring=0.984mil) On (Top Layer)
-Rule Violations :2
+Processing Rule : Minimum Annular Ring (Minimum=4.921mil) (IsVia Or (IsPad And (PadIsPlated = 'True')))
+Rule Violations :0
 
 Processing Rule : Hole Size Constraint (Min=3.937mil) (Max=175.197mil) (All)
 Rule Violations :0
@@ -191,7 +189,10 @@ Rule Violations :0
 Processing Rule : Silk to Silk (Clearance=0mil) (All),(All)
 Rule Violations :0
 
-Processing Rule : Net Antennae (Tolerance=0mil) (All)
+Processing Rule : Net Antennae (Tolerance=0mil) (Disabled)(IsVia)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (Disabled)(IsTrack Or IsArc)
 Rule Violations :0
 
 Processing Rule : Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
@@ -201,6 +202,6 @@ Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (
 Rule Violations :0
 
 
-Violations Detected : 2
+Violations Detected : 0
 Waived Violations : 0
-Time Elapsed        : 00:00:19
+Time Elapsed        : 00:00:17

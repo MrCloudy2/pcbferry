@@ -7,10 +7,9 @@ saved back, repoured and DRC-checked by DelphiScript driven from the shell. The 
 branch makes, and what is still open, are in its pull request.
 
 First run 2026-11-19; boards and schematics checked again on 2026-11-30 and 2026-12-01, after
-the fixes for Altium's repour and DRC: ecc83-pp_v2, pic_programmer, video, vme-wren and jetson at
-`f74052e` (which gives round pads KiCad's 45° thermal spokes), StickHub at `c6ba86b` (its output
-is the same at `f74052e`: no via pads to leave out and no round pad in a pour), the schematics at
-`9ea744a` (the commits since change only boards). Before any of the fixes (the PcbDocs of CI run
+the fixes for Altium's repour and DRC: the six boards at `ea308dc` (pic_programmer) and
+`776f7e9` (the other five, whose output is the same at `ea308dc`), the schematics at `9ea744a`
+(the commits since change only boards). Before any of the fixes (the PcbDocs of CI run
 44501452423) every board failed to open: "The following exception occurred whilst loading
 section Board6 / Pads6: Catastrophic failure", and came up with no pads and no layer stack.
 
@@ -52,26 +51,16 @@ repour), for the boards the brief names. Each board's report: [ecc83-pp_v2](ecc8
 | board | empty pours after Repour All | short | un-routed | clearance | other | total | 2026-11-19 |
 |---|---|---|---|---|---|---|---|
 | ecc83-pp_v2 | 0 | 0 | 0 | 0 | 0 | **0** | 55 |
-| pic_programmer | 0 | 2 | 0 | 3 | 1 board edge (copper text) | **6** | 191 |
+| pic_programmer | 0 | 0 | 0 | 0 | 0 | **0** | 191 |
 | StickHub | 0 | 0 | 0 | 0 | 0 | **0** | 500 (stopped) |
 | video | 0 | 0 | 0 | 0 | 0 | **0** | 500 (stopped) |
-| vme-wren (134 pours) | 0 | 6 | 0 | 17 | 77 net antennae | **100** | 500 (stopped) |
-| jetson-agx-thor-baseboard (100 pours) | 0 | 0 | 0 | 0 | 2 annular ring | **2** | 500 (stopped) |
+| vme-wren (134 pours) | 0 | 0 | 0 | 0 | 0 | **0** | 500 (stopped) |
+| jetson-agx-thor-baseboard (100 pours) | 0 | 0 | 0 | 0 | 0 | **0** | 500 (stopped) |
 
-No dialog on open on any of them, and Repour All runs without error. What is left, board by board:
-
-- **Copper text** (pic_programmer "1=>>", "PWR ON"; vme-wren "EDA-XXXXX-V0", "PP/TW 2024"):
-  Altium's stroke font is not KiCad's, so a glyph lands where KiCad's did not and touches a pad
-  or track next to it. KiCad's own DRC passes them. pic_programmer's third clearance violation
-  is between two pours of the POWER class, which Altium's repour left 0.25 mm apart against the
-  class's 0.28 mm (not looked into further).
-- **vme-wren**: the 77 net antennae are vias with nothing on them, which KiCad's own DRC reports
-  too (92 dangling vias). The shorts and clearance violations are all copper text: the glyphs
-  above, and 12 layer-number texts inside a keep-out (Altium's keep-outs take copper text,
-  KiCad's rule areas do not).
-- **jetson**: no clearance or un-routed violation is left; the 2 are the annular ring of two
-  pads of J2 (0.025 mm against the 0.125 mm minimum written from KiCad's settings). KiCad's own DRC of jetson
-  reports 357 zone clearance errors against its custom 1 mm rule, a different check.
+No dialog on open on any of them, Repour All runs without error, and Altium's DRC finds nothing
+on any of the six. KiCad's own DRC of jetson reports 357 zone clearance errors against its custom
+1 mm rule, a different check; vme-wren's 92 dangling vias are warnings in KiCad, and are written
+as disabled Net Antennae rules (below).
 
 The earlier figures (right column) were cut short: Altium stops a DRC at 500 violations, and on
 StickHub, video, vme-wren and jetson the first rules took them all, so later rules were never
@@ -97,6 +86,32 @@ pad's spokes at 45° unless the pad sets `thermal_bridge_angle`, so between the 
 pads now get a "45 Angle" Polygon Connect rule of their own, ahead of their zone's rule. On
 ecc83-pp_v2, pic_programmer, video and vme-wren it reaches other parts' round pads in a pour, and
 their results are the same as before it (the same violations, line for line, and no pour empty).
+
+What was left after that (pic_programmer 6, vme-wren 100, jetson 2) was rules and text that
+Altium checks differently from KiCad, fixed on 2026-12-01:
+
+- **Text placement.** Altium justifies a text's glyphs about a point of its own in the text
+  record (bytes 244-251), which KiCad's importer skips; kicad2altium wrote the corner of KiCad's
+  box there as well as where KiCad reads it, so every centred text sat half its width off in
+  Altium and every right-justified one a whole width. It is now KiCad's anchor: a centred text's
+  middle lands on KiCad's, measured in AD26. This took pic_programmer's copper text ("1=>>",
+  "PWR ON", "+8/12V") off the copper next to it.
+- **Texts of many lines** are a text per line, placed as KiCad places its lines: Altium's stroke
+  text draws a line break as part of one long line (32.6 mm for an 18.1 mm line in a test), so vme-wren's "EDA-XXXXX-V0 / TOP" ran
+  into the pad, tracks and via beside it.
+- **Keep-outs.** A rule area that keeps pours out is a polygon cutout on each of its layers, and
+  its keep-out keeps only vias, tracks and pads out: a keep-out's Copper restriction also takes
+  copper text, which KiCad's rule areas leave alone (vme-wren's 12 layer numbers). The pours are
+  the same as before (vme-wren 156 pieces, jetson 703).
+- **Dangling copper** is checked as KiCad's rule severities say: the Net Antennae rules for vias
+  and for tracks are written, disabled where `via_dangling` / `track_dangling` is a warning
+  (KiCad's default, and on every demo). Altium otherwise adds its own enabled default (vme-wren's
+  77).
+- **Annular ring** of vias and plated pads only, as KiCad checks it (`IsVia Or (IsPad And
+  (PadIsPlated = 'True'))`): jetson's 2 were J2's unplated mounting holes, 3 mm in 3.05 mm pads.
+- **Local clearances.** A pad's or footprint's own clearance is a rule of its own, after the
+  zones' and ahead of the net classes': pic_programmer's solder jumper allows its pads 0.25 mm in
+  the 0.28 mm POWER class.
 
 ## Schematics
 

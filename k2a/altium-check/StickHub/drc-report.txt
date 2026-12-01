@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
-PCB File : C:\altium-check\results\full13\StickHub\StickHub.altium-ascii.PcbDoc
-Date     : 30/11/2026
-Time     : 18:52:28
+PCB File : C:\altium-check\results\full18\StickHub\StickHub.altium-ascii.PcbDoc
+Date     : 01/12/2026
+Time     : 16:12:30
 
 Processing Rule : Clearance Constraint (Gap=5.886mil) (All),(All)
 Rule Violations :0
@@ -24,7 +24,7 @@ Rule Violations :0
 Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
 Rule Violations :0
 
-Processing Rule : Minimum Annular Ring (Minimum=3.937mil) (All)
+Processing Rule : Minimum Annular Ring (Minimum=3.937mil) (IsVia Or (IsPad And (PadIsPlated = 'True')))
 Rule Violations :0
 
 Processing Rule : Hole Size Constraint (Min=9.842mil) (Max=157.48mil) (All)
@@ -42,7 +42,10 @@ Rule Violations :0
 Processing Rule : Silk to Silk (Clearance=0mil) (All),(All)
 Rule Violations :0
 
-Processing Rule : Net Antennae (Tolerance=0mil) (All)
+Processing Rule : Net Antennae (Tolerance=0mil) (Disabled)(IsVia)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mil) (Disabled)(IsTrack Or IsArc)
 Rule Violations :0
 
 Processing Rule : Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)

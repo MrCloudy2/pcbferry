@@ -20,7 +20,7 @@ Mechanical layers in use: 1 Mechanical 1, 2 Mechanical 2, 3 Mechanical 3, 4 Mech
 
 ## 4. Counts
 
-kicad2altium printed: 1508 components, 6883 pads, 4374 vias, 52758 tracks, 3906 arcs, 3745 texts, 134 polygons, 159 regions, 1800 nets, 33 models, 164 componentbodies
+kicad2altium printed: 1508 components, 6883 pads, 4374 vias, 52758 tracks, 3906 arcs, 3775 texts, 134 polygons, 171 regions, 1800 nets, 33 models, 164 componentbodies
 
 | | Altium (all) | not in a component |
 |---|---|---|
@@ -30,11 +30,11 @@ kicad2altium printed: 1508 components, 6883 pads, 4374 vias, 52758 tracks, 3906 
 | vias | 4374 | 4374 |
 | tracks | 29779 | 25279 |
 | arcs | 3010 | 2227 |
-| texts | 1646 | 92 |
+| texts | 1661 | 107 |
 | polygons | 134 | 134 |
-| regions | 160 | 153 |
+| regions | 172 | 165 |
 | component bodies | 0 | 0 |
-| rules | 285 | 285 |
+| rules | 286 | 286 |
 | classes | 25 | 25 |
 
 Inside components (group iterator): pads=6883 tracks=27054 arcs=1679 texts=216 regions=7 fills=0 bodies=164.
@@ -50,32 +50,31 @@ Repour All: before polygons=134 pour primitives=137; after polygons=134 pour pri
 Default options, after the repour. Violations per rule (Altium stops at 500):
 
 ```
-0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 108')),(All)
-     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 109')),(All)
+0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 109')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 110')),(All)
-     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 105')),(All)
+     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 111')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 106')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 107')),(All)
-     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 114')),(All)
+     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 108')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 115')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 116')),(All)
-     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 111')),(All)
+     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 117')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 112')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 113')),(All)
-     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 104')),(All)
-     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 93')),(All)
+     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 114')),(All)
+     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 105')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 94')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 95')),(All)
-     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 90')),(All)
+     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 96')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 91')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 92')),(All)
-     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 100')),(All)
+     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 93')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 102')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 103')),(All)
-     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 96')),(All)
+     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 104')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 98')),(All)
      0  Clearance Constraint (Gap=19.665mil) (InNamedPolygon('Polygon 99')),(All)
-     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 117')),(All)
+     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 100')),(All)
      0  Clearance Constraint (Gap=3.917mil) (InNetClass('DDR4_BYTE0')),(All)
      0  Clearance Constraint (Gap=3.917mil) (InNetClass('DDR4_BYTE1')),(All)
      0  Clearance Constraint (Gap=3.917mil) (InNetClass('DDR4_BYTE2')),(All)
@@ -84,7 +83,7 @@ Default options, after the repour. Violations per rule (Altium stops at 500):
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 133')),(All)
      0  Clearance Constraint (Gap=5.886mil) (InNetClass('VMEPX')),(All)
      0  Clearance Constraint (Gap=3.917mil) (InNetClass('zse_50r')),(All)
-    17  Clearance Constraint (Gap=3.917mil) (All),(All)
+     0  Clearance Constraint (Gap=3.917mil) (All),(All)
      0  Clearance Constraint (Gap=3.917mil) (InNetClass('DDR4_BYTE3')),(All)
      0  Clearance Constraint (Gap=3.917mil) (InNetClass('DDR4_CMD')),(All)
      0  Clearance Constraint (Gap=3.917mil) (InNetClass('FPGA_HP')),(All)
@@ -101,6 +100,7 @@ Default options, after the repour. Violations per rule (Altium stops at 500):
      0  Clearance Constraint (Gap=15.728mil) (InNamedPolygon('Polygon 124')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 125')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 126')),(All)
+     0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 90')),(All)
      0  Clearance Constraint (Gap=9.823mil) (InNamedPolygon('Polygon 49')),(All)
      0  Clearance Constraint (Gap=9.823mil) (InNamedPolygon('Polygon 54')),(All)
      0  Clearance Constraint (Gap=4.902mil) (InNamedPolygon('Polygon 47')),(All)
@@ -147,30 +147,31 @@ Default options, after the repour. Violations per rule (Altium stops at 500):
      0  Clearance Constraint (Gap=19.665mil) (InNamedPolygon('Polygon 73')),(All)
      0  Clearance Constraint (Gap=9.823mil) (InNamedPolygon('Polygon 71')),(All)
      0  Clearance Constraint (Gap=9.823mil) (InNamedPolygon('Polygon 72')),(All)
-     6  Short-Circuit Constraint (Allowed=No) (All),(All)
+     0  Short-Circuit Constraint (Allowed=No) (All),(All)
      0  Un-Routed Net Constraint ( (All) )
      0  Modified Polygon (Allow modified: No), (Allow shelved: No)
      0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('FPGA_HP'))
      0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_CMD'))
      0  Width Constraint (Min=3.937mil) (Max=39.37mil) (Preferred=5.906mil) (InNetClass('VMEPX'))
-     0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('zse_50r'))
      0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (All)
-     0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE3'))
-     0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE0'))
+     0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('zse_50r'))
      0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE1'))
+     0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE0'))
+     0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE3'))
      0  Width Constraint (Min=3.15mil) (Max=39.37mil) (Preferred=3.15mil) (InNetClass('DDR4_BYTE2'))
      0  Routing Topology Rule(Topology=Shortest) (All)
      0  Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
-     0  Minimum Annular Ring (Minimum=3.937mil) (All)
+     0  Minimum Annular Ring (Minimum=3.937mil) (IsVia Or (IsPad And (PadIsPlated = 'True')))
      0  Hole Size Constraint (Min=7.874mil) (Max=110.236mil) (All)
      0  Hole To Hole Clearance (Gap=9.823mil) (All),(All)
      0  Minimum Solder Mask Sliver (Gap=0mil) (All),(All)
      0  Silk To Solder Mask (Clearance=0mil) (All),(All)
      0  Silk to Silk (Clearance=0mil) (All),(All)
-    77  Net Antennae (Tolerance=0mil) (All)
+     0  Net Antennae (Tolerance=0mil) (Disabled)(IsVia)
+     0  Net Antennae (Tolerance=0mil) (Disabled)(IsTrack Or IsArc)
      0  Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
      0  Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
-   100  TOTAL
+     0  TOTAL
 ```
 
 ## 7. Saved back

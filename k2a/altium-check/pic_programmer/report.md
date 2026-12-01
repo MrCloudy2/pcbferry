@@ -34,7 +34,7 @@ kicad2altium printed: 63 components, 247 pads, 6 vias, 1394 tracks, 65 arcs, 223
 | polygons | 1 | 1 |
 | regions | 8 | 4 |
 | component bodies | 0 | 0 |
-| rules | 44 | 44 |
+| rules | 46 | 46 |
 | classes | 18 | 18 |
 
 Inside components (group iterator): pads=247 tracks=1024 arcs=65 texts=78 regions=4 fills=0 bodies=0.
@@ -50,26 +50,28 @@ Repour All: before polygons=1 pour primitives=3; after polygons=1 pour primitive
 Default options, after the repour. Violations per rule (Altium stops at 500):
 
 ```
-1  Clearance Constraint (Gap=9.823mil) (All),(All)
-     2  Clearance Constraint (Gap=11.004mil) (InNetClass('POWER')),(All)
+0  Clearance Constraint (Gap=9.823mil) (InComponent('JP1')),(All)
      0  Clearance Constraint (Gap=19.98mil) (InNamedPolygon('Polygon 0')),(All)
-     2  Short-Circuit Constraint (Allowed=No) (All),(All)
+     0  Clearance Constraint (Gap=9.823mil) (All),(All)
+     0  Clearance Constraint (Gap=11.004mil) (InNetClass('POWER')),(All)
+     0  Short-Circuit Constraint (Allowed=No) (All),(All)
      0  Un-Routed Net Constraint ( (All) )
      0  Modified Polygon (Allow modified: No), (Allow shelved: No)
      0  Width Constraint (Min=9.842mil) (Max=31.496mil) (Preferred=19.685mil) (All)
      0  Width Constraint (Min=9.842mil) (Max=31.496mil) (Preferred=31.496mil) (InNetClass('POWER'))
      0  Routing Topology Rule(Topology=Shortest) (All)
      0  Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
-     0  Minimum Annular Ring (Minimum=1.968mil) (All)
+     0  Minimum Annular Ring (Minimum=1.968mil) (IsVia Or (IsPad And (PadIsPlated = 'True')))
      0  Hole Size Constraint (Min=19.685mil) (Max=169.291mil) (All)
      0  Hole To Hole Clearance (Gap=9.823mil) (All),(All)
      0  Minimum Solder Mask Sliver (Gap=0mil) (All),(All)
      0  Silk To Solder Mask (Clearance=0mil) (All),(All)
      0  Silk to Silk (Clearance=0mil) (All),(All)
-     0  Net Antennae (Tolerance=0mil) (All)
-     1  Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
+     0  Net Antennae (Tolerance=0mil) (Disabled)(IsVia)
+     0  Net Antennae (Tolerance=0mil) (Disabled)(IsTrack Or IsArc)
+     0  Board Clearance Constraint (Gap=0mil) (OnCopper Or OnMultiLayer)
      0  Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
-     6  TOTAL
+     0  TOTAL
 ```
 
 ## 7. Saved back
