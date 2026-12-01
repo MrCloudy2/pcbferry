@@ -676,8 +676,23 @@ impl Ctx<'_> {
         self.doc.storage("Vias6").push(&r.0);
     }
 
-    /// `fp`: the footprint's reference and value, which its texts may refer to
+    /// `fp`: the footprint's reference and value, which its texts may refer to. A text of many
+    /// lines is one Altium text per line: Altium's stroke text draws a line break as part of one
+    /// long line (vme-wren's "EDA-XXXXX-V0 / TOP" ran into the pad beside it)
     fn text(
+        &mut self,
+        t: &Text,
+        comp: u16,
+        designator: bool,
+        comment: bool,
+        fp: Option<(&str, &str)>,
+    ) {
+        for line in text_lines(t) {
+            self.text_line(&line, comp, designator, comment, fp);
+        }
+    }
+
+    fn text_line(
         &mut self,
         t: &Text,
         comp: u16,
@@ -740,6 +755,11 @@ impl Ctx<'_> {
         let local = Pt::new(dx, dy - (h as f64 * nudge).round() as Nm);
         let off = crate::kicad::rotate(local, t.rot);
         let at = Pt::new(t.at.x + off.x, t.at.y + off.y);
+        // Altium itself justifies its own glyphs about a second point (bytes 244-251), which
+        // KiCad's reader skips: KiCad's anchor, less the same baseline nudge. Given the corner
+        // there too, Altium drew a centred text half its width off (vme-wren, pic_programmer)
+        let a = crate::kicad::rotate(Pt::new(0, -(h as f64 * nudge).round() as Nm), t.rot);
+        let anchor = Pt::new(t.at.x + a.x, t.at.y + a.y);
         // ALTIUM_TEXT_POSITION: 1-3 left (top, centre, bottom), 4-6 centre, 7-9 right
         let justification = (3 * (t.h_justify + 1) + (t.v_justify + 1) + 1) as u8;
         let index = self.doc.storage("Texts6").count;
@@ -764,8 +784,8 @@ impl Ctx<'_> {
             .u32(226, l.v7)
             .u8(230, 0)
             .u8(240, 1) // the justification is meant
-            .i32(244, ax(at.x))
-            .i32(248, ay(at.y));
+            .i32(244, ax(anchor.x))
+            .i32(248, ay(anchor.y));
         // The text itself, in full, in the wide-string table
         // An empty string has not even its terminator (KiCad's reader and Altium agree)
         let mut w16 = Buf::default();
@@ -786,6 +806,35 @@ impl Ctx<'_> {
         r.u8(5).block(&b).block(&s.0);
         self.doc.storage("Texts6").push(&r.0);
     }
+}
+
+/// The lines of a text as KiCad draws them, each a text of its own at its place: KiCad's lines
+/// are 1.61 text heights apart (its interline pitch at the default line spacing), the block
+/// placed by the text's vertical justification and every line justified as the text is
+pub fn text_lines(t: &Text) -> Vec<Text> {
+    let lines: Vec<&str> = t.text.split('\n').collect();
+    if lines.len() < 2 {
+        return vec![t.clone()];
+    }
+    let pitch = (t.height as f64 * 1.61).round() as Nm;
+    let n = lines.len() as Nm - 1;
+    let first = match t.v_justify {
+        -1 => 0,
+        1 => -n * pitch,
+        _ => -n * pitch / 2,
+    };
+    lines
+        .iter()
+        .enumerate()
+        .map(|(i, line)| {
+            let off = crate::kicad::rotate(Pt::new(0, first + i as Nm * pitch), t.rot);
+            Text {
+                text: line.to_string(),
+                at: Pt::new(t.at.x + off.x, t.at.y + off.y),
+                ..t.clone()
+            }
+        })
+        .collect()
 }
 
 fn component(fp: &Footprint, index: usize) -> Vec<u8> {

@@ -717,6 +717,11 @@ pub fn compare(orig: &Board, back: &Board) -> Comparison {
             v.extend(f.texts.iter().cloned());
         }
         v.retain(|t| !t.text.is_empty() && !UNKINDED.contains(&t.layer.as_str()));
+        // the converter writes a text of many lines as a text per line
+        if moved {
+            v = v.iter().flat_map(crate::convert::text_lines).collect();
+            v.retain(|t| !t.text.is_empty());
+        }
         if moved {
             for t in &mut v {
                 t.at = mv(t.at);
