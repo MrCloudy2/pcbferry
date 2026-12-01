@@ -83,11 +83,11 @@ pub fn bits(part: &str) -> Option<Vec<String>> {
     Some(n.into_iter().map(|i| format!("{name}{i}")).collect())
 }
 
-/// Whether a group with this prefix can be a harness: it needs a name, and one without KiCad's
-/// markup (`PCIe_{C1x1}`), as KiCad's importer tells harness ports apart by the text before the
-/// first brace
+/// Whether a group with this prefix can be a harness: it needs a name. A name with KiCad's
+/// markup (`PCIe_{C1x1}`) is written as it is: KiCad's importer reads the group as the last
+/// brace pair, as KiCad does
 fn harnessable(prefix: &str) -> bool {
-    !prefix.is_empty() && !prefix.contains(['{', '}'])
+    !prefix.is_empty()
 }
 
 /// The net KiCad gives a group member: `PREFIX.MEMBER`, or the member alone without a prefix
