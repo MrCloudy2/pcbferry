@@ -177,16 +177,6 @@ fn on(p: P, (a, b): (P, P)) -> bool {
         && p.y <= a.y.max(b.y)
 }
 
-/// A point on a segment near its middle, on the 50 mil grid from its first end
-fn mid(a: P, b: P) -> P {
-    let g: i64 = 50 * 254;
-    let snap = |d: i64| d / 2 / g * g;
-    P {
-        x: a.x + snap(b.x - a.x),
-        y: a.y + snap(b.y - a.y),
-    }
-}
-
 /// How a sheet's group buses are written
 #[derive(Default, Debug)]
 pub struct Plan {
@@ -208,18 +198,21 @@ pub struct Plan {
     pub warnings: Vec<String>,
 }
 
-/// A signal harness between sheet entries that members leave on this sheet. Altium joins two
-/// harnesses carrying one net label, so the harness gets a net label of its prefix (a group
-/// label on it is written as that), and a harness connector beside the sheet, its own harness
-/// labelled alike, takes the members to net labels of their names. KiCad's importer names the
-/// connector's members after that plain label, as KiCad named them
+/// A signal harness between sheet entries that members leave on this sheet. With a group label
+/// on it, the label is written as the prefix alone, and a harness connector beside the sheet,
+/// its own harness labelled alike, takes the members to net labels of their names: Altium joins
+/// two harnesses of one net label, and KiCad's importer names the connector's members after that
+/// plain label, as KiCad named them. Without one the connector hangs off the harness itself and
+/// nothing labels it: a label would outrank the sheet entries that name the members in KiCad, and
+/// the importer names an unlabelled harness after a sheet entry of its type that it reaches
 #[derive(Debug, Clone)]
 pub struct Named {
     pub prefix: String,
     pub harness_type: String,
     pub members: Vec<String>,
-    /// Where a label goes on the harness, when none of its labels is a group label
-    pub label_at: Option<(P, bool)>,
+    /// Where the connector may hang off the harness, and which way, best first, when the harness
+    /// has no group label
+    pub attach: Vec<(P, P)>,
 }
 
 /// The labels `expand` spells out (aliases expanded, escapes resolved)
@@ -412,20 +405,47 @@ pub fn plan(
             for &li in &net.labels {
                 plan.relabel.insert(li, prefix.clone());
             }
-            let label_at = if net.labels.is_empty() {
-                (0..buses.len())
+            let mut attach = Vec::new();
+            if net.labels.is_empty() {
+                // Grid points along the harness, ends left out, from the middle of the longest
+                // segment outwards, square off it either way
+                let mut segs: Vec<(P, P)> = (0..buses.len())
                     .filter(|&i| find(&mut parent, i) == n)
                     .map(|i| buses[i])
-                    .max_by_key(|(a, b)| (a.x - b.x).abs() + (a.y - b.y).abs())
-                    .map(|(a, b)| (mid(a, b), a.y == b.y))
-            } else {
-                None
-            };
+                    .filter(|(a, b)| a.x == b.x || a.y == b.y)
+                    .collect();
+                segs.sort_by_key(|(a, b)| -((a.x - b.x).abs() + (a.y - b.y).abs()));
+                let g: i64 = 100 * 254;
+                for (a, b) in segs {
+                    let len = (a.x - b.x).abs() + (a.y - b.y).abs();
+                    let unit = P {
+                        x: (b.x - a.x).signum(),
+                        y: (b.y - a.y).signum(),
+                    };
+                    let mut ks: Vec<i64> = (1..).map(|k| k * g).take_while(|&d| d < len).collect();
+                    ks.sort_by_key(|&d| (2 * d - len).abs());
+                    for d in ks {
+                        let at = P {
+                            x: a.x + unit.x * d,
+                            y: a.y + unit.y * d,
+                        };
+                        for side in [1, -1] {
+                            attach.push((
+                                at,
+                                P {
+                                    x: unit.y * side,
+                                    y: unit.x * side,
+                                },
+                            ));
+                        }
+                    }
+                }
+            }
             plan.named.push(Named {
                 members: plan.types[&t].clone(),
                 prefix,
                 harness_type: t,
-                label_at,
+                attach,
             });
         }
     }

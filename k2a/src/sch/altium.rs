@@ -827,7 +827,7 @@ impl Out<'_> {
                     let free = at + P { x: width, y: 0 };
                     let height = (members.len() as Iu + 3) * 100 * MIL;
                     self.strip_y += height;
-                    self.connector(free, P { x: 1, y: 0 }, &t, &members, &names);
+                    self.connector(free, P { x: 1, y: 0 }, &t, &members, &names, false);
                 }
                 if bus_members(&l.text)
                     .iter()
@@ -860,25 +860,23 @@ impl Out<'_> {
 }
 
 impl Out<'_> {
-    /// A harness between sheet entries that members leave on this sheet: a net label of its
-    /// name on it, where it has no group label, and down the strip right of the sheet a short
-    /// harness labelled alike, to a connector whose entries carry the members to net labels
+    /// A harness between sheet entries that members leave on this sheet, to a connector whose
+    /// entries carry the members to net labels: hung off the harness where nothing is in the way
+    /// when it has no group label, else down the strip right of the sheet on a short harness
+    /// labelled as the harness is
     fn named_harness(&mut self, n: &super::harness::Named) {
-        if let Some((at, horizontal)) = n.label_at {
-            let mut p = record(25);
-            p.num("IndexInSheet", -1).num("OwnerPartId", -1).at(
-                "Location.X",
-                "Location.Y",
-                at,
-                &self.sh,
-            );
-            if !horizontal {
-                p.num("Orientation", 1);
+        let names = vec![(n.prefix.clone(), n.members.clone())];
+        if !n.attach.is_empty() {
+            for &(at, dir) in &n.attach {
+                if self.connector(at, dir, &n.harness_type, &n.members, &names, true) {
+                    return;
+                }
             }
-            p.num("Color", DARK)
-                .num("FontID", 1)
-                .set("Text", n.prefix.as_str());
-            self.push(p);
+            self.report.warnings.push(format!(
+                "no room on the sheet for harness {}'s connector: its members that leave it here stay open in Altium",
+                n.prefix
+            ));
+            return;
         }
         let at = P {
             x: self.sh.size.x + 1000 * MIL,
@@ -898,8 +896,14 @@ impl Out<'_> {
             .set("Text", n.prefix.as_str());
         self.push(p);
         self.strip_y += (n.members.len() as Iu + 3) * 100 * MIL;
-        let names = vec![(n.prefix.clone(), n.members.clone())];
-        self.connector(at, P { x: 1, y: 0 }, &n.harness_type, &n.members, &names);
+        self.connector(
+            at,
+            P { x: 1, y: 0 },
+            &n.harness_type,
+            &n.members,
+            &names,
+            false,
+        );
     }
 
     /// A harness connector for a group port whose members leave its bus on this sheet: a signal
@@ -913,7 +917,8 @@ impl Out<'_> {
         t: &str,
         members: &[String],
         names: &[(String, Vec<String>)],
-    ) {
+        strict: bool,
+    ) -> bool {
         let step = 100 * MIL;
         let font = 80 * MIL;
         let labels_of = |m: &String| -> Vec<String> {
@@ -1000,7 +1005,7 @@ impl Out<'_> {
                     labels.clone(),
                 ));
             }
-            let clash = wires.iter().any(|(a, b, _)| {
+            let mut clash = wires.iter().any(|(a, b, _)| {
                 let mut x = a.x.min(b.x);
                 let mut hit = false;
                 while x <= a.x.max(b.x) {
@@ -1009,7 +1014,33 @@ impl Out<'_> {
                 }
                 hit
             });
+            if strict {
+                // On the sheet, the harness and the connector touch nothing but where they start
+                for w in pts.windows(2) {
+                    let (a, b) = (w[0], w[1]);
+                    let n = ((b.x - a.x).abs() + (b.y - a.y).abs()) / (step / 2);
+                    for k in 1..=n {
+                        let q = P {
+                            x: a.x + (b.x - a.x).signum() * k * (step / 2),
+                            y: a.y + (b.y - a.y).signum() * k * (step / 2),
+                        };
+                        clash |= taken(self, q);
+                    }
+                }
+                let mut y = top;
+                while y <= top + ysize {
+                    let mut x = left;
+                    while x <= left + xsize {
+                        clash |= taken(self, P { x, y });
+                        x += step / 2;
+                    }
+                    y += step / 2;
+                }
+            }
             if !clash || reach > 60 * step {
+                if clash && strict {
+                    return false;
+                }
                 break (pts, left, top, wires);
             }
             reach += 3 * step;
@@ -1092,6 +1123,12 @@ impl Out<'_> {
                 x += side * (crate::font::text_width(&l, font) + 2 * step);
             }
         }
+        if strict {
+            for w in pts.windows(2) {
+                self.segments.push((w[0], w[1]));
+            }
+        }
+        true
     }
 }
 
