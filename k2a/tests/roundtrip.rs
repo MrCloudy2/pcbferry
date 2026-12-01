@@ -173,3 +173,74 @@ fn all_demos() {
         failed.join("\n")
     );
 }
+
+/// Altium's copper without a net stays out of every net, as in Altium (patch 0029): a no-net
+/// track between two GND pads and a no-net via between a top and a bottom GND pad connect
+/// nothing, and KiCad's DRC reports where they touch the pads as shorts. Needs pcbferry's engine
+/// (stock KiCad gives such copper the net of the pad it touches).
+#[test]
+fn no_net_copper_connects_nothing() {
+    let Some(cli) = kicad_cli() else {
+        eprintln!("skipped: set KICAD_CLI");
+        return;
+    };
+    let about = Command::new(&cli)
+        .args(["version", "--format", "about"])
+        .output()
+        .expect("kicad-cli");
+    if !String::from_utf8_lossy(&about.stdout).contains("pcbferry") {
+        eprintln!("skipped: KICAD_CLI is not pcbferry's engine");
+        return;
+    }
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/no-net-copper.kicad_pcb");
+    let dir = std::env::temp_dir().join(format!("k2a-{}-no-net-copper", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let doc = dir.join("board.PcbDoc");
+    pcbferry_k2a::convert_file(&src, &doc).expect("convert");
+    let back = dir.join("back.kicad_pcb");
+    let drc = dir.join("drc.json");
+    for args in [
+        vec!["pcb", "import", "--format", "altium", "--fill-zones"],
+        vec!["pcb", "drc", "--format", "json", "--severity-all"],
+    ] {
+        let mut cmd = Command::new(&cli);
+        cmd.args(&args).current_dir(&dir);
+        if args[1] == "import" {
+            cmd.arg(&doc).arg("-o").arg(&back);
+        } else {
+            cmd.arg("-o").arg(&drc).arg(&back);
+        }
+        let out = cmd.output().expect("kicad-cli");
+        assert!(
+            out.status.success(),
+            "{args:?} failed: {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+    }
+    let board = std::fs::read_to_string(&back).unwrap();
+    let report: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&drc).unwrap()).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+
+    // The via stays free and without a net; the track stays a copper graphic without one
+    assert!(board.contains("(free yes)"), "the no-net via isn't free");
+    let unconnected = report["unconnected_items"].as_array().unwrap();
+    // TP1, TP2, TP3 and TP4 (all GND) apart: three connections missing. With no-net copper
+    // taking the pads' net, TP1-TP2 and TP3-TP4 join and one is missing.
+    assert_eq!(unconnected.len(), 3, "unconnected: {unconnected:#?}");
+    let shorts: Vec<String> = report["violations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|v| v["type"] == "shorting_items")
+        .map(|v| v.to_string())
+        .collect();
+    for what in ["Via", "Line"] {
+        assert!(
+            shorts
+                .iter()
+                .any(|s| s.contains("<no net>") && s.contains(what)),
+            "no short reported for the no-net {what}: {shorts:#?}"
+        );
+    }
+}

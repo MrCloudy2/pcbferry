@@ -1,0 +1,34 @@
+diff --git a/pcbnew/connectivity/connectivity_items.cpp b/pcbnew/connectivity/connectivity_items.cpp
+index 180417d..0dd9e80 100644
+--- a/pcbnew/connectivity/connectivity_items.cpp
++++ b/pcbnew/connectivity/connectivity_items.cpp
+@@ -278,7 +278,11 @@ CN_ITEM* CN_LIST::Add( CN_ZONE_LAYER* zitem )
+ 
+ CN_ITEM* CN_LIST::Add( PCB_SHAPE* shape )
+ {
+-    CN_ITEM* item = new CN_ITEM( shape, true );
++    // Copper graphics without a net keep it: no net is propagated into them from what they touch,
++    // and pads and zones of a net don't connect to them. That is how Altium treats its copper
++    // without a net (imported as graphics): dead copper, and a short circuit where it touches a
++    // net. Graphics with a net connect, and can take a net, as before.
++    CN_ITEM* item = new CN_ITEM( shape, shape->GetNetCode() > 0 );
+     m_items.push_back( item );
+ 
+     for( const VECTOR2I& point : shape->GetConnectionPoints() )
+diff --git a/pcbnew/pcb_io/altium/altium_pcb.cpp b/pcbnew/pcb_io/altium/altium_pcb.cpp
+index 42b35f9..c6788da 100644
+--- a/pcbnew/pcb_io/altium/altium_pcb.cpp
++++ b/pcbnew/pcb_io/altium/altium_pcb.cpp
+@@ -5053,6 +5053,12 @@ void ALTIUM_PCB::ParseVias6Data( const ALTIUM_PCB_COMPOUND_FILE&     aAltiumPcbF
+         via->SetNetCode( GetNetCode( elem.net ) );
+         via->SetLocked( elem.is_locked );
+ 
++        // Altium keeps a via without a net out of every net: it reports it as dead copper, and
++        // as a short circuit where it touches a net's copper. A free via keeps that: KiCad would
++        // otherwise give it the net of the pad or track it touches, and connect through it.
++        if( elem.net == ALTIUM_NET_UNCONNECTED )
++            via->SetIsFree( true );
++
+         bool start_layer_outside = elem.layer_start == ALTIUM_LAYER::TOP_LAYER
+                                    || elem.layer_start == ALTIUM_LAYER::BOTTOM_LAYER;
+         bool end_layer_outside = elem.layer_end == ALTIUM_LAYER::TOP_LAYER

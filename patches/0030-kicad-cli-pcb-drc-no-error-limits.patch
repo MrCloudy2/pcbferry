@@ -1,0 +1,65 @@
+diff --git a/pcbnew/drc/drc_engine.cpp b/pcbnew/drc/drc_engine.cpp
+index 4b9e2c2..4b4c325 100644
+--- a/pcbnew/drc/drc_engine.cpp
++++ b/pcbnew/drc/drc_engine.cpp
+@@ -24,6 +24,7 @@
+  */
+ 
+ #include <atomic>
++#include <limits>
+ #include <set>
+ #include <wx/log.h>
+ #include <reporter.h>
+@@ -95,6 +96,7 @@ DRC_ENGINE::DRC_ENGINE( BOARD* aBoard, BOARD_DESIGN_SETTINGS *aSettings ) :
+         m_rulesValid( false ),
+         m_reportAllTrackErrors( false ),
+         m_testFootprints( false ),
++        m_noErrorLimits( false ),
+         m_logReporter( nullptr ),
+         m_progressReporter( nullptr )
+ {
+@@ -930,6 +932,8 @@ void DRC_ENGINE::RunTests( EDA_UNITS aUnits, bool aReportAllTrackErrors, bool aT
+     {
+         if( m_designSettings->Ignore( ii ) )
+             m_errorLimits[ ii ] = 0;
++        else if( m_noErrorLimits )
++            m_errorLimits[ ii ] = std::numeric_limits<int>::max();
+         else if( ii == DRCE_CLEARANCE || ii == DRCE_UNCONNECTED_ITEMS )
+             m_errorLimits[ ii ] = EXTENDED_ERROR_LIMIT;
+         else
+diff --git a/pcbnew/drc/drc_engine.h b/pcbnew/drc/drc_engine.h
+index 682a502..5ff8554 100644
+--- a/pcbnew/drc/drc_engine.h
++++ b/pcbnew/drc/drc_engine.h
+@@ -275,6 +275,10 @@ public:
+     bool GetReportAllTrackErrors() const { return m_reportAllTrackErrors; }
+     bool GetTestFootprints() const { return m_testFootprints; }
+ 
++    /// Report every violation instead of stopping each kind at 199 (499 for clearances and
++    /// unconnected items), for kicad-cli, where a report is read in full.
++    void SetNoErrorLimits( bool aNoLimits ) { m_noErrorLimits = aNoLimits; }
++
+     bool RulesValid() { return m_rulesValid; }
+ 
+     void ReportViolation( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I& aPos,
+@@ -376,6 +380,7 @@ protected:
+     mutable std::mutex         m_errorLimitsMutex;
+     bool                       m_reportAllTrackErrors;
+     bool                       m_testFootprints;
++    bool                       m_noErrorLimits;
+ 
+     // constraint -> rule -> provider
+     std::map<DRC_CONSTRAINT_T, std::vector<DRC_ENGINE_CONSTRAINT*>*> m_constraintMap;
+diff --git a/pcbnew/pcbnew_jobs_handler.cpp b/pcbnew/pcbnew_jobs_handler.cpp
+index 83428d1..28a431e 100644
+--- a/pcbnew/pcbnew_jobs_handler.cpp
++++ b/pcbnew/pcbnew_jobs_handler.cpp
+@@ -2427,6 +2427,8 @@ int PCBNEW_JOBS_HANDLER::JobExportDrc( JOB* aJob )
+     }
+ 
+     drcEngine->SetProgressReporter( m_progressReporter );
++    // A report is read in full: every unconnected item and short, not the first 499 or 199
++    drcEngine->SetNoErrorLimits( true );
+     drcEngine->SetViolationHandler(
+             [&]( const std::shared_ptr<DRC_ITEM>& aItem, const VECTOR2I& aPos, int aLayer,
+                  const std::function<void( PCB_MARKER* )>& aPathGenerator )

@@ -165,7 +165,33 @@ jobs:
           EOF
           done
 
-      - name: Linux engine and KiCad plugin
+      - name: Board connectivity against Altium's DRC
+        run: |
+          set -euo pipefail
+          # CERN OHWR eRTM15 EDA-03850: copper without a net in Altium (#18). Altium Designer
+          # 26.11.1 finds 1267 un-routed connections (GND 379, P3V3 44, P3V3A 20) and 198 short
+          # circuits where that copper touches a net. ATtiny85 0 and Kasli 0 (PARITY.md).
+          git clone -q --filter=blob:none --no-checkout https://gitlab.com/ohwr/project/ertm15-llrf-wr.git corpus/ertm15
+          git -C corpus/ertm15 sparse-checkout set EDA-03850-V1-0/PCB-Layout
+          git -C corpus/ertm15 checkout -q a7df2031cca7adda4359c233106cc2161a75d4fe
+          PCBFERRY_IMAGE=pcbferry:ci PCBFERRY_ENGINE=docker ./pcbferry-container --check --fill-zones \
+            corpus/ertm15/EDA-03850-V1-0/PCB-Layout/EDA-03850-V1-0_pcb.PcbDoc out/EDA-03850
+          python3 - out/ATTiny85 out/Kasli out/EDA-03850 <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, re, sys
+          from collections import Counter
+          print("| board | unconnected | GND | P3V3 | P3V3A | shorts | shorts with copper without a net |")
+          print("|---|---|---|---|---|---|---|")
+          for out in sys.argv[1:]:
+              r = json.load(open(f"{out}/import-reports/drc.json"))
+              per = Counter()
+              for u in r["unconnected_items"]:
+                  m = re.search(r"\[(.*?)\]", u["items"][0]["description"])
+                  per[m.group(1) if m else "?"] += 1
+              shorts = [v for v in r["violations"] if v["type"] == "shorting_items"]
+              nonet = [v for v in shorts if "<no net>" in json.dumps(v)]
+              print(f"| {out.split('/')[-1]} | {len(r['unconnected_items'])} | {per['GND']} | {per['P3V3']}"
+                    f" | {per['P3V3A']} | {len(shorts)} | {len(nonet)} |")
+          EOF
         run: |
           set -euo pipefail
           version=$(python3 pcbferry --version | awk '{print $2}')
