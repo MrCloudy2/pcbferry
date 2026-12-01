@@ -177,6 +177,16 @@ fn on(p: P, (a, b): (P, P)) -> bool {
         && p.y <= a.y.max(b.y)
 }
 
+/// A point on a segment near its middle, on the 50 mil grid from its first end
+fn mid(a: P, b: P) -> P {
+    let g: i64 = 50 * 254;
+    let snap = |d: i64| d / 2 / g * g;
+    P {
+        x: a.x + snap(b.x - a.x),
+        y: a.y + snap(b.y - a.y),
+    }
+}
+
 /// How a sheet's group buses are written
 #[derive(Default, Debug)]
 pub struct Plan {
@@ -191,7 +201,25 @@ pub struct Plan {
     pub entries: HashMap<(usize, usize), String>,
     /// Harness types and their members
     pub types: BTreeMap<String, Vec<String>>,
+    /// Signal harnesses between sheet entries whose members also leave to wires on this sheet
+    pub named: Vec<Named>,
+    /// Group labels on those harnesses, written as the harness's name alone
+    pub relabel: HashMap<usize, String>,
     pub warnings: Vec<String>,
+}
+
+/// A signal harness between sheet entries that members leave on this sheet. Altium joins two
+/// harnesses carrying one net label, so the harness gets a net label of its prefix (a group
+/// label on it is written as that), and a harness connector beside the sheet, its own harness
+/// labelled alike, takes the members to net labels of their names. KiCad's importer names the
+/// connector's members after that plain label, as KiCad named them
+#[derive(Debug, Clone)]
+pub struct Named {
+    pub prefix: String,
+    pub harness_type: String,
+    pub members: Vec<String>,
+    /// Where a label goes on the harness, when none of its labels is a group label
+    pub label_at: Option<(P, bool)>,
 }
 
 /// The labels `expand` spells out (aliases expanded, escapes resolved)
@@ -238,6 +266,8 @@ pub fn plan(
         ports: Vec<(usize, String, Vec<String>, String)>,
         entries: Vec<((usize, usize), String)>,
         prefixes: Vec<(String, Vec<String>)>,
+        /// Group net labels on the bus
+        labels: Vec<usize>,
         breakouts: bool,
     }
     let mut nets: BTreeMap<usize, Net> = BTreeMap::new();
@@ -262,8 +292,10 @@ pub fn plan(
         plan.types.entry(t.clone()).or_insert(members.clone());
         let net = nets.entry(n).or_default();
         net.prefixes.push((prefix.clone(), members.clone()));
-        if l.kind == LabelKind::Hierarchical {
-            net.ports.push((li, t, members, prefix));
+        match l.kind {
+            LabelKind::Hierarchical => net.ports.push((li, t, members, prefix)),
+            LabelKind::Local => net.labels.push(li),
+            _ => {}
         }
     }
     for (si, s) in sch.sheets.iter().enumerate() {
@@ -358,6 +390,36 @@ pub fn plan(
                 plan.connectors.remove(li);
                 plan.ports.insert(*li, t.clone());
             }
+            // Members it names here leave through a connector beside the sheet, joined to this
+            // harness by a net label of one name: the bus label's prefix, or an entry's
+            let Some((prefix, _)) = net
+                .labels
+                .iter()
+                .filter_map(|&li| group(&expand(&sch.labels[li].text)))
+                .chain(prefixes.iter().cloned())
+                .find(|(p, _)| prefixes.iter().any(|(q, _)| q == p))
+            else {
+                continue;
+            };
+            let t = net.entries[0].1.clone();
+            for &li in &net.labels {
+                plan.relabel.insert(li, prefix.clone());
+            }
+            let label_at = if net.labels.is_empty() {
+                (0..buses.len())
+                    .filter(|&i| find(&mut parent, i) == n)
+                    .map(|i| buses[i])
+                    .max_by_key(|(a, b)| (a.x - b.x).abs() + (a.y - b.y).abs())
+                    .map(|(a, b)| (mid(a, b), a.y == b.y))
+            } else {
+                None
+            };
+            plan.named.push(Named {
+                members: plan.types[&t].clone(),
+                prefix,
+                harness_type: t,
+                label_at,
+            });
         }
     }
     plan

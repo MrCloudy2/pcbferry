@@ -677,6 +677,8 @@ impl Out<'_> {
         let horizontal = l.angle == 0 || l.angle == 180;
         match l.kind {
             LabelKind::Local => {
+                // A group label on a harness that members leave here names the harness
+                let text = self.plan.relabel.get(&li).unwrap_or(&l.text).clone();
                 let mut p = record(25);
                 p.num("IndexInSheet", -1).num("OwnerPartId", -1).at(
                     "Location.X",
@@ -692,7 +694,7 @@ impl Out<'_> {
                 }
                 p.num("Color", DARK)
                     .num("FontID", 1)
-                    .set("Text", l.text.as_str());
+                    .set("Text", text.as_str());
                 self.push(p);
             }
             LabelKind::Global if self.global_power => {
@@ -855,6 +857,48 @@ impl Out<'_> {
 }
 
 impl Out<'_> {
+    /// A harness between sheet entries that members leave on this sheet: a net label of its
+    /// name on it, where it has no group label, and down the strip right of the sheet a short
+    /// harness labelled alike, to a connector whose entries carry the members to net labels
+    fn named_harness(&mut self, n: &super::harness::Named) {
+        if let Some((at, horizontal)) = n.label_at {
+            let mut p = record(25);
+            p.num("IndexInSheet", -1).num("OwnerPartId", -1).at(
+                "Location.X",
+                "Location.Y",
+                at,
+                &self.sh,
+            );
+            if !horizontal {
+                p.num("Orientation", 1);
+            }
+            p.num("Color", DARK)
+                .num("FontID", 1)
+                .set("Text", n.prefix.as_str());
+            self.push(p);
+        }
+        let at = P {
+            x: self.sh.size.x + 1000 * MIL,
+            y: self.strip_y,
+        };
+        let mut p = record(25);
+        p.num("IndexInSheet", -1)
+            .num("OwnerPartId", -1)
+            .at(
+                "Location.X",
+                "Location.Y",
+                at + P { x: 50 * MIL, y: 0 },
+                &self.sh,
+            )
+            .num("Color", DARK)
+            .num("FontID", 1)
+            .set("Text", n.prefix.as_str());
+        self.push(p);
+        self.strip_y += (n.members.len() as Iu + 3) * 100 * MIL;
+        let names = vec![(n.prefix.clone(), n.members.clone())];
+        self.connector(at, P { x: 1, y: 0 }, &n.harness_type, &n.members, &names);
+    }
+
     /// A harness connector for a group port whose members leave its bus on this sheet: a signal
     /// harness from the port's free end, the connector, and one entry per member, each wired to
     /// net labels naming the member as the sheet's groups name it (`PREFIX.MEMBER`), so the
@@ -1529,6 +1573,9 @@ pub fn convert(
     let labels = sch.labels.clone();
     for (li, l) in labels.iter().enumerate() {
         out.label(li, l);
+    }
+    for named in out.plan.named.clone() {
+        out.named_harness(&named);
     }
     for n in &sch.notes {
         let lines: Vec<&str> = n.text.lines().collect();
