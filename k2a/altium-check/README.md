@@ -10,7 +10,8 @@ First run 2026-11-19; boards and schematics checked again on 2026-11-30 and 2026
 the fixes for Altium's repour and DRC: the six boards at `ea308dc` (pic_programmer) and
 `776f7e9` (the other five, whose output is the same at `ea308dc`), the schematics at `9ea744a`
 (the commits since change only boards) and again on 2026-12-01 at `409d78b` (branch
-`k2a-sch-harness`, the harness fixes stacked on `k2a-ad26-open`). Before any of the fixes (the PcbDocs of CI run
+`k2a-sch-harness`, the harness fixes stacked on `k2a-ad26-open`), RoyalBlue54L-Feather at `46e7a72`
+(the only SchDoc that commit changes). Before any of the fixes (the PcbDocs of CI run
 44501452423) every board failed to open: "The following exception occurred whilst loading
 section Board6 / Pads6: Catastrophic failure", and came up with no pads and no layer stack.
 
@@ -167,9 +168,12 @@ nets with a single pin are counted but not compared. No dialog came up on any pr
 - On 2026-11-30 four projects still had split nets; `k2a-sch-harness` fixes them:
   - CM5_MINIMA_3 (2), RoyalBlue54L-Feather (1) and most of vme-wren (`IOEXP`, `VMEF`,
     `WR_CLK`, `USERIO_A.DIR`): members of a group bus that leave it to wires on a sheet where
-    the bus also reaches sheet entries. A signal harness there now carries a net label of its
-    name, and a harness connector beside the sheet, on a short harness labelled alike, takes
-    the members to net labels of their names; Altium joins the two harnesses by that label.
+    the bus also reaches sheet entries. A harness connector now takes them to net labels of
+    their names. Where KiCad labels the bus, the signal harness carries that label as its name
+    alone, and the connector sits beside the sheet on a short harness labelled alike (Altium
+    joins the two by the label). Where it does not (RoyalBlue's `SWD_TRG`), the connector hangs
+    off the harness itself, as a label there would rename the nets when KiCad reads the SchDoc
+    back; an importer patch (`0029`) names such a harness after the sheet entry it reaches.
   - jetson (60): groups whose prefix carries KiCad markup (`PCIe_{C2x1}`, `I2C_{CAM}`) are
     harnesses now, with an importer patch (`0028`) that reads the group as the brace pair that
     ends the text, as KiCad does.
