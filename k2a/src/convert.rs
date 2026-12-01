@@ -1192,7 +1192,8 @@ impl Ctx<'_> {
     fn mech_kicad(&self, m: u16) -> Option<String> {
         if m <= 45 {
             let name = format!("User.{m}");
-            return self.b.layer_names.contains_key(&name).then_some(name);
+            return (self.b.layer_names.contains_key(&name) || objects_on(self.b, &name))
+                .then_some(name);
         }
         MECH.iter().find(|x| x.1 == m).map(|x| x.0.to_string())
     }
@@ -1433,6 +1434,22 @@ pub fn convert(
     (c.doc, c.report)
 }
 
+/// Whether anything is drawn on a layer. A footprint can bring graphics on a user layer the
+/// board's layer list doesn't have (KiCad 9's User.10 and up, from a library footprint): KiCad
+/// keeps them, so its mechanical layer is written too
+fn objects_on(b: &Board, layer: &str) -> bool {
+    let text_on = |t: &crate::kicad::Text| t.layer == layer;
+    b.drawings.iter().any(|d| d.layer == layer)
+        || b.texts.iter().any(text_on)
+        || b.zones.iter().any(|z| z.layers.iter().any(|l| l == layer))
+        || b.footprints.iter().any(|f| {
+            f.drawings.iter().any(|d| d.layer == layer)
+                || f.texts.iter().any(text_on)
+                || f.reference_text.as_ref().is_some_and(text_on)
+                || f.value_text.as_ref().is_some_and(text_on)
+        })
+}
+
 pub(crate) fn layer_for_zone(b: &Board, name: &str) -> Option<Layer> {
     let mut c = Ctx {
         b,
@@ -1497,6 +1514,26 @@ mod tests {
             (sa - 180.0).abs() < 1e-6 && (ea - 0.0).abs() < 1e-6 || (ea - 360.0).abs() < 1e-6,
             "{sa} {ea}"
         );
+    }
+
+    #[test]
+    fn user_layers_a_footprint_brings_are_written() {
+        // User.11 is not in the board's layer list (KiCad 9), but a footprint draws on it
+        let b = crate::kicad::read(
+            r#"(kicad_pcb (version 20240108) (layers (0 "F.Cu" signal) (2 "B.Cu" signal))
+                (net 0 "")
+                (footprint "x" (layer "F.Cu") (at 0 0)
+                  (fp_line (start 0 0) (end 1 0) (stroke (width 0.1)) (layer "User.11"))))"#,
+        )
+        .unwrap();
+        let c = Ctx {
+            b: &b,
+            doc: Doc::default(),
+            report: Report::default(),
+        };
+        assert!(c.mech_used(11));
+        assert_eq!(c.mech_name(11), "User.11");
+        assert!(!c.mech_used(12));
     }
 
     #[test]
