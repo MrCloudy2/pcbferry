@@ -244,6 +244,9 @@ struct Out<'a> {
     /// The sheet's local label names: KiCad joins a hierarchical label to a local label of its
     /// name anywhere on the sheet, Altium joins a port only to what it touches
     local_names: std::collections::HashSet<String>,
+    /// The bits of the sheet's vector net labels (`USERIO_A.IO[8..15]`: `USERIO_A.IO8`...):
+    /// a group's members that leave it on a sub-bus
+    local_bits: std::collections::HashSet<String>,
     /// How the sheet's group buses become harnesses
     plan: super::harness::Plan,
     /// The Additional stream: harness connectors, their entries and types, signal harnesses
@@ -919,7 +922,10 @@ impl Out<'_> {
                 // Only members the sheet names: a new label would name the net here instead
                 // of where KiCad names it
                 .filter(|(p, ms)| {
-                    ms.contains(m) && self.local_names.contains(&super::harness::member_net(p, m))
+                    ms.contains(m) && {
+                        let net = super::harness::member_net(p, m);
+                        self.local_names.contains(&net) || self.local_bits.contains(&net)
+                    }
                 })
                 .map(|(p, _)| super::harness::member_net(p, m))
                 .collect()
@@ -1398,6 +1404,13 @@ pub fn convert(
         extra: Vec::new(),
         strip_y: 1000 * MIL,
         global_power: hierarchical,
+        local_bits: sch
+            .labels
+            .iter()
+            .filter(|l| l.kind == LabelKind::Local)
+            .filter_map(|l| super::harness::bits(&expand_alias(&l.text, aliases)))
+            .flatten()
+            .collect(),
         local_names: sch
             .labels
             .iter()

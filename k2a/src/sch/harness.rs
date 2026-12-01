@@ -254,11 +254,18 @@ pub fn plan(
             .find(|&i| on(p, buses[i]))
             .map(|i| find(parent, i))
     };
+    // The sheet's net label names, and the bits of its vector labels: a member may leave on a
+    // sub-bus (`USERIO_A.IO[8..15]`) that KiCad joins to the group by name alone
     let local: HashSet<String> = sch
         .labels
         .iter()
         .filter(|l| l.kind == LabelKind::Local)
-        .map(|l| expand(&l.text))
+        .flat_map(|l| {
+            let t = expand(&l.text);
+            let mut names = bits(&t).unwrap_or_default();
+            names.push(t);
+            names
+        })
         .collect();
 
     #[derive(Default)]
