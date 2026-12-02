@@ -12,6 +12,10 @@ use std::path::{Path, PathBuf};
 
 const UNLINKED_SYMBOL: &str = "No library symbol found for schematic symbol";
 
+/// Project documents the schematic import reads, and reports itself when they are missing: the
+/// sheets and the libraries it copies and links (0015)
+const SCH_IMPORT_DOCUMENTS: &[&str] = &["schdoc", "schlib", "pcblib", "intlib"];
+
 /// Violation types that say a symbol or footprint is not properly linked to a library; a clean
 /// conversion has none.
 const LIBRARY_ISSUES: &[&str] = &[
@@ -297,6 +301,94 @@ impl Run<'_> {
     }
 }
 
+/// The extension of a path as a .PrjPcb gives it (Windows separators), in lower case
+fn listed_ext(rel: &str) -> String {
+    Path::new(&rel.replace('\\', "/"))
+        .extension()
+        .map(|e| e.to_string_lossy().to_lowercase())
+        .unwrap_or_default()
+}
+
+/// summary.json entry for the documents a .PrjPcb lists that are not there. A missing PcbDoc
+/// is a warning (counted in the final line), and so are missing sheets and libraries when no
+/// schematic import runs to report them; anything else (OutJob, Harness, DbLib, ...) is a note.
+fn missing_documents_step(
+    prjpcb: &Path,
+    missing: &[String],
+    board_missing: bool,
+    sch_import: bool,
+    log: Log,
+) -> Value {
+    let name = prjpcb.file_name().unwrap().to_string_lossy();
+    let (mut warnings, mut notes) = (Vec::new(), Vec::new());
+    for rel in missing {
+        let msg = format!("{name} lists {rel}, which was not found");
+        let ext = listed_ext(rel);
+        let used = ext == "pcbdoc" || (SCH_IMPORT_DOCUMENTS.contains(&ext.as_str()) && !sch_import);
+        log(format!(
+            "pcbferry: {}: {msg}",
+            if used { "warning" } else { "note" }
+        ));
+        if used {
+            warnings.push(msg);
+        } else {
+            notes.push(msg);
+        }
+    }
+    if board_missing {
+        let mut nearby: Vec<String> = prjpcb
+            .parent()
+            .and_then(|d| std::fs::read_dir(d).ok())
+            .into_iter()
+            .flatten()
+            .flatten()
+            .filter(|e| altium::is(&e.path(), "pcbdoc"))
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .collect();
+        nearby.sort();
+        let msg = format!(
+            "no board converted: {name} lists no PcbDoc that exists (pass the board with --board{})",
+            if nearby.is_empty() {
+                String::new()
+            } else {
+                format!("; next to the project: {}", nearby.join(", "))
+            }
+        );
+        log(format!("pcbferry: warning: {msg}"));
+        warnings.push(msg);
+    }
+    json!({"step": "project documents", "input": s(prjpcb), "ok": true,
+           "missing": missing, "warnings": warnings, "notes": notes})
+}
+
+/// What goes into summary.json
+fn summary(
+    src: &Path,
+    out: &Path,
+    name: &str,
+    opts: &Options,
+    steps: Vec<Value>,
+    ok: bool,
+) -> Value {
+    json!({
+        "tool": format!("pcbferry {}", crate::engine::VERSION),
+        "input": s(src), "output": s(out), "project": name,
+        "options": {"remove_unused_lands": opts.remove_unused_lands,
+                    "footprint_slash": opts.footprint_slash,
+                    "fill_zones": opts.fill_zones,
+                    "custom_rules": !opts.no_custom_rules},
+        "steps": steps,
+        "ok": ok,
+    })
+}
+
+fn write_summary(reports: &Path, summary: &Value) {
+    let _ = std::fs::write(
+        reports.join("summary.json"),
+        serde_json::to_string_pretty(summary).unwrap_or_default() + "\n",
+    );
+}
+
 fn code_text(code: Option<i32>) -> String {
     code.map_or("signal".into(), |c| c.to_string())
 }
@@ -334,21 +426,23 @@ pub fn convert(
         .name
         .clone()
         .unwrap_or_else(|| src.file_stem().unwrap().to_string_lossy().into_owned());
+    let mut r = Run {
+        engine,
+        log,
+        steps: Vec::new(),
+    };
     let (mut sch_src, mut pcb_src) = (None, None);
     match kind {
         "prjpcb" => {
             let docs = altium::project_documents(&src)
                 .map_err(|e| Refused(format!("{}: {e}", src.display())))?;
-            let mut boards = Vec::new();
-            for d in &docs {
+            let (mut boards, mut missing) = (Vec::new(), Vec::new());
+            for d in docs {
                 match d {
-                    Listed::Found(p) if altium::is(p, "schdoc") => sch_src = Some(src.clone()),
-                    Listed::Found(p) if altium::is(p, "pcbdoc") => boards.push(p.clone()),
+                    Listed::Found(p) if altium::is(&p, "schdoc") => sch_src = Some(src.clone()),
+                    Listed::Found(p) if altium::is(&p, "pcbdoc") => boards.push(p),
                     Listed::Found(_) => {}
-                    Listed::Missing(rel) => log(format!(
-                        "pcbferry: warning: {} lists {rel}, which was not found",
-                        src.file_name().unwrap().to_string_lossy()
-                    )),
+                    Listed::Missing(rel) => missing.push(rel),
                 }
             }
             // sch_src is the project itself: import the whole project (flat designs, variants)
@@ -364,22 +458,38 @@ pub fn convert(
                     ));
                 }
             }
+            let board_missing =
+                pcb_src.is_none() && missing.iter().any(|rel| listed_ext(rel) == "pcbdoc");
+            r.steps.push(missing_documents_step(
+                &src,
+                &missing,
+                board_missing,
+                sch_src.is_some(),
+                log,
+            ));
             if sch_src.is_none() && pcb_src.is_none() {
-                return Err(Refused(format!(
+                let msg = format!(
                     "{} lists no SchDoc or PcbDoc that exists",
                     src.file_name().unwrap().to_string_lossy()
-                )));
+                );
+                let step = r.steps.last_mut().unwrap().as_object_mut().unwrap();
+                step.insert("ok".into(), json!(false));
+                step.insert("errors".into(), json!([msg]));
+                let summary = summary(&src, &out, &name, opts, r.steps, false);
+                write_summary(&reports, &summary);
+                log(format!("pcbferry: error: {msg}"));
+                return Ok(Outcome {
+                    ok: false,
+                    out,
+                    project: None,
+                    summary,
+                });
             }
         }
         "schdoc" => sch_src = Some(src.clone()),
         _ => pcb_src = Some(src.clone()),
     }
 
-    let mut r = Run {
-        engine,
-        log,
-        steps: Vec::new(),
-    };
     let kicad_sch = out.join(format!("{name}.kicad_sch"));
     let kicad_pcb = out.join(format!("{name}.kicad_pcb"));
     let mut ok = true;
@@ -447,20 +557,8 @@ pub fn convert(
         }
     }
 
-    let summary = json!({
-        "tool": format!("pcbferry {}", crate::engine::VERSION),
-        "input": s(&src), "output": s(&out), "project": name,
-        "options": {"remove_unused_lands": opts.remove_unused_lands,
-                    "footprint_slash": opts.footprint_slash,
-                    "fill_zones": opts.fill_zones,
-                    "custom_rules": !opts.no_custom_rules},
-        "steps": r.steps,
-        "ok": ok,
-    });
-    let _ = std::fs::write(
-        reports.join("summary.json"),
-        serde_json::to_string_pretty(&summary).unwrap_or_default() + "\n",
-    );
+    let summary = summary(&src, &out, &name, opts, r.steps, ok);
+    write_summary(&reports, &summary);
     let warnings: usize = summary["steps"]
         .as_array()
         .unwrap()
@@ -551,6 +649,17 @@ pub fn notes(summary: &Value) -> Vec<String> {
                 step["step"].as_str().unwrap_or("?")
             ));
         }
+        if step["step"] == "project documents" {
+            // sheets, board, libraries not found
+            notes.extend(
+                step["warnings"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .map(String::from),
+            );
+        }
         let missing: Vec<String> = step["errors"]
             .as_array()
             .into_iter()
@@ -588,4 +697,54 @@ pub fn notes(summary: &Value) -> Vec<String> {
         notes.push("Altium's design rules couldn't be read.".into());
     }
     notes
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn missing_project_documents() {
+        let dir = std::env::temp_dir().join(format!("pcbferry-missing-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("Other.PcbDoc"), "").unwrap();
+        let prj = dir.join("Board.PrjPcb");
+        let missing: Vec<String> = ["C:\\Users\\me\\Board.PcbDoc", "Sheet.SchDoc", "Out.OutJob"]
+            .map(String::from)
+            .into();
+        let lines = std::sync::Mutex::new(Vec::new());
+        let log = |l: String| lines.lock().unwrap().push(l);
+        let step = missing_documents_step(&prj, &missing, true, false, &log);
+        let sch = missing_documents_step(&prj, &missing, false, true, &log);
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(step["step"], "project documents");
+        assert_eq!(step["missing"], json!(missing));
+        assert_eq!(
+            step["warnings"],
+            json!([
+                "Board.PrjPcb lists C:\\Users\\me\\Board.PcbDoc, which was not found",
+                "Board.PrjPcb lists Sheet.SchDoc, which was not found",
+                "no board converted: Board.PrjPcb lists no PcbDoc that exists (pass the board \
+                 with --board; next to the project: Other.PcbDoc)"
+            ])
+        );
+        assert_eq!(
+            step["notes"],
+            json!(["Board.PrjPcb lists Out.OutJob, which was not found"])
+        );
+        // The schematic import reports missing sheets itself
+        assert_eq!(sch["warnings"].as_array().unwrap().len(), 1);
+        assert_eq!(sch["notes"].as_array().unwrap().len(), 2);
+        let lines = lines.into_inner().unwrap();
+        assert_eq!(
+            lines[0],
+            "pcbferry: warning: Board.PrjPcb lists C:\\Users\\me\\Board.PcbDoc, which was not found"
+        );
+        assert_eq!(
+            lines[2],
+            "pcbferry: note: Board.PrjPcb lists Out.OutJob, which was not found"
+        );
+        let summary = json!({"options": {}, "steps": [step]});
+        assert_eq!(notes(&summary).len(), 3);
+    }
 }
