@@ -192,6 +192,8 @@ jobs:
               print(f"| {out.split('/')[-1]} | {len(r['unconnected_items'])} | {per['GND']} | {per['P3V3']}"
                     f" | {per['P3V3A']} | {len(shorts)} | {len(nonet)} |")
           EOF
+
+      - name: Linux engine and KiCad plugin
         run: |
           set -euo pipefail
           version=$(python3 pcbferry --version | awk '{print $2}')
