@@ -173,3 +173,44 @@ fn all_demos() {
         failed.join("\n")
     );
 }
+
+/// An arc that ends on the centre of a small rectangular pad connects to it (patch 0032): a
+/// 0.4693 mm fan-out arc into a 0.45 x 0.40 mm pad, the shape of AFCK's 119 "unconnected" AC
+/// coupling capacitors (#19). Needs pcbferry's engine: stock KiCad 10.0.7 reports it unconnected.
+#[test]
+fn arc_into_rectangular_pad_connects() {
+    let Some(cli) = kicad_cli() else {
+        eprintln!("skipped: set KICAD_CLI");
+        return;
+    };
+    let about = Command::new(&cli)
+        .args(["version", "--format", "about"])
+        .output()
+        .expect("kicad-cli");
+    if !String::from_utf8_lossy(&about.stdout).contains("pcbferry") {
+        eprintln!("skipped: KICAD_CLI is not pcbferry's engine");
+        return;
+    }
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/arc-into-rect-pad.kicad_pcb");
+    let dir = std::env::temp_dir().join(format!("k2a-{}-arc-into-rect-pad", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let drc = dir.join("drc.json");
+    let out = Command::new(&cli)
+        .args(["pcb", "drc", "--format", "json", "--severity-all", "-o"])
+        .arg(&drc)
+        .arg(&src)
+        .output()
+        .expect("kicad-cli");
+    assert!(
+        out.status.success(),
+        "pcb drc failed: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let report: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&drc).unwrap()).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+
+    // U2's round pad, the track, the arc and U1's rectangular pad are one net and one piece
+    let unconnected = report["unconnected_items"].as_array().unwrap();
+    assert!(unconnected.is_empty(), "unconnected: {unconnected:#?}");
+}
