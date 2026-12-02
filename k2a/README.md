@@ -15,14 +15,16 @@ kicad2altium --check project.kicad_sch      # compare the netlists
 ## What it carries over
 
 - Board outline (with arcs) and cut-outs, copper layer stack, layer names
-- Nets, components (reference, footprint name, value, side, rotation, lock)
+- Nets, components (reference, footprint name, value, side, rotation, lock). A backslash in a
+  net name is written as `/` on the board and in the schematic alike: Altium reads `\` after a
+  character as an overbar on it and has no escape for a literal one (the conversion notes it)
 - Pads: round, oval, rectangular, rounded rectangle, octagonal (chamfered), offset copper, round
   and slotted holes, plated and not; custom pads as their anchor plus copper of the same net;
   paste or mask only pads; tenting and manual mask/paste expansion
 - Vias (through, blind and buried by their layer pair), tracks, arcs
 - Graphics on every layer: silkscreen, fab, courtyard, adhesive, drawings and user layers
-  (User.n on Mechanical n; F.Fab, F.CrtYd and the like on Mechanical 46-56 with Altium's layer
-  kinds: Assembly Top, Courtyard Top, ...)
+  (User.n on Mechanical n, also one that only a footprint draws on; F.Fab, F.CrtYd and the
+  like on Mechanical 46-56 with Altium's layer kinds: Assembly Top, Courtyard Top, ...)
 - Texts, justified as in KiCad (Altium has had text justification since AD19), placed from the
   widths of KiCad's stroke font; footprint fields as Altium's designator and comment, and
   `${REFERENCE}`/`${VALUE}` as `.Designator`/`.Comment`. Altium text has a height only, so its

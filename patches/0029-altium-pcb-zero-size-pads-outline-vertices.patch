@@ -1,0 +1,48 @@
+diff --git a/pcbnew/pcb_io/altium/altium_parser_pcb.cpp b/pcbnew/pcb_io/altium/altium_parser_pcb.cpp
+index 09642413..9d7031bf 100644
+--- a/pcbnew/pcb_io/altium/altium_parser_pcb.cpp
++++ b/pcbnew/pcb_io/altium/altium_parser_pcb.cpp
+@@ -332,13 +332,20 @@ void altium_parse_polygons( std::map<wxString, wxString>& aProps,
+                 };
+ 
+         const bool     isRound = ALTIUM_PROPS_UTILS::ReadInt( aProps, wxT( "KIND" ) + si, 0 ) != 0;
++        const VECTOR2I vp = VECTOR2I( readUnit( vxi ), -readUnit( vyi ) );
++
++        // A straight vertex has no centre or radius; Altium leaves whatever was in memory there
++        // (the closing vertex of an outline: a centre 4 m away), which must not drop the vertex
++        const bool     positionClamped = anyClamped;
+         const int32_t  radius = readUnit( wxT( "R" ) + si );
+         const double   sa = ALTIUM_PROPS_UTILS::ReadDouble( aProps, wxT( "SA" ) + si, 0. );
+         const double   ea = ALTIUM_PROPS_UTILS::ReadDouble( aProps, wxT( "EA" ) + si, 0. );
+-        const VECTOR2I vp = VECTOR2I( readUnit( vxi ), -readUnit( vyi ) );
+         const VECTOR2I cp = VECTOR2I( readUnit( wxT( "CX" ) + si ),
+                                       -readUnit( wxT( "CY" ) + si ) );
+ 
++        if( !isRound )
++            anyClamped = positionClamped;
++
+         // A clamped coordinate sits at the edge of the int range, so keeping it would stretch
+         // the outline across metres and overflow everything that later measures the shape
+         if( anyClamped )
+diff --git a/pcbnew/pcb_io/altium/altium_pcb.cpp b/pcbnew/pcb_io/altium/altium_pcb.cpp
+index 42b35f95..fa68840d 100644
+--- a/pcbnew/pcb_io/altium/altium_pcb.cpp
++++ b/pcbnew/pcb_io/altium/altium_pcb.cpp
+@@ -4752,6 +4752,17 @@ void ALTIUM_PCB::ConvertPads6ToFootprintItemOnCopper( FOOTPRINT* aFootprint, con
+         }
+     }
+ 
++    // Any other zero-size pad (Altium draws no copper for it, but it is a pin of its net):
++    // 1 um, as KiCad pins it when it reads the file back. Left at zero, the board still loads
++    // (with a warning), but a footprint library holding it does not load at all.
++    VECTOR2I padSize = pad->GetSize( PADSTACK::ALL_LAYERS );
++
++    if( padSize.x <= 0 || padSize.y <= 0 )
++    {
++        int um = pcbIUScale.mmToIU( 0.001 );
++        pad->SetSize( PADSTACK::ALL_LAYERS, VECTOR2I( std::max( padSize.x, um ), std::max( padSize.y, um ) ) );
++    }
++
+     aFootprint->Add( pad.release(), ADD_MODE::APPEND );
+ }
+ 
