@@ -174,7 +174,7 @@ fn all_demos() {
     );
 }
 
-/// An arc that ends on the centre of a small rectangular pad connects to it (patch 0032): a
+/// An arc that ends on the centre of a small rectangular pad connects to it (patch 0034): a
 /// 0.4693 mm fan-out arc into a 0.45 x 0.40 mm pad, the shape of AFCK's 119 "unconnected" AC
 /// coupling capacitors (#19). Needs pcbferry's engine: stock KiCad 10.0.7 reports it unconnected.
 #[test]

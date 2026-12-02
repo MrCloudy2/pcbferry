@@ -84,6 +84,16 @@ Kasli's two are GND mounting holes inside keepouts on every layer (Altium doesn'
 a lone pad). Quectel M66's one is two GND tracks that nothing joins in the converted
 board; cause not found yet.
 
+**EDA-03850** (CERN OHWR eRTM15, outside the 19 above): Altium reports **1267** un-routed
+connections (GND 379, MP3V3 61, P3V3_VS 45, P3V3 44, P3V3A 20) and KiCad 1220 (#18). They are in
+the design as stored: the file analysis in #18 found about 400 SMD GND pads with no fan-out and
+no plane carrying P3V3 or MP3V3, and in Altium nothing touches the pads it named (R75 to R81
+pad 1). The sister board EDA-03849 has none in either. KiCad finds 47 fewer because pcbferry turns tracks
+that have no net into graphic lines and gives them, and vias with no net, the net of the pad they
+touch. Altium doesn't connect through copper with no net: it reports that copper as dead copper
+(179 tracks, 96 vias, 8 polygons) and 198 places where it touches a net as short circuits.
+Altium's reports: [altium-check/ertm15](altium-check/ertm15/README.md).
+
 ## Design rules
 
 Of 877 enabled Altium rules in the corpus: 251 become KiCad board settings, net classes

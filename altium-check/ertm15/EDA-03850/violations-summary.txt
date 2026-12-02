@@ -1,0 +1,62 @@
+violations on the board: 1913 (Un-Routed Net 1672, Short-Circuit 241)
+
+Un-Routed Net items by kind:
+   1267  un-routed connection
+    179  no-net copper (Dead Copper - Net Not Assigned): track
+    107  plane island (Dead copper detected)
+     96  no-net copper (Dead Copper - Net Not Assigned): via
+     10  single object, no description (unplated hole pads Free-H1/H2)
+      8  no-net copper (Dead Copper - Net Not Assigned): polygon
+      4  plane island connected to pads/vias
+      1  no-net copper (Dead Copper - Net Not Assigned): split_plane
+
+Plane islands by net and layer:
+     29  P9V_RFB on InternalPlane3
+     28  P9V_RFA on InternalPlane3
+     20  P3V3A on InternalPlane3
+     15  GND on InternalPlane2
+     15  GND on InternalPlane1
+      2  GND on InternalPlane2 (island with pads/vias)
+      2  GND on InternalPlane1 (island with pads/vias)
+
+Short-Circuit: 202 with no-net copper on one side (4 with no net on either), 39 between two nets
+  no-net copper touching net:
+     68  GND
+     46  P3V6
+     19  P3V3
+     14  P3V3A
+     12  P6V
+      8  P3V3_PG
+      6  P1V8A
+      5  NetIC14_10
+      5  NetIC14_16
+      4  (no net)
+      3  NetC202_1
+      3  NetC194_1
+      3  NetC193_1
+      2  NetC192_1
+      2  P3V3_EN
+      1  MP3V3
+      1  P3V3_PLL_EN
+  net to net:
+      4  NetIC31A_6 / NetIC31B_6   e.g. track (BottomLayer) / pad (BottomLayer) at 7108, 5596 mil
+      3  GND / P3V3A   e.g. track (TopLayer) / via (MultiLayer) at 4442, 3986 mil
+      3  GND / MP3V3   e.g. pad (TopLayer) / pad (TopLayer) at 7285, 6329 mil
+      3  P3V3_ECL_PLL / P3V3_ECL_PLL_2   e.g. track (BottomLayer) / pad (BottomLayer) at 8472, 4864 mil
+      3  RF_INH / RF_PROBEA   e.g. track (BottomLayer) / pad (BottomLayer) at 5770, 4553 mil
+      3  P1V8A_AD9910A / P1V8D_AD9910A   e.g. track (BottomLayer) / pad (BottomLayer) at 7447, 5534 mil
+      2  LO_FP2_1 / RF_SW_6A   e.g. track (BottomLayer) / track (BottomLayer) at 4780, 5854 mil
+      2  LO_FP1_1 / RF_SW_5A   e.g. track (BottomLayer) / track (BottomLayer) at 4781, 5754 mil
+      2  GND / RF_OUTA   e.g. track (TopLayer) / via (MultiLayer) at 6644, 5361 mil
+      2  RF_SW_12A / RF_SW_4A   e.g. track (BottomLayer) / pad (BottomLayer) at 4794, 5704 mil
+      2  RF_FAN3_4A / RF_SW_7A   e.g. track (BottomLayer) / arc (BottomLayer) at 4726, 5904 mil
+      1  NetC244_2 / P1V8   e.g. via (MultiLayer) / pad (TopLayer) at 8582, 3948 mil
+      1  GND / NetIC6_62   e.g. pad (TopLayer) / pad (TopLayer) at 6876, 6728 mil
+      1  GND / NetIC6_61   e.g. pad (TopLayer) / pad (TopLayer) at 6896, 6728 mil
+      1  GND / NetIC6_29   e.g. pad (TopLayer) / pad (TopLayer) at 7073, 6286 mil
+      1  GND / LEDS_SCLK   e.g. pad (TopLayer) / pad (TopLayer) at 7053, 6286 mil
+      1  BP_CLK_12 / GND   e.g. pad (TopLayer) / pad (TopLayer) at 6916, 6255 mil
+      1  GND / PVADJ_OCXO_EN   e.g. pad (TopLayer) / pad (TopLayer) at 6899, 6255 mil
+      1  BP_CLK_12 / MP3V3   e.g. pad (TopLayer) / pad (TopLayer) at 6916, 6287 mil
+      1  MP3V3 / PVADJ_OCXO_EN   e.g. pad (TopLayer) / pad (TopLayer) at 6899, 6287 mil
+      1  CPU_RESET_12 / MP3V3   e.g. pad (TopLayer) / pad (TopLayer) at 6607, 6583 mil

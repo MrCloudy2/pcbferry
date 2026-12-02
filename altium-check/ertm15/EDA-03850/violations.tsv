@@ -1,0 +1,1914 @@
+rule	description	x_mil	y_mil	layer	obj1	net1	layer1	obj2	net2	layer2
+ShortCircuit		4248.434	6329.999	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4250.414	6208.949	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4252.378	6430.118	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4252.378	6548.229	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4255.831	6337.396	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4260.859	6219.283	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4261.73	6420.767	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4263.702	6536.905	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4267.154	6342.914	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4273.053	6340.943	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4276.994	6415.74	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4278.952	6350.785	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4278.955	6405.9	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4278.965	6417.712	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4279.443	6337.396	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4280.432	6219.283	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4280.936	6415.74	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4283.387	6536.302	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4287.328	6422.132	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4287.804	6329.035	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4288.396	6338.971	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4289.784	6209.931	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4291.749	6427.156	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4291.749	6545.267	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4292.438	6417.712	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4294.296	6358.656	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4294.399	6398.026	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4344.236	6338.971	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4344.236	6358.656	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4344.236	6398.026	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4344.236	6417.712	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4355.101	6378.341	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4389.191	6294.163	BottomLayer	track		BottomLayer	pad	P3V3_EN	BottomLayer
+ShortCircuit		4389.191	6338.971	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		4389.191	6378.341	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		4389.191	6417.712	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		4389.191	6462.508	BottomLayer	track		BottomLayer	pad	P3V3_EN	BottomLayer
+ShortCircuit		4402.857	6378.341	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4408.876	6246.452	BottomLayer	track		BottomLayer	pad	NetC193_1	BottomLayer
+ShortCircuit		4408.876	6457.082	BottomLayer	track		BottomLayer	pad	NetC194_1	BottomLayer
+ShortCircuit		4408.876	6462.508	BottomLayer	track		BottomLayer	pad	NetC194_1	BottomLayer
+ShortCircuit		4408.876	6505.894	BottomLayer	track		BottomLayer	pad	NetC194_1	BottomLayer
+ShortCircuit		4408.876	6547.554	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4408.877	6251.266	BottomLayer	track		BottomLayer	pad	NetC193_1	BottomLayer
+ShortCircuit		4408.877	6294.163	BottomLayer	track		BottomLayer	pad	NetC193_1	BottomLayer
+ShortCircuit		4410.845	6209.606	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4412.814	6207.638	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4428.561	6294.163	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4428.561	6338.971	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		4428.561	6378.341	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		4428.561	6417.712	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		4428.561	6462.508	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4448.218	6470.375	BottomLayer	track		BottomLayer	pad	P3V3_PG	BottomLayer
+ShortCircuit		4448.247	6294.163	BottomLayer	track		BottomLayer	pad	P3V3_PG	BottomLayer
+ShortCircuit		4448.247	6462.508	BottomLayer	track		BottomLayer	pad	P3V3_PG	BottomLayer
+ShortCircuit		4448.248	6286.499	BottomLayer	track		BottomLayer	pad	P3V3_PG	BottomLayer
+ShortCircuit		4453.961	6378.341	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4467.932	6338.971	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		4467.932	6378.341	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		4467.932	6417.712	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		4468.783	6299.601	BottomLayer	track		BottomLayer	pad	NetIC14_16	BottomLayer
+ShortCircuit		4468.783	6457.082	BottomLayer	track		BottomLayer	pad	NetIC14_10	BottomLayer
+ShortCircuit		4488.133	6535.807	BottomLayer	track		BottomLayer	pad	P3V3_PG	BottomLayer
+ShortCircuit		4492.069	6515.484	BottomLayer	track		BottomLayer	pad	P3V3_PG	BottomLayer
+ShortCircuit		4495.997	6527.943	BottomLayer	track		BottomLayer	pad	P3V3_PG	BottomLayer
+ShortCircuit		4499.44	6520.08	BottomLayer	track		BottomLayer	pad	P3V3_PG	BottomLayer
+ShortCircuit		4501.717	6378.341	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4503.368	6590.214	BottomLayer	track		BottomLayer	pad	MP3V3	BottomLayer
+ShortCircuit		4507.303	6338.973	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4507.303	6358.658	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4512.582	6398.026	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4512.582	6417.712	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4512.583	6338.974	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4512.583	6358.659	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4521.433	6417.709	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4521.434	6358.656	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4521.448	6398.024	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4521.448	6338.971	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4561.764	6283.853	BottomLayer	track		BottomLayer	pad	NetIC14_16	BottomLayer
+ShortCircuit		4561.887	6472.833	BottomLayer	track		BottomLayer	pad	NetIC14_10	BottomLayer
+ShortCircuit		4562.858	6407.854	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4563.729	6346.848	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4569.301	6408.847	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4570.289	6232.044	BottomLayer	track		BottomLayer	pad	NetIC14_16	BottomLayer
+ShortCircuit		4570.289	6275.103	BottomLayer	track		BottomLayer	pad	NetIC14_16	BottomLayer
+ShortCircuit		4570.289	6478.061	BottomLayer	track		BottomLayer	pad	NetIC14_10	BottomLayer
+ShortCircuit		4570.289	6521.634	BottomLayer	track		BottomLayer	pad	NetIC14_10	BottomLayer
+ShortCircuit		4570.291	6224.8	BottomLayer	track		BottomLayer	pad	NetIC14_16	BottomLayer
+ShortCircuit		4570.292	6472.835	BottomLayer	track		BottomLayer	pad	NetIC14_10	BottomLayer
+ShortCircuit		4570.293	6346.851	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4570.296	6409.838	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4574.338	6594.877	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4575.474	6346.853	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4575.596	6409.837	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4576.116	6161.806	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4640.309	6346.853	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4640.385	6409.837	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4641.157	6512.202	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4641.16	6517.694	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4641.163	6241.301	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4641.164	6244.489	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		4642.21	6346.853	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4642.286	6409.837	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4707.104	6432.1	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4707.107	6326.062	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4711.435	6210.116	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4711.435	6548.047	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4717.438	6421.766	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4717.441	6336.396	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4719.605	6539.877	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4719.605	6218.286	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4727.775	6531.884	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4727.775	6224.807	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4727.779	6224.804	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4727.779	6224.807	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4737.105	6539.877	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4737.109	6218.286	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4737.123	6421.766	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4737.126	6336.396	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4746.435	6208.959	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4746.435	6549.208	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4746.474	6431.116	BottomLayer	track		BottomLayer	pad	P3V3A	BottomLayer
+ShortCircuit		4746.477	6327.046	BottomLayer	track		BottomLayer	pad	P3V3	BottomLayer
+ShortCircuit		4818.749	6226.031	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		4826.059	6226.033	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		7416.298	5406.574	BottomLayer	track		BottomLayer	via	P1V8A	MultiLayer
+ShortCircuit		7436.733	5406.574	BottomLayer	track		BottomLayer	pad	P1V8A	BottomLayer
+ShortCircuit		7446.532	5376.34	BottomLayer	track		BottomLayer	via	P1V8A	MultiLayer
+ShortCircuit		7446.532	5396.019	BottomLayer	track		BottomLayer	pad	P1V8A	BottomLayer
+ShortCircuit		7456.332	5406.574	BottomLayer	track		BottomLayer	pad	P1V8A	BottomLayer
+ShortCircuit		7476.766	5406.574	BottomLayer	track		BottomLayer	via	P1V8A	MultiLayer
+ShortCircuit		8314.001	8086.607	BottomLayer	track		BottomLayer	via	GND	MultiLayer
+ShortCircuit		8321.356	8086.6	BottomLayer	track		BottomLayer	track	GND	BottomLayer
+ShortCircuit		8321.715	8125.984	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8332.049	8095.965	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8332.049	8115.65	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8338.012	3962.931	BottomLayer	track		BottomLayer	track	GND	BottomLayer
+ShortCircuit		8346.358	3971.1	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8354.352	3979.27	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8368.627	3892.655	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8374.034	3892.652	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8428.658	3660.252	BottomLayer	track		BottomLayer	track	NetC192_1	BottomLayer
+ShortCircuit		8429.154	3660.372	BottomLayer	track		BottomLayer	pad	NetC192_1	BottomLayer
+ShortCircuit		8441.452	8088.58	BottomLayer	track		BottomLayer	track	P6V	BottomLayer
+ShortCircuit		8442.765	8127.963	BottomLayer	track		BottomLayer	pad	P6V	BottomLayer
+ShortCircuit		8450.162	8096.955	BottomLayer	track		BottomLayer	pad	P6V	BottomLayer
+ShortCircuit		8450.784	8120.566	BottomLayer	track		BottomLayer	pad	P6V	BottomLayer
+ShortCircuit		8454.237	7908.466	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		8454.237	7947.836	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		8454.237	7987.206	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		8454.237	8031.995	BottomLayer	track		BottomLayer	pad	P6V	BottomLayer
+ShortCircuit		8454.237	8087.029	BottomLayer	track		BottomLayer	pad	P6V	BottomLayer
+ShortCircuit		8456.209	8103.345	BottomLayer	track		BottomLayer	pad	P6V	BottomLayer
+ShortCircuit		8458.181	8109.243	BottomLayer	track		BottomLayer	pad	P6V	BottomLayer
+ShortCircuit		8466.052	8097.445	BottomLayer	track		BottomLayer	pad	P6V	BottomLayer
+ShortCircuit		8473.923	8031.995	BottomLayer	track		BottomLayer	pad	P6V	BottomLayer
+ShortCircuit		8473.923	8081.13	BottomLayer	track		BottomLayer	pad	P6V	BottomLayer
+ShortCircuit		8483.936	4909.664	BottomLayer	via		MultiLayer	pad		BottomLayer
+ShortCircuit		8483.936	4944.664	BottomLayer	via		MultiLayer	pad		BottomLayer
+ShortCircuit		8493.608	7874.515	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8493.608	7908.466	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		8493.608	7922.27	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8493.608	7947.836	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		8493.608	7973.374	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8493.608	7987.206	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		8493.608	8021.13	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8513.293	8031.995	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8513.293	8081.257	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8518.936	4909.664	BottomLayer	via		MultiLayer	pad		BottomLayer
+ShortCircuit		8518.936	4944.664	BottomLayer	via		MultiLayer	pad		BottomLayer
+ShortCircuit		8521.167	8097.442	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8531.007	8099.404	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8531.007	8095.462	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8532.978	7908.466	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		8532.978	7947.836	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		8532.978	7987.206	BottomLayer	via		MultiLayer	pad	GND	BottomLayer
+ShortCircuit		8532.978	8031.995	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8532.978	8083.218	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8532.978	8097.433	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8536.533	8114.668	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8537.398	8089.07	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8542.923	8084.649	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8545.885	8124.019	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8572.348	7967.521	BottomLayer	track		BottomLayer	pad	NetC202_1	BottomLayer
+ShortCircuit		8577.775	7947.836	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8577.775	7967.521	BottomLayer	track		BottomLayer	pad	NetC202_1	BottomLayer
+ShortCircuit		8577.775	7987.206	BottomLayer	track		BottomLayer	pad	P3V3_PLL_EN	BottomLayer
+ShortCircuit		8620.16	7967.521	BottomLayer	track		BottomLayer	pad	NetC202_1	BottomLayer
+ShortCircuit		8641.746	3892.66	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8645.848	3892.658	BottomLayer	track		BottomLayer	pad	P3V6	BottomLayer
+ShortCircuit		8651.568	8093.01	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8652.671	8112.695	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8659.057	3821.831	BottomLayer	track		BottomLayer	track	GND	BottomLayer
+ShortCircuit		8661.033	8084.649	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8661.435	3821.787	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8661.82	7967.521	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		8663.995	8124.019	BottomLayer	track		BottomLayer	pad	GND	BottomLayer
+ShortCircuit		6915.623	6254.754	TopLayer	pad	BP_CLK_12	TopLayer	pad	GND	TopLayer
+ShortCircuit		6915.623	6286.51	TopLayer	pad	BP_CLK_12	TopLayer	pad	MP3V3	TopLayer
+ShortCircuit		6606.738	6582.895	TopLayer	pad	CPU_RESET_12	TopLayer	pad	MP3V3	TopLayer
+ShortCircuit		4442.455	3986.387	TopLayer	track	GND	TopLayer	via	P3V3A	MultiLayer
+ShortCircuit		6642.564	5366.818	TopLayer	via	GND	MultiLayer	pad	RF_OUTA	TopLayer
+ShortCircuit		6876.332	6728.254	TopLayer	pad	GND	TopLayer	pad	NetIC6_62	TopLayer
+ShortCircuit		6896.017	6728.254	TopLayer	pad	GND	TopLayer	pad	NetIC6_61	TopLayer
+ShortCircuit		7224.59	6794.583	TopLayer	pad	GND	TopLayer	pad	MP3V3	TopLayer
+ShortCircuit		7285.039	6328.822	TopLayer	pad	GND	TopLayer	pad	MP3V3	TopLayer
+ShortCircuit		7053.497	6286.077	TopLayer	pad	LEDS_SCLK	TopLayer	pad	GND	TopLayer
+ShortCircuit		4781.267	5753.613	BottomLayer	track	LO_FP1_1	BottomLayer	track	RF_SW_5A	BottomLayer
+ShortCircuit		4780.293	5853.613	BottomLayer	track	LO_FP2_1	BottomLayer	track	RF_SW_6A	BottomLayer
+ShortCircuit		6688.621	6571.677	TopLayer	pad	MP3V3	TopLayer	pad	GND	TopLayer
+ShortCircuit		7013.142	5496.789	BottomLayer	pad	NetIC31A_6	BottomLayer	arc	NetIC31B_6	BottomLayer
+ShortCircuit		7091.324	5595.54	BottomLayer	pad	NetIC31A_6	BottomLayer	arc	NetIC31B_6	BottomLayer
+ShortCircuit		7013.083	5482.113	BottomLayer	track	NetIC31B_6	BottomLayer	pad	NetIC31A_6	BottomLayer
+ShortCircuit		7107.796	5595.54	BottomLayer	track	NetIC31B_6	BottomLayer	pad	NetIC31A_6	BottomLayer
+ShortCircuit		7073.182	6286.077	TopLayer	pad	NetIC6_29	TopLayer	pad	GND	TopLayer
+ShortCircuit		8581.886	3947.763	TopLayer	via	P1V8	MultiLayer	pad	NetC244_2	TopLayer
+ShortCircuit		7434.988	5555.203	BottomLayer	track	P1V8D_AD9910A	BottomLayer	pad	P1V8A_AD9910A	BottomLayer
+ShortCircuit		7446.661	5574.097	BottomLayer	track	P1V8D_AD9910A	BottomLayer	pad	P1V8A_AD9910A	BottomLayer
+ShortCircuit		7447.403	5534.051	BottomLayer	track	P1V8D_AD9910A	BottomLayer	pad	P1V8A_AD9910A	BottomLayer
+ShortCircuit		4729.954	6343.516	BottomLayer	track	P3V3	BottomLayer	track		BottomLayer
+ShortCircuit		4729.955	6343.516	BottomLayer	track	P3V3	BottomLayer	track		BottomLayer
+ShortCircuit		4732.001	6343.516	BottomLayer	track	P3V3	BottomLayer	track		BottomLayer
+ShortCircuit		4734.96	6343.516	BottomLayer	track	P3V3	BottomLayer	track		BottomLayer
+ShortCircuit		4442.455	4087.715	TopLayer	track	P3V3A	TopLayer	via	GND	MultiLayer
+ShortCircuit		4444.445	4091.163	TopLayer	track	P3V3A	TopLayer	via	GND	MultiLayer
+ShortCircuit		8471.997	4854.982	BottomLayer	track	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL_2	BottomLayer
+ShortCircuit		8472.044	4864.203	BottomLayer	track	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL_2	BottomLayer
+ShortCircuit		8472.044	4990.126	BottomLayer	track	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL_2	BottomLayer
+ShortCircuit		8417.841	8088.566	BottomLayer	track	P6V	BottomLayer	via		MultiLayer
+ShortCircuit		6899.482	6254.754	TopLayer	pad	PVADJ_OCXO_EN	TopLayer	pad	GND	TopLayer
+ShortCircuit		6899.482	6286.51	TopLayer	pad	PVADJ_OCXO_EN	TopLayer	pad	MP3V3	TopLayer
+ShortCircuit		4726.017	5903.613	BottomLayer	track	RF_FAN3_4A	BottomLayer	arc	RF_SW_7A	BottomLayer
+ShortCircuit		5776.394	4539.714	BottomLayer	pad	RF_INH	BottomLayer	arc	RF_PROBEA	BottomLayer
+ShortCircuit		6643.664	5360.753	TopLayer	track	RF_OUTA	TopLayer	via	GND	MultiLayer
+ShortCircuit		5769.97	4553.077	BottomLayer	track	RF_PROBEA	BottomLayer	pad	RF_INH	BottomLayer
+ShortCircuit		5823.859	4457.628	BottomLayer	track	RF_PROBEA	BottomLayer	pad	RF_INH	BottomLayer
+ShortCircuit		4794.395	4861.093	BottomLayer	track	RF_SW_12A	BottomLayer	pad	RF_SW_4A	BottomLayer
+ShortCircuit		4794.132	5703.613	BottomLayer	track	RF_SW_4A	BottomLayer	pad	RF_SW_12A	BottomLayer
+ShortCircuit		4794.132	5753.613	BottomLayer	track	RF_SW_5A	BottomLayer	pad	LO_FP1_1	BottomLayer
+ShortCircuit		4794.132	5853.613	BottomLayer	track	RF_SW_6A	BottomLayer	pad	LO_FP2_1	BottomLayer
+ShortCircuit		4726.118	5061.093	BottomLayer	track	RF_SW_7A	BottomLayer	arc	RF_FAN3_4A	BottomLayer
+UnRoutedNet	Dead Copper - Net Not Assigned.	4248.434	6299.602	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4248.434	6313.861	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4250.414	6185.43	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4250.414	6194.78	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4252.378	6442.81	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4252.378	6453.142	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4252.378	6560.92	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4252.378	6571.253	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4255.831	6335.517	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4260.747	6214.464	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4261.73	6423.126	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4263.702	6539.264	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4267.154	6342.914	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4273.053	6340.943	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4276.994	6415.74	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4278.952	6350.785	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4278.955	6405.9	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4278.965	6417.712	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4279.443	6334.553	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4280.432	6215.447	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4280.936	6415.74	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4283.387	6536.302	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4287.328	6422.132	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4287.804	6299.602	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4287.804	6312.897	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4289.784	6185.43	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4289.784	6195.763	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4291.749	6439.848	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4291.749	6453.142	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4291.749	6557.958	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4291.749	6571.253	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4295.69	6179.524	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4312.423	6338.971	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4316.364	6417.712	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4318.322	6358.656	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4318.325	6398.026	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4327.678	6173.617	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4330.136	6267.121	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4330.136	6274.011	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4341.947	6248.42	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4349.821	6480.689	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4349.821	6498.413	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4351.79	6518.105	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4355.734	6171.641	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4358.185	6578.639	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4371.475	6254.326	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4371.475	6502.357	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4385.262	6169.665	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4385.744	6574.212	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4389.191	6285.822	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4389.191	6338.971	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4389.191	6378.341	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4389.191	6378.341	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4389.191	6417.712	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4389.191	6470.861	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4408.876	6246.452	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4408.876	6457.082	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4408.876	6483.656	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4408.876	6559.938	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4408.876	6574.212	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4408.877	6273.026	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4410.845	6209.05	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4412.814	6169.665	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4412.814	6188.373	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4428.561	6289.269	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4428.561	6338.971	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4428.561	6378.341	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4428.561	6417.712	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4428.561	6472.822	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4435.944	6271.553	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4436.435	6496.437	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4443.327	6244.485	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4443.327	6254.328	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4444.31	6504.311	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4448.247	6291.938	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4448.247	6464.948	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4465.948	6214.956	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4466.949	6173.619	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4467.932	6338.971	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4467.932	6378.341	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4467.932	6378.341	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4467.932	6417.712	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4467.932	6535.807	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4471.879	6496.447	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4472.079	6260.442	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4473.83	6214.956	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4477.786	6535.807	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4485.156	6173.619	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4487.124	6457.082	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4487.127	6299.601	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4492.538	6225.782	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4495.504	6527.943	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4499.44	6520.08	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4499.638	6236.609	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4503.364	6173.618	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4503.368	6600.777	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4507.303	6338.973	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4507.303	6358.658	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4514.192	6464.957	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4514.195	6291.727	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4516.153	6417.712	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4516.155	6358.659	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4516.167	6398.026	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4516.169	6338.974	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4529.932	6412.783	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4529.934	6353.73	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4529.947	6402.94	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4529.948	6343.888	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4534.861	6407.854	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4534.862	6348.802	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4535.839	6347.825	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4546.179	6283.853	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4546.181	6472.833	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4551.584	6407.854	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4553.553	6346.848	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4569.301	6408.847	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4570.289	6254.328	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4570.289	6502.361	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4570.291	6224.8	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4570.292	6472.835	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4570.293	6346.851	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4570.296	6409.838	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4589.484	6594.877	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4589.486	6161.806	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4589.988	6409.837	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4589.991	6346.853	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4608.679	6161.806	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4608.68	6594.878	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4608.681	6594.879	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4609.678	6409.837	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4609.686	6346.853	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4625.415	6409.837	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4625.426	6346.853	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4641.157	6512.202	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4641.16	6529.429	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4641.16	6546.653	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4641.163	6210.038	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4641.163	6227.263	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4641.164	6244.489	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4656.898	6409.837	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4656.9	6346.853	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4672.633	6346.853	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4672.642	6409.837	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4707.104	6443.793	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4707.104	6453.146	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4707.107	6303.541	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4707.107	6312.893	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4711.435	6186.319	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4711.435	6197.392	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4711.435	6559.771	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4711.435	6571.319	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4717.438	6424.106	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4717.441	6332.58	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4719.605	6540.054	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4719.605	6216.634	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4727.775	6531.884	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4727.775	6224.807	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4727.779	6224.804	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4727.779	6224.807	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4737.105	6541.216	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4737.109	6215.477	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4737.123	6423.122	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4737.126	6333.564	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4746.435	6186.319	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4746.435	6196.235	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4746.435	6560.932	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4746.435	6571.319	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4746.474	6442.809	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4746.474	6453.146	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4746.477	6303.541	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4746.477	6313.877	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4818.749	6226.031	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4841.877	6226.033	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	4865.004	6226.033	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	5024.35	6030.023	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	5912.682	6566.57	TopLayer	polygon		TopLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	5984.848	6428.834	BottomLayer	polygon		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6034.948	6284.99	TopLayer	polygon		TopLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6085.241	6351.035	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6085.241	6386.468	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6085.241	6579.467	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6098.028	5954.712	InternalPlane4	split_plane		InternalPlane4			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6114.769	6482.967	TopLayer	polygon		TopLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6117.151	6305.802	BottomLayer	polygon		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6120.674	6351.035	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6120.674	6386.468	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6120.674	6579.467	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6120.674	6614.9	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6140.36	6605.999	BottomLayer	polygon		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6156.107	6351.035	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6156.107	6386.468	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6156.107	6579.467	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6156.107	6614.9	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6185.342	6447.747	BottomLayer	polygon		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6191.54	6386.468	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6191.54	6579.467	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6306.599	6206.337	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6306.599	6220.637	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6311.62	6565.645	TopLayer	polygon		TopLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6345.084	6197.577	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6370.631	6451.471	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6370.631	6545.96	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6370.717	6419.975	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6370.717	6514.464	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6370.717	6482.967	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6404.139	6199.428	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6423.824	6571.593	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6423.824	6618.837	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6439.573	6421.987	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	6443.504	6244.822	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	7425.978	5406.574	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	7446.532	5386.02	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	7467.086	5406.574	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8300.696	8125.984	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8310.047	8125.984	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8329.73	8115.65	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8330.713	8095.965	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8339.583	3892.655	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8346.182	3971.1	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8354.352	3979.27	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8356.807	3892.655	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8374.034	3892.652	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8414.868	8088.593	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8414.868	8127.963	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8429.128	8127.963	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8429.154	3660.372	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8449.819	8096.955	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8450.784	8120.566	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8454.237	7908.466	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8454.237	7947.836	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8454.237	7987.206	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8454.237	8063.975	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8456.209	8103.345	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8458.181	8109.243	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8466.052	8097.445	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8473.923	8058.075	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8483.936	4909.664	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8483.936	4944.664	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8493.608	7908.466	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8493.608	7908.466	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8493.608	7947.836	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8493.608	7987.206	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8493.608	7987.206	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8513.293	8058.072	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8518.936	4909.664	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8518.936	4944.664	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8521.167	8097.442	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8531.007	8095.462	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8531.007	8099.404	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8532.978	7908.466	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8532.978	7947.836	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8532.978	7987.206	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8532.978	8060.033	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8532.978	8097.433	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8537.398	8089.07	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8538.392	8114.668	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8555.114	8084.649	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8558.076	8124.019	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8568.409	8124.019	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8568.409	8084.649	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8572.348	7967.521	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8586.127	7987.206	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8588.088	7947.836	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8595.955	8026.576	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8598.923	7967.521	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8611.703	7939.962	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8613.679	8026.576	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8617.623	8004.923	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8619.577	7932.088	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8633.371	8024.608	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8641.746	3892.66	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8651.568	8093.01	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8654.53	8112.695	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8658.973	3892.658	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8661.435	3821.787	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8673.224	8084.649	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8675.204	7967.521	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8676.186	8124.019	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8676.198	3892.658	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8686.519	8124.019	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8686.519	8084.649	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8689.478	7967.521	MultiLayer	via		MultiLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8689.478	7990.653	BottomLayer	track		BottomLayer			
+UnRoutedNet	Dead Copper - Net Not Assigned.	8693.905	8018.212	BottomLayer	track		BottomLayer			
+UnRoutedNet		4817.298	7596.482	BottomLayer	pad	AD9520_SCLKA	BottomLayer	pad	AD9520_SCLKA	BottomLayer
+UnRoutedNet		4930.202	7143.028	BottomLayer	pad	AD9520_SCLKB	BottomLayer	pad	AD9520_SCLKB	BottomLayer
+UnRoutedNet		4930.428	7597.959	BottomLayer	pad	AD9520_SDIA	BottomLayer	pad	AD9520_SDIA	BottomLayer
+UnRoutedNet		4800.34	7123.835	BottomLayer	pad	AD9520_SDIB	BottomLayer	pad	AD9520_SDIB	BottomLayer
+UnRoutedNet		4668.491	7910.618	TopLayer	pad	AD9520_SDOA	TopLayer	pad	AD9520_SDOA	TopLayer
+UnRoutedNet		5016.266	7565.836	TopLayer	pad	AD9520_SDOA	TopLayer	pad	AD9520_SDOA	BottomLayer
+UnRoutedNet		4651.307	6944.457	TopLayer	pad	AD9520_SDOB	TopLayer	pad	AD9520_SDOB	TopLayer
+UnRoutedNet		4886.177	7096.239	TopLayer	pad	AD9520_SDOB	TopLayer	pad	AD9520_SDOB	BottomLayer
+UnRoutedNet		4588.712	8175.357	BottomLayer	pad	AD9520_SYNCA_N	BottomLayer	pad	AD9520_SYNCA_N	BottomLayer
+UnRoutedNet		4692.35	8203.83	BottomLayer	pad	AD9520_SYNCA_N	BottomLayer	pad	AD9520_SYNCA_N	BottomLayer
+UnRoutedNet		4571.529	7209.196	BottomLayer	pad	AD9520_SYNCB_N	BottomLayer	pad	AD9520_SYNCB_N	BottomLayer
+UnRoutedNet		4675.166	7237.669	BottomLayer	pad	AD9520_SYNCB_N	BottomLayer	pad	AD9520_SYNCB_N	BottomLayer
+UnRoutedNet		4879.279	8180.18	BottomLayer	pad	AD9520_SYNC_NA_N	BottomLayer	pad	AD9520_SYNC_NA_N	BottomLayer
+UnRoutedNet		4997.282	7699.186	BottomLayer	pad	AD9520_SYNC_NA_N	BottomLayer	pad	AD9520_SYNC_NA_N	BottomLayer
+UnRoutedNet		4879.279	8214.038	BottomLayer	pad	AD9520_SYNC_NA_P	BottomLayer	pad	AD9520_SYNC_NA_P	BottomLayer
+UnRoutedNet		4997.282	7707.848	BottomLayer	pad	AD9520_SYNC_NA_P	BottomLayer	pad	AD9520_SYNC_NA_P	BottomLayer
+UnRoutedNet		4862.095	7214.019	BottomLayer	pad	AD9520_SYNC_NB_N	BottomLayer	pad	AD9520_SYNC_NB_N	BottomLayer
+UnRoutedNet		5110.186	7240.22	BottomLayer	pad	AD9520_SYNC_NB_N	BottomLayer	pad	AD9520_SYNC_NB_N	BottomLayer
+UnRoutedNet		4862.095	7247.877	BottomLayer	pad	AD9520_SYNC_NB_P	BottomLayer	pad	AD9520_SYNC_NB_P	BottomLayer
+UnRoutedNet		5110.186	7249.297	BottomLayer	pad	AD9520_SYNC_NB_P	BottomLayer	pad	AD9520_SYNC_NB_P	BottomLayer
+UnRoutedNet		5667.891	5282.809	BottomLayer	pad	ADC_CLK	BottomLayer	via	ADC_CLK	MultiLayer
+UnRoutedNet		5616.891	5293.152	BottomLayer	pad	ADC_DI	BottomLayer	via	ADC_DI	MultiLayer
+UnRoutedNet		5854.329	5262.257	TopLayer	pad	ADC_DO	BottomLayer	track	ADC_DO	TopLayer
+UnRoutedNet		6137.849	6783.65	MultiLayer	via	AGND	MultiLayer	via	AGND	MultiLayer
+UnRoutedNet		6249.512	6482.967	BottomLayer	pad	AGND	BottomLayer	pad	AGND	BottomLayer
+UnRoutedNet		6127.81	6447.217	TopLayer	pad	BP_CLK_12	TopLayer	pad	BP_CLK_12	TopLayer
+UnRoutedNet		4465.036	7512.096	TopLayer	pad	BP_CLK_N	MultiLayer	pad	BP_CLK_N	TopLayer
+UnRoutedNet		5482.381	6695.275	TopLayer	pad	BP_CLK_N	TopLayer	pad	BP_CLK_N	TopLayer
+UnRoutedNet		4435.509	7499.301	TopLayer	pad	BP_CLK_P	MultiLayer	pad	BP_CLK_P	TopLayer
+UnRoutedNet		5482.381	6661.417	TopLayer	pad	BP_CLK_P	TopLayer	pad	BP_CLK_P	TopLayer
+UnRoutedNet		5167.298	6547.325	TopLayer	pad	BP_ENABLE_N	MultiLayer	pad	BP_ENABLE_N	TopLayer
+UnRoutedNet		5137.771	6557.167	TopLayer	pad	BP_PWR_ON	MultiLayer	pad	BP_PWR_ON	TopLayer
+UnRoutedNet		7250.997	6412.698	TopLayer	pad	BP_PWR_ON	TopLayer	pad	BP_PWR_ON	TopLayer
+UnRoutedNet		6843.985	6239.135	TopLayer	pad	BP_SDI_12	TopLayer	pad	BP_SDI_12	TopLayer
+UnRoutedNet		4891.841	7220.352	TopLayer	pad	BP_SDI_N	MultiLayer	pad	BP_SDI_N	TopLayer
+UnRoutedNet		4913.495	7220.352	TopLayer	pad	BP_SDI_P	MultiLayer	pad	BP_SDI_P	TopLayer
+UnRoutedNet		6147.531	6519.717	TopLayer	pad	BP_SDO_12	TopLayer	pad	BP_SDO_12	TopLayer
+UnRoutedNet		4376.489	7584.596	TopLayer	pad	BP_SDO_N	MultiLayer	pad	BP_SDO_N	TopLayer
+UnRoutedNet		5482.416	6840.46	TopLayer	pad	BP_SDO_N	TopLayer	pad	BP_SDO_N	TopLayer
+UnRoutedNet		4346.961	7571.801	TopLayer	pad	BP_SDO_P	MultiLayer	pad	BP_SDO_P	TopLayer
+UnRoutedNet		5482.416	6806.602	TopLayer	pad	BP_SDO_P	TopLayer	pad	BP_SDO_P	TopLayer
+UnRoutedNet		6646.724	6869.274	BottomLayer	pad	CE_PLL	BottomLayer	via	CE_PLL	MultiLayer
+UnRoutedNet		4660.68	7073.637	BottomLayer	pad	CLKAB_N	BottomLayer	pad	CLKAB_N	BottomLayer
+UnRoutedNet		5083.194	7013.576	TopLayer	pad	CLKAB_N	BottomLayer	track	CLKAB_N	TopLayer
+UnRoutedNet		4660.68	7111.007	BottomLayer	pad	CLKAB_P	BottomLayer	pad	CLKAB_P	BottomLayer
+UnRoutedNet		5065.647	7061.777	TopLayer	pad	CLKAB_P	BottomLayer	track	CLKAB_P	TopLayer
+UnRoutedNet		4677.864	8039.798	BottomLayer	pad	CLKA_N	BottomLayer	pad	CLKA_N	BottomLayer
+UnRoutedNet		5095.724	7541.932	TopLayer	pad	CLKA_N	BottomLayer	track	CLKA_N	TopLayer
+UnRoutedNet		4677.864	8077.167	BottomLayer	pad	CLKA_P	BottomLayer	pad	CLKA_P	BottomLayer
+UnRoutedNet		5099.83	7564.542	TopLayer	pad	CLKA_P	BottomLayer	track	CLKA_P	TopLayer
+UnRoutedNet		4403.729	7990.366	BottomLayer	pad	CLKA_PD_1	BottomLayer	pad	CLKA_PD_1	BottomLayer
+UnRoutedNet		5823.101	7285.126	TopLayer	pad	CLKA_PD_1	BottomLayer	pad	CLKA_PD_1	TopLayer
+UnRoutedNet		4386.545	7024.205	BottomLayer	pad	CLKB_PD_1	BottomLayer	pad	CLKB_PD_1	BottomLayer
+UnRoutedNet		5814.51	6811.889	TopLayer	pad	CLKB_PD_1	BottomLayer	pad	CLKB_PD_1	TopLayer
+UnRoutedNet		3620.898	7648.439	BottomLayer	pad	CLK_10A_N	MultiLayer	pad	CLK_10A_N	BottomLayer
+UnRoutedNet		3591.37	7629.51	BottomLayer	pad	CLK_10A_P	MultiLayer	pad	CLK_10A_P	BottomLayer
+UnRoutedNet		3700.888	7184.65	BottomLayer	pad	CLK_10B_N	MultiLayer	pad	CLK_10B_N	BottomLayer
+UnRoutedNet		3671.361	7165.721	BottomLayer	pad	CLK_10B_P	MultiLayer	pad	CLK_10B_P	BottomLayer
+UnRoutedNet		8750.31	6847.196	BottomLayer	pad	CLK_10M_14	BottomLayer	via	CLK_10M_14	MultiLayer
+UnRoutedNet		5458.461	7029.435	TopLayer	pad	CLK_10M_FPGA_N	BottomLayer	track	CLK_10M_FPGA_N	TopLayer
+UnRoutedNet		5441.778	7044.488	TopLayer	pad	CLK_10M_FPGA_P	BottomLayer	track	CLK_10M_FPGA_P	TopLayer
+UnRoutedNet		8628.191	6992.072	BottomLayer	pad	CLK_10M_FP_1_P	BottomLayer	via	CLK_10M_FP_1_P	MultiLayer
+UnRoutedNet		3532.315	7637.086	BottomLayer	pad	CLK_11A_N	MultiLayer	pad	CLK_11A_N	BottomLayer
+UnRoutedNet		3502.787	7618.156	BottomLayer	pad	CLK_11A_P	MultiLayer	pad	CLK_11A_P	BottomLayer
+UnRoutedNet		3612.306	7173.296	BottomLayer	pad	CLK_11B_N	MultiLayer	pad	CLK_11B_N	BottomLayer
+UnRoutedNet		3582.778	7154.367	BottomLayer	pad	CLK_11B_P	MultiLayer	pad	CLK_11B_P	BottomLayer
+UnRoutedNet		3709.48	7625.732	BottomLayer	pad	CLK_12A_N	MultiLayer	pad	CLK_12A_N	BottomLayer
+UnRoutedNet		3679.953	7606.802	BottomLayer	pad	CLK_12A_P	MultiLayer	pad	CLK_12A_P	BottomLayer
+UnRoutedNet		3700.888	7211.155	BottomLayer	pad	CLK_12B_N	MultiLayer	pad	CLK_12B_N	BottomLayer
+UnRoutedNet		3671.361	7192.226	BottomLayer	pad	CLK_12B_P	MultiLayer	pad	CLK_12B_P	BottomLayer
+UnRoutedNet		3927.577	7619.414	BottomLayer	pad	CLK_13A_N	MultiLayer	pad	CLK_13A_N	BottomLayer
+UnRoutedNet		3918.506	7619.414	BottomLayer	pad	CLK_13A_P	MultiLayer	pad	CLK_13A_P	BottomLayer
+UnRoutedNet		3918.985	7106.412	BottomLayer	pad	CLK_13B_N	MultiLayer	pad	CLK_13B_N	BottomLayer
+UnRoutedNet		3909.914	7106.412	BottomLayer	pad	CLK_13B_P	MultiLayer	pad	CLK_13B_P	BottomLayer
+UnRoutedNet		3713.646	7224.398	BottomLayer	pad	CLK_14A_N	MultiLayer	pad	CLK_14A_N	BottomLayer
+UnRoutedNet		3703.427	7224.713	BottomLayer	pad	CLK_14A_P	MultiLayer	pad	CLK_14A_P	BottomLayer
+UnRoutedNet		3953.421	7067.046	BottomLayer	track	CLK_14B_N	BottomLayer	pad	CLK_14B_N	BottomLayer
+UnRoutedNet		3972.73	7073.168	BottomLayer	track	CLK_14B_P	BottomLayer	pad	CLK_14B_P	BottomLayer
+UnRoutedNet		3821.229	7660.167	BottomLayer	pad	CLK_4A_N	MultiLayer	pad	CLK_4A_N	BottomLayer
+UnRoutedNet		3811.192	7660.167	BottomLayer	pad	CLK_4A_P	MultiLayer	pad	CLK_4A_P	BottomLayer
+UnRoutedNet		3901.168	7177.086	BottomLayer	pad	CLK_4B_N	MultiLayer	pad	CLK_4B_N	BottomLayer
+UnRoutedNet		3891.183	7177.086	BottomLayer	pad	CLK_4B_P	MultiLayer	pad	CLK_4B_P	BottomLayer
+UnRoutedNet		3870.829	7709.379	BottomLayer	pad	CLK_5A_N	MultiLayer	pad	CLK_5A_N	BottomLayer
+UnRoutedNet		3860.792	7709.379	BottomLayer	pad	CLK_5A_P	MultiLayer	pad	CLK_5A_P	BottomLayer
+UnRoutedNet		3772.758	7225.299	BottomLayer	pad	CLK_5B_N	MultiLayer	pad	CLK_5B_N	BottomLayer
+UnRoutedNet		3763.514	7225.299	BottomLayer	pad	CLK_5B_P	MultiLayer	pad	CLK_5B_P	BottomLayer
+UnRoutedNet		3743.263	7758.592	BottomLayer	pad	CLK_6A_N	MultiLayer	pad	CLK_6A_N	BottomLayer
+UnRoutedNet		3733.227	7758.592	BottomLayer	pad	CLK_6A_P	MultiLayer	pad	CLK_6A_P	BottomLayer
+UnRoutedNet		3646.088	7274.511	BottomLayer	pad	CLK_6B_N	MultiLayer	pad	CLK_6B_N	BottomLayer
+UnRoutedNet		3635.104	7274.511	BottomLayer	pad	CLK_6B_P	MultiLayer	pad	CLK_6B_P	BottomLayer
+UnRoutedNet		3709.48	7621.763	BottomLayer	pad	CLK_7A_N	MultiLayer	pad	CLK_7A_N	BottomLayer
+UnRoutedNet		3679.953	7640.931	BottomLayer	pad	CLK_7A_P	MultiLayer	pad	CLK_7A_P	BottomLayer
+UnRoutedNet		3700.888	7187.895	BottomLayer	pad	CLK_7B_N	MultiLayer	pad	CLK_7B_N	BottomLayer
+UnRoutedNet		3671.361	7207.063	BottomLayer	pad	CLK_7B_P	MultiLayer	pad	CLK_7B_P	BottomLayer
+UnRoutedNet		3620.898	7633.308	BottomLayer	pad	CLK_8A_N	MultiLayer	pad	CLK_8A_N	BottomLayer
+UnRoutedNet		3591.37	7652.237	BottomLayer	pad	CLK_8A_P	MultiLayer	pad	CLK_8A_P	BottomLayer
+UnRoutedNet		3523.723	7150.227	BottomLayer	pad	CLK_8B_N	MultiLayer	pad	CLK_8B_N	BottomLayer
+UnRoutedNet		3494.195	7169.157	BottomLayer	pad	CLK_8B_P	MultiLayer	pad	CLK_8B_P	BottomLayer
+UnRoutedNet		3620.898	7644.661	BottomLayer	pad	CLK_9A_N	MultiLayer	pad	CLK_9A_N	BottomLayer
+UnRoutedNet		3591.37	7663.591	BottomLayer	pad	CLK_9A_P	MultiLayer	pad	CLK_9A_P	BottomLayer
+UnRoutedNet		3523.723	7161.581	BottomLayer	pad	CLK_9B_N	MultiLayer	pad	CLK_9B_N	BottomLayer
+UnRoutedNet		3494.195	7180.51	BottomLayer	pad	CLK_9B_P	MultiLayer	pad	CLK_9B_P	BottomLayer
+UnRoutedNet		4592.774	7230.648	TopLayer	pad	CLK_FPA_N	BottomLayer	track	CLK_FPA_N	TopLayer
+UnRoutedNet		4606.423	7230.648	TopLayer	pad	CLK_FPA_P	BottomLayer	track	CLK_FPA_P	TopLayer
+UnRoutedNet		4548.749	6747.567	TopLayer	pad	CLK_FPB_N	BottomLayer	track	CLK_FPB_N	TopLayer
+UnRoutedNet		8738.201	5874.308	TopLayer	via	CLK_FPB_N	MultiLayer	pad	CLK_FPB_N	TopLayer
+UnRoutedNet		4562.398	6747.567	TopLayer	pad	CLK_FPB_P	BottomLayer	track	CLK_FPB_P	TopLayer
+UnRoutedNet		5446.649	6942.821	TopLayer	pad	CLK_REF_1_N	BottomLayer	track	CLK_REF_1_N	TopLayer
+UnRoutedNet		5422.093	6965.747	TopLayer	pad	CLK_REF_1_P	BottomLayer	track	CLK_REF_1_P	TopLayer
+UnRoutedNet		6120.236	7468.104	TopLayer	pad	CPU_RESET_12	MultiLayer	pad	CPU_RESET_12	TopLayer
+UnRoutedNet		4197.4	5775.737	TopLayer	via	CTRL2C	MultiLayer	arc	CTRL2C	TopLayer
+UnRoutedNet		4275.763	5993.227	MultiLayer	via	CTRL2C	MultiLayer	via	CTRL2C	MultiLayer
+UnRoutedNet		4338.133	5244.426	BottomLayer	track	CTRL2G	BottomLayer	track	CTRL2G	BottomLayer
+UnRoutedNet		3732.7	5169.438	TopLayer	via	CTRL2H	MultiLayer	pad	CTRL2H	TopLayer
+UnRoutedNet		3866.525	6215.948	TopLayer	via	CTRL2H	MultiLayer	pad	CTRL2H	TopLayer
+UnRoutedNet		4337.56	4006.641	BottomLayer	track	CTRL2N	BottomLayer	track	CTRL2N	BottomLayer
+UnRoutedNet		3872.993	4006.641	BottomLayer	track	CTRL2O	BottomLayer	track	CTRL2O	BottomLayer
+UnRoutedNet		6065.43	7700.386	BottomLayer	pad	DAC_CLR	BottomLayer	pad	DAC_CLR	BottomLayer
+UnRoutedNet		6065.43	7596.055	BottomLayer	pad	DAC_DIN	BottomLayer	pad	DAC_DIN	BottomLayer
+UnRoutedNet		6078.225	7605.897	BottomLayer	pad	DAC_PLL.SCLK_1	BottomLayer	pad	DAC_PLL.SCLK_1	BottomLayer
+UnRoutedNet		5090.527	6637.794	TopLayer	pad	GA0	MultiLayer	pad	GA0	TopLayer
+UnRoutedNet		5031.471	6635.908	TopLayer	pad	GA1	MultiLayer	pad	GA1	TopLayer
+UnRoutedNet		5001.944	6626.065	TopLayer	pad	GA2	MultiLayer	pad	GA2	TopLayer
+UnRoutedNet		3149.921	4463.812	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		3149.921	4551.438	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		3149.921	4639.062	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		3149.921	4726.688	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		3149.921	4814.312	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		3149.921	4901.938	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		3149.921	4989.562	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		3149.921	5077.188	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		3218.463	4685.038	TopLayer	pad	GND	TopLayer	pad	GND	MultiLayer
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	3779.526	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	3779.526	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	4251.967	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	4251.967	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	5196.849	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	5196.849	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	5669.29	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	5669.29	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	3622.046	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	3622.046	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	3937.007	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	3937.007	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4094.487	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4094.487	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4409.448	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4409.448	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4566.928	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4566.928	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.158 sq. mils	3351.965	4724.408	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.158 sq. mils	3351.965	4724.408	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4881.889	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4881.889	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5039.369	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5039.369	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5354.33	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5354.33	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5511.81	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5511.81	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5826.771	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5826.771	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet		3524.447	6207.158	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		3791.708	3507.428	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3791.708	4113.727	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3792.828	4724.057	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3792.837	5358.796	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3793.352	5965.095	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3833.466	3465.67	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3833.466	4071.969	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3834.586	4682.299	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3834.596	5317.038	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3835.11	5923.337	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3917.779	6876.679	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3930.994	6302.738	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		3980.36	5661.945	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3980.684	3810.578	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3980.874	5051.709	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		3981.472	4420.814	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4022.118	5620.187	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4022.443	3768.82	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4022.632	5009.951	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4023.23	4379.056	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4054.182	7442.552	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4065.724	6925.401	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4071.366	8408.713	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7004.313	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7042.181	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7080.048	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7117.916	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7155.783	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7193.651	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7231.519	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7269.386	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7307.254	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7345.122	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4083.207	7382.989	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4084.388	7095.172	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4084.388	7182.252	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4084.388	7297.125	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4100.391	7970.474	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4100.391	8008.342	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4100.391	8046.209	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4100.391	8084.077	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4100.391	8121.944	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4100.391	8159.812	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4100.391	8197.68	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4100.391	8235.547	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4100.391	8273.415	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4100.391	8311.282	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4100.391	8349.15	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4101.572	8061.333	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4101.572	8148.413	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4101.572	8263.286	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4134.746	7442.902	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4151.93	8409.063	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4153.78	6951.54	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4205.359	7484.295	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4220.273	7483.676	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4220.765	6918.756	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4222.543	8450.456	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4237.457	8449.837	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4237.949	7884.917	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4243.273	6917.287	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4244.511	7484.295	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4254.475	5965.095	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4254.943	4724.074	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4255.95	5358.796	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4256.275	3507.428	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4256.275	4113.727	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4260.457	7883.448	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4261.695	8450.456	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4270.35	6121.683	BottomLayer	pad	GND	BottomLayer	via	GND	MultiLayer
+UnRoutedNet		4281.572	6917.869	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4282.882	7484.295	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4296.234	5923.337	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4296.702	4682.316	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4297.708	5317.038	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4298.033	3465.67	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4298.033	4071.969	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4298.756	7884.03	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4300.066	8450.456	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4309.824	7482.421	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4316.85	7168.299	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4319.745	6917.869	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4321.557	7483.925	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4327.008	8448.582	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4327.605	6532.961	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4328.251	6225.677	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4329.486	6917.544	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4330.251	7232.422	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4335.042	8147.941	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4336.929	7884.03	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4338.741	8450.086	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4346.67	7883.705	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4351.026	8217.839	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4358.359	6917.287	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4360.256	7483.767	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4366.86	7199.401	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4366.905	8358.972	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4375.543	7883.448	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4377.44	8449.928	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4384.044	8165.562	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4388.858	7483.236	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4396.273	6917.287	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4400.325	7199.401	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4404.065	7426.075	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4406.042	8449.397	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4409.064	6378.33	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4413.457	7883.448	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4417.509	8165.562	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4418.06	7480.909	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4421.249	8392.236	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4428.257	6316.85	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4428.257	6440.298	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4429.391	6916.224	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4433.001	6972.154	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4435.244	8447.07	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4445.6	7024.205	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4446.575	7882.385	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4447.449	6378.33	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4448.864	5661.945	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4448.864	5051.709	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4449.188	3810.578	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4449.188	4420.814	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4450.185	7938.315	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4458.415	7480.909	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4462.784	7990.366	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4472.372	7553.658	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4475.599	8447.07	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4475.941	4008.53	TopLayer	track	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		4489.556	8519.819	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4490.622	5620.187	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4490.622	5009.951	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4490.947	3768.82	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4490.947	4379.056	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4491.007	6569.385	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4496.067	6850.771	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4511.353	7687.895	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4513.251	7816.932	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4514.006	7042.413	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4531.19	8008.574	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4542.057	7150.189	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4545.96	6692.732	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4559.241	8116.35	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4561.163	6030.64	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4561.163	6124.174	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4576.191	7505.634	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4588.875	7242.196	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4593.375	8471.795	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4606.059	8208.357	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4639.677	7268.668	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4640.677	7198.755	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4646.659	5960.005	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		4654.761	6558.166	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4656.861	8234.829	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4657.861	8164.916	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4659.414	7548.294	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4666.738	7488.409	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4676.598	8514.456	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4683.922	8454.57	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4691.725	7248.204	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4708.909	8214.365	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4740.276	7202.314	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4740.474	7480.307	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4755.037	4745.704	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		4757.46	8168.475	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4757.658	8446.468	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4758.496	7271.269	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4760.275	7972.75	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4761.071	7061.976	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4761.559	7170.688	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		4765.421	8051.285	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		4767.336	6226.464	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4767.716	6520.627	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		4823.492	8003.435	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		4837.254	6132.508	BottomLayer	pad	GND	BottomLayer	via	GND	MultiLayer
+UnRoutedNet		5063.544	6830.65	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5063.544	6850.335	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5063.544	7677.225	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5063.544	7874.076	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5063.544	8149.666	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5094.372	3332.538	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		5123.404	8153.264	BottomLayer	pad	GND	BottomLayer	via	GND	MultiLayer
+UnRoutedNet		5123.404	7899.251	BottomLayer	pad	GND	BottomLayer	via	GND	MultiLayer
+UnRoutedNet		5123.8	6850.62	BottomLayer	pad	GND	BottomLayer	via	GND	MultiLayer
+UnRoutedNet		5123.896	7656.167	BottomLayer	pad	GND	BottomLayer	track	GND	BottomLayer
+UnRoutedNet		5124.292	7399.96	BottomLayer	pad	GND	BottomLayer	track	GND	BottomLayer
+UnRoutedNet		5181.036	6437.053	TopLayer	pad	GND	MultiLayer			
+UnRoutedNet		5181.036	6437.053	TopLayer	pad	GND	MultiLayer			
+UnRoutedNet		5181.036	6437.053	TopLayer	pad	GND	MultiLayer			
+UnRoutedNet		5181.036	6437.053	TopLayer	pad	GND	MultiLayer			
+UnRoutedNet		5181.036	6437.053	TopLayer	pad	GND	MultiLayer			
+UnRoutedNet		5181.036	6525.726	MultiLayer	pad	GND	MultiLayer	via	GND	MultiLayer
+UnRoutedNet		5181.036	8474.081	MultiLayer	pad	GND	MultiLayer	via	GND	MultiLayer
+UnRoutedNet		5181.036	8563.053	TopLayer	pad	GND	MultiLayer			
+UnRoutedNet		5181.036	8563.053	TopLayer	pad	GND	MultiLayer			
+UnRoutedNet		5181.036	8563.053	TopLayer	pad	GND	MultiLayer			
+UnRoutedNet		5181.036	8563.053	TopLayer	pad	GND	MultiLayer			
+UnRoutedNet		5181.036	8563.053	TopLayer	pad	GND	MultiLayer			
+UnRoutedNet		5245.392	7666.009	BottomLayer	track	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5245.884	7900.492	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		5246.28	7100.257	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		5306.536	6850.335	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5306.536	6909.39	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5306.536	6968.445	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5306.536	7027.501	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5306.536	7086.556	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5306.536	7637.855	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5306.536	7696.91	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5306.536	7893.761	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5306.536	7992.186	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5327.692	6813.947	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		5342.04	6855.732	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		5347.047	3891.732	BottomLayer	via	GND	MultiLayer	track	GND	BottomLayer
+UnRoutedNet		5347.441	3442.913	BottomLayer	via	GND	MultiLayer	track	GND	BottomLayer
+UnRoutedNet		5347.522	4777.91	BottomLayer	via	GND	MultiLayer	track	GND	BottomLayer
+UnRoutedNet		5350.767	3333.925	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		5355.702	6737.441	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		5371.05	6676.095	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		5390.022	6593.341	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		5392.985	7324.322	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		5432.55	6015.632	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		5576.378	5183.122	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		5577.525	3982.931	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		5580.926	5234.156	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		5582.828	6027.832	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		5598.723	4037.631	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		5634.047	6615.296	TopLayer	pad	GND	TopLayer	pad	GND	MultiLayer
+UnRoutedNet		5733.858	5203.27	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		5794.537	4042.382	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		5892.531	6297.119	BottomLayer	pad	GND	BottomLayer	via	GND	MultiLayer
+UnRoutedNet		5944.718	3578.346	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		5964.55	6623.737	BottomLayer	pad	GND	BottomLayer	track	GND	BottomLayer
+UnRoutedNet		5991.676	3566.256	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6030.669	3566.256	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6069.168	3566.256	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet	Copper island connected to pads/vias detected. Copper area is : 20.462 sq. mils	6090.388	6609.753	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Copper island connected to pads/vias detected. Copper area is : 20.462 sq. mils	6090.388	6609.753	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet		6173.514	3594.898	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet	Copper island connected to pads/vias detected. Copper area is : 20.463 sq. mils	6186.393	6609.754	InternalPlane2	split_plane	GND	InternalPlane2			
+UnRoutedNet	Copper island connected to pads/vias detected. Copper area is : 20.463 sq. mils	6186.393	6609.754	InternalPlane1	split_plane	GND	InternalPlane1			
+UnRoutedNet		6232.825	3566.256	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6301.84	3544.972	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		6310.946	3459.82	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		6315.971	6625.705	BottomLayer	track	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		6333.174	6593.204	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		6342.173	6728.001	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		6432.676	4113.109	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		6435.478	5476.759	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		6448.927	6833.413	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		6499.96	7666.084	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		6560.649	6531.842	TopLayer	track	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		6598.742	3948.01	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		6599.822	4049.715	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		6602.293	5311.66	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		6603.373	5413.365	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		6613.405	6408.838	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		6620.595	8013.98	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		6626.119	6571.706	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6641.548	6148.596	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6650.758	8566.519	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		6672.47	6262.096	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6679.224	8358.93	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		6732.966	6400.683	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6796.53	6571.283	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6816.012	8387.531	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6852.131	6761.49	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6886.096	6272.076	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6886.131	6603.254	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6886.131	6653.254	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6886.131	6703.254	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6912.65	6170.557	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6938.837	8357.309	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		6943.92	6747.771	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6963.641	6570.068	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6986.887	8516.452	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		6988.806	6271.332	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6992.383	8402.908	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7059.852	6617.312	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7064.461	6209.679	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7068.314	6035.451	BottomLayer	pad	GND	BottomLayer	via	GND	MultiLayer
+UnRoutedNet		7079.83	6275.753	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7096.907	8458.999	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7143.289	6656.178	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7150.978	8374.353	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7180.458	8289.708	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7209.009	6690.692	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7223.802	6776.867	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7251.096	6722.337	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7266.497	6814.799	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7283.047	3571.955	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		7311.739	6271.102	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7351.965	6849.999	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7353.593	6209.24	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7353.834	6619.378	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7362.31	6223.593	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7439.206	6249.902	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7460.859	6271.556	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7475.165	6879.422	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		7545.815	8057.777	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7562.743	6369.184	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		7575.877	7239.241	BottomLayer	pad	GND	BottomLayer	via	GND	MultiLayer
+UnRoutedNet		7601.598	7784.391	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7679.881	7840.486	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7681.058	3921.749	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7682.115	3774.151	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7702.743	4801.574	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		7706.347	5195.648	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		7707.946	6962.113	BottomLayer	track	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7732.71	3914.052	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		7736.07	7978.738	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7736.586	3829.31	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		7747.352	6517.654	BottomLayer	track	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7755.073	6946.006	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7767.223	7931.828	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7775.551	8226.277	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7796.286	6918.082	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7809.682	5211.275	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		7830.312	3571.102	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7832.226	3335.781	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		7836.818	5196.574	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		7841.3	6965.543	TopLayer	pad	GND	TopLayer	track	GND	BottomLayer
+UnRoutedNet		7862.05	8018.482	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		7905.54	5601.04	BottomLayer	track	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		7908.251	6886.586	TopLayer	pad	GND	TopLayer	track	GND	BottomLayer
+UnRoutedNet		7913.575	3766.83	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		7914.473	5049.338	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		7919.556	3570.945	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7921.351	4854.35	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		7957.842	5572.29	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8005.646	5572.29	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8012.311	8141.259	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		8031.026	3392.782	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		8034.729	3783.45	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		8055.402	8288.462	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		8077.945	7121.203	BottomLayer	via	GND	MultiLayer	track	GND	BottomLayer
+UnRoutedNet		8130.105	3515.934	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		8136.244	3864.202	BottomLayer	pad	GND	BottomLayer	track	GND	BottomLayer
+UnRoutedNet		8136.244	5147.608	BottomLayer	pad	GND	BottomLayer	track	GND	BottomLayer
+UnRoutedNet		8136.749	4804.212	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		8137.102	3697.015	BottomLayer	pad	GND	BottomLayer	track	GND	BottomLayer
+UnRoutedNet		8137.102	4980.42	BottomLayer	pad	GND	BottomLayer	track	GND	BottomLayer
+UnRoutedNet		8143.002	7275.788	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		8144.484	4715.808	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8186.771	8186.838	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8198.715	7209.687	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8201.432	8409.709	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8215.091	7248.746	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8249.171	7209.687	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		8278.326	5314.705	TopLayer	via	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		8294.704	7245.881	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8309.468	4075.152	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		8325.045	3341.389	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8328.603	8140.131	BottomLayer	track	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8330.458	3450.311	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8335.87	3559.232	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8361.393	6684.256	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		8361.462	5326.172	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8369.802	8453.922	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8374.6	7209.598	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8392.516	5256.824	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8392.516	5401.795	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8409.934	7957.651	BottomLayer	track	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8415.999	8469.406	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8434.7	8416.257	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8445.021	5366.376	TopLayer	pad	GND	TopLayer	pad	GND	BottomLayer
+UnRoutedNet		8445.191	7324.698	TopLayer	pad	GND	TopLayer	via	GND	MultiLayer
+UnRoutedNet		8445.191	7324.766	BottomLayer	pad	GND	BottomLayer	via	GND	MultiLayer
+UnRoutedNet		8445.792	5192.561	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8493.596	7928.616	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8493.596	7967.002	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8497.784	8461.689	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8551.996	4786.088	BottomLayer	via	GND	MultiLayer	pad	GND	BottomLayer
+UnRoutedNet		8554.565	7947.809	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8582.799	7515.841	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8585.769	3990.488	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8591.582	7567.526	TopLayer	pad	GND	TopLayer	track	GND	BottomLayer
+UnRoutedNet		8610.082	8461.689	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8647.727	8048.047	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8648.908	8489.918	TopLayer	pad	GND	BottomLayer	pad	GND	TopLayer
+UnRoutedNet		8652.303	3985.773	TopLayer	pad	GND	TopLayer	track	GND	BottomLayer
+UnRoutedNet		8653.053	8148.469	BottomLayer	pad	GND	BottomLayer	pad	GND	BottomLayer
+UnRoutedNet		8942.194	8358.14	TopLayer	pad	GND	MultiLayer	pad	GND	TopLayer
+UnRoutedNet		8969.332	8541.572	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		8990.985	8519.918	TopLayer	pad	GND	TopLayer	pad	GND	TopLayer
+UnRoutedNet		6158.855	6938.093	TopLayer	pad	INT	BottomLayer	pad	INT	TopLayer
+UnRoutedNet		8034.934	5197.724	TopLayer	via	IOUPDATEA	MultiLayer	pad	IOUPDATEA	TopLayer
+UnRoutedNet		6661.68	6367.429	TopLayer	pad	IOUPDATEA_N	BottomLayer	pad	IOUPDATEA_N	TopLayer
+UnRoutedNet		6661.68	6344.791	TopLayer	pad	IOUPDATEA_P	BottomLayer	pad	IOUPDATEA_P	TopLayer
+UnRoutedNet		8094.353	3771.147	TopLayer	pad	IOUPDATEB	TopLayer	pad	IOUPDATEB	TopLayer
+UnRoutedNet		6660.782	5825.049	TopLayer	pad	IOUPDATEB_N	BottomLayer	pad	IOUPDATEB_N	TopLayer
+UnRoutedNet		8042.453	3745.835	TopLayer	pad	IOUPDATEB_N	TopLayer	pad	IOUPDATEB_N	TopLayer
+UnRoutedNet		6660.782	5802.411	TopLayer	pad	IOUPDATEB_P	BottomLayer	pad	IOUPDATEB_P	TopLayer
+UnRoutedNet		8042.453	3714.536	TopLayer	pad	IOUPDATEB_P	TopLayer	pad	IOUPDATEB_P	TopLayer
+UnRoutedNet		5031.471	6539.369	TopLayer	pad	IPMI_SCL	MultiLayer	pad	IPMI_SCL	TopLayer
+UnRoutedNet		5031.471	6492.207	TopLayer	pad	IPMI_SDA	MultiLayer	pad	IPMI_SDA	TopLayer
+UnRoutedNet		6249.615	7478.186	TopLayer	pad	JTAG_NTRST_12	MultiLayer	pad	JTAG_NTRST_12	TopLayer
+UnRoutedNet		6368.512	7378.186	TopLayer	pad	JTAG_TCLK_12	MultiLayer	pad	JTAG_TCLK_12	TopLayer
+UnRoutedNet		6358.67	7478.186	TopLayer	pad	JTAG_TDI_12	MultiLayer	pad	JTAG_TDI_12	TopLayer
+UnRoutedNet		6309.457	7428.186	TopLayer	pad	JTAG_TDO_12	MultiLayer	pad	JTAG_TDO_12	TopLayer
+UnRoutedNet		6418.709	7281.927	TopLayer	pad	JTAG_TMS_12	MultiLayer	pad	JTAG_TMS_12	TopLayer
+UnRoutedNet		8007.478	7367.816	TopLayer	pad	LEDS_SCLK	TopLayer	pad	LEDS_SCLK	TopLayer
+UnRoutedNet		8017.32	7367.816	TopLayer	pad	LEDS_SER	TopLayer	pad	LEDS_SER	TopLayer
+UnRoutedNet		8007.478	7367.816	TopLayer	pad	LEDS_UCLK	TopLayer	pad	LEDS_UCLK	TopLayer
+UnRoutedNet		6066.887	6928.251	TopLayer	pad	LINK.SCLK_1	BottomLayer	pad	LINK.SCLK_1	TopLayer
+UnRoutedNet		6168.698	6918.408	TopLayer	pad	LINK.SDI_1	BottomLayer	pad	LINK.SDI_1	TopLayer
+UnRoutedNet		6214.818	6974.556	TopLayer	pad	LINK.SDO_1	BottomLayer	pad	LINK.SDO_1	TopLayer
+UnRoutedNet		7160.331	6807.34	TopLayer	pad	LINK.SDO_1	TopLayer	pad	LINK.SDO_1	TopLayer
+UnRoutedNet		4587.84	6852.994	BottomLayer	via	LO_CONTROL.SER_1	MultiLayer	pad	LO_CONTROL.SER_1	BottomLayer
+UnRoutedNet		3825.807	6376.573	TopLayer	pad	LO_CONTROL.SHIFTCLK_1	TopLayer	pad	LO_CONTROL.SHIFTCLK_1	TopLayer
+UnRoutedNet		4036.08	6376.573	TopLayer	pad	LO_CONTROL.SHIFTCLK_1	TopLayer	pad	LO_CONTROL.SHIFTCLK_1	TopLayer
+UnRoutedNet		4617.535	6875.032	BottomLayer	via	LO_CONTROL.SHIFTCLK_1	MultiLayer	pad	LO_CONTROL.SHIFTCLK_1	BottomLayer
+UnRoutedNet		3914.543	6473.494	TopLayer	via	LO_CONTROL.UPDATECLK_1	MultiLayer	track	LO_CONTROL.UPDATECLK_1	TopLayer
+UnRoutedNet		4016.395	6376.573	TopLayer	pad	LO_CONTROL.UPDATECLK_1	TopLayer	pad	LO_CONTROL.UPDATECLK_1	TopLayer
+UnRoutedNet		4606.538	6839.389	TopLayer	pad	LO_CONTROL.UPDATECLK_1	TopLayer	pad	LO_CONTROL.UPDATECLK_1	BottomLayer
+UnRoutedNet		6734.073	6289.272	BottomLayer	pad	LO_DDS_CONTROL.PROFILE0_1	BottomLayer	via	LO_DDS_CONTROL.PROFILE0_1	MultiLayer
+UnRoutedNet		6736.042	6306.988	BottomLayer	pad	LO_DDS_CONTROL.PROFILE1_1	BottomLayer	via	LO_DDS_CONTROL.PROFILE1_1	MultiLayer
+UnRoutedNet		6722.262	6305.02	BottomLayer	pad	LO_DDS_CONTROL.PROFILE2_1	BottomLayer	via	LO_DDS_CONTROL.PROFILE2_1	MultiLayer
+UnRoutedNet		6449.562	6566.99	BottomLayer	pad	LO_DDS_CONTROL.RESET_1	BottomLayer	via	LO_DDS_CONTROL.RESET_1	MultiLayer
+UnRoutedNet		6586.436	6332.478	BottomLayer	pad	LO_DDS_CONTROL.SCLK_1_N	BottomLayer	via	LO_DDS_CONTROL.SCLK_1_N	MultiLayer
+UnRoutedNet		6586.436	6308.364	BottomLayer	pad	LO_DDS_CONTROL.SCLK_1_P	BottomLayer	via	LO_DDS_CONTROL.SCLK_1_P	MultiLayer
+UnRoutedNet		6540.184	6256.059	TopLayer	pad	LO_DDS_CONTROL.SDI_1_N	BottomLayer	pad	LO_DDS_CONTROL.SDI_1_N	TopLayer
+UnRoutedNet		6540.184	6233.421	TopLayer	pad	LO_DDS_CONTROL.SDI_1_P	BottomLayer	pad	LO_DDS_CONTROL.SDI_1_P	TopLayer
+UnRoutedNet		6794.752	6531.062	TopLayer	pad	LO_DDS_CONTROL.SDO_1	BottomLayer	pad	LO_DDS_CONTROL.SDO_1	TopLayer
+UnRoutedNet		8300.306	5232.211	TopLayer	pad	LO_DDS_CONTROL.SDO_1	TopLayer	pad	LO_DDS_CONTROL.SDO_1	TopLayer
+UnRoutedNet		6392.272	6258.718	TopLayer	pad	LO_DDS_CONTROL.SYNC_CLK_1_N	BottomLayer	pad	LO_DDS_CONTROL.SYNC_CLK_1_N	TopLayer
+UnRoutedNet		6341.091	6248.875	TopLayer	pad	LO_DDS_CONTROL.SYNC_CLK_1_P	BottomLayer	pad	LO_DDS_CONTROL.SYNC_CLK_1_P	TopLayer
+UnRoutedNet		6519.109	6506.087	TopLayer	pad	LO_DDS_CONTROL.SYNC_ERROR_1	BottomLayer	pad	LO_DDS_CONTROL.SYNC_ERROR_1	TopLayer
+UnRoutedNet		6399.755	6542.555	BottomLayer	pad	LO_DDS_CONTROL.SYNC_IN_1_N	BottomLayer	via	LO_DDS_CONTROL.SYNC_IN_1_N	MultiLayer
+UnRoutedNet		6385.484	6532.712	BottomLayer	pad	LO_DDS_CONTROL.SYNC_IN_1_P	BottomLayer	via	LO_DDS_CONTROL.SYNC_IN_1_P	MultiLayer
+UnRoutedNet		7556.302	5950.382	TopLayer	pad	LO_DDS_PD_1	TopLayer	via	LO_DDS_PD_1	MultiLayer
+UnRoutedNet		4838.998	5668.452	TopLayer	track	LO_FP1_1	BottomLayer	track	LO_FP1_1	TopLayer
+UnRoutedNet		4798.654	5710.578	TopLayer	arc	LO_FP2_1	TopLayer	pad	LO_FP2_1	BottomLayer
+UnRoutedNet		6697.577	5236.602	BottomLayer	pad	LO_RF_1	BottomLayer	track	LO_RF_1	BottomLayer
+UnRoutedNet		4069.836	6616.004	BottomLayer	pad	MP3V3	BottomLayer	pad	MP3V3	BottomLayer
+UnRoutedNet		4409.582	7213.721	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		4418.677	7703.149	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		4430.356	8217.839	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		4441.341	8147.941	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		4463.231	6865.637	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	BottomLayer
+UnRoutedNet		4929.889	6559.091	TopLayer	pad	MP3V3	BottomLayer	pad	MP3V3	TopLayer
+UnRoutedNet		5355.574	6606.136	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		5355.666	6685.543	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	BottomLayer
+UnRoutedNet		5355.702	6763.032	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		5355.737	6837.802	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	BottomLayer
+UnRoutedNet		5683.824	3982.931	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		5685.524	4608.544	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		5707.775	3964.775	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		5710.476	5217.887	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		5746.886	6383.752	TopLayer	pad	MP3V3	TopLayer	track	MP3V3	BottomLayer
+UnRoutedNet		5958.314	7816.468	TopLayer	pad	MP3V3	MultiLayer	pad	MP3V3	TopLayer
+UnRoutedNet		5965.663	5731.171	TopLayer	pad	MP3V3	TopLayer	via	MP3V3	MultiLayer
+UnRoutedNet		6383.052	6213.624	TopLayer	via	MP3V3	MultiLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6446.81	7683.813	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	BottomLayer
+UnRoutedNet		6479.614	7665.48	BottomLayer	pad	MP3V3	BottomLayer	pad	MP3V3	BottomLayer
+UnRoutedNet		6504.694	7187.692	TopLayer	pad	MP3V3	BottomLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6532.226	6702.55	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6562.632	6627.403	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6598.282	8020.273	TopLayer	pad	MP3V3	BottomLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6620.121	6455.099	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6624.436	6264.658	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6641.548	6184.832	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6645.444	6578.677	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6762.863	8369.421	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6763.277	6239.135	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6791.847	8401.966	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6835.257	6750.791	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6844.996	8420.666	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6882.831	6791.313	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		6895.939	6275.753	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7017.592	6275.753	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7074.377	6785.347	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7172.816	6664.556	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7206.634	6299.161	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7209.009	6718.251	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7237.765	6658.186	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7306.982	6397.296	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7319.018	6587.404	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7348.682	6489.13	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7402.998	6516.717	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7450.229	6305.38	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7457.315	6475.032	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7511.549	6853.232	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7540.74	5702.558	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7677.849	5229.504	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7681.058	3885.332	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7703.383	5211.275	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7704.212	4542.407	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7758.191	3892.24	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		7830.417	6950.459	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		8088.62	7450.422	TopLayer	pad	MP3V3	TopLayer	via	MP3V3	MultiLayer
+UnRoutedNet		8308.11	8144.304	TopLayer	via	MP3V3	MultiLayer	pad	MP3V3	TopLayer
+UnRoutedNet		8369.802	8374.591	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		8493.6	7891.212	BottomLayer	via	MP3V3	MultiLayer	track	MP3V3	BottomLayer
+UnRoutedNet		8735.972	8430.194	TopLayer	pad	MP3V3	TopLayer	pad	MP3V3	TopLayer
+UnRoutedNet		3139.345	6842.921	TopLayer	pad	MTCA_MCH_PP12V	MultiLayer	pad	MTCA_MCH_PP12V	TopLayer
+UnRoutedNet		3638.496	6600.118	BottomLayer	pad	MTCA_MP3V3	BottomLayer	pad	MTCA_MP3V3	BottomLayer
+UnRoutedNet		3317.225	6106.916	TopLayer	pad	MTCA_PP12V	TopLayer	pad	MTCA_PP12V	MultiLayer
+UnRoutedNet		3339.584	6235.959	TopLayer	pad	MTCA_PP12V	MultiLayer	pad	MTCA_PP12V	TopLayer
+UnRoutedNet		3425.186	6282.299	TopLayer	pad	MTCA_PP12V	TopLayer	pad	MTCA_PP12V	TopLayer
+UnRoutedNet		3635.572	6419.137	TopLayer	pad	MTCA_PP12V	TopLayer	pad	MTCA_PP12V	BottomLayer
+UnRoutedNet		3756.945	6572.256	BottomLayer	pad	MTCA_PP12V	BottomLayer	pad	MTCA_PP12V	BottomLayer
+UnRoutedNet		3815.524	6780.419	BottomLayer	pad	MTCA_PP12V	BottomLayer	pad	MTCA_PP12V	BottomLayer
+UnRoutedNet		4841.239	6783.967	BottomLayer	pad	MTCA_PP12V	BottomLayer	pad	MTCA_PP12V	BottomLayer
+UnRoutedNet		6392.284	6470.012	TopLayer	pad	MTCA_PP12V	BottomLayer	pad	MTCA_PP12V	TopLayer
+UnRoutedNet		7953.03	6741.988	BottomLayer	track	NetC106_1	BottomLayer	via	NetC106_1	MultiLayer
+UnRoutedNet		4009.063	8292.309	BottomLayer	pad	NetC10A_2	BottomLayer	pad	NetC10A_2	BottomLayer
+UnRoutedNet		3991.879	7326.149	BottomLayer	pad	NetC10B_2	BottomLayer	pad	NetC10B_2	BottomLayer
+UnRoutedNet		7606.047	6895.069	TopLayer	pad	NetC117_1	TopLayer	pad	NetC117_1	TopLayer
+UnRoutedNet		7622.586	6875.985	TopLayer	pad	NetC117_1	TopLayer	pad	NetC117_1	TopLayer
+UnRoutedNet		6224.906	6587.27	BottomLayer	pad	NetC118_2	BottomLayer	track	NetC118_2	BottomLayer
+UnRoutedNet		6386.532	6478.489	BottomLayer	pad	NetC118_2	BottomLayer	pad	NetC118_2	BottomLayer
+UnRoutedNet		6482.459	6539.317	BottomLayer	pad	NetC118_2	BottomLayer	pad	NetC118_2	BottomLayer
+UnRoutedNet		6678.51	6375.372	BottomLayer	pad	NetC118_2	BottomLayer	pad	NetC118_2	BottomLayer
+UnRoutedNet		6997.097	6430.382	BottomLayer	pad	NetC118_2	BottomLayer	pad	NetC118_2	BottomLayer
+UnRoutedNet		4009.063	8254.446	BottomLayer	pad	NetC11A_2	BottomLayer	pad	NetC11A_2	BottomLayer
+UnRoutedNet		3991.879	7288.285	BottomLayer	pad	NetC11B_2	BottomLayer	pad	NetC11B_2	BottomLayer
+UnRoutedNet		4588.783	8077.167	BottomLayer	pad	NetC12A_1	BottomLayer	pad	NetC12A_1	BottomLayer
+UnRoutedNet		4571.6	7111.007	BottomLayer	pad	NetC12B_1	BottomLayer	pad	NetC12B_1	BottomLayer
+UnRoutedNet		7647.414	6368.453	BottomLayer	track	NetC130_2	BottomLayer	pad	NetC130_2	BottomLayer
+UnRoutedNet		4009.063	8216.583	BottomLayer	pad	NetC13A_2	BottomLayer	pad	NetC13A_2	BottomLayer
+UnRoutedNet		3991.879	7250.422	BottomLayer	pad	NetC13B_2	BottomLayer	pad	NetC13B_2	BottomLayer
+UnRoutedNet		4588.783	8045.397	BottomLayer	pad	NetC14A_1	BottomLayer	pad	NetC14A_1	BottomLayer
+UnRoutedNet		4571.6	7079.236	BottomLayer	pad	NetC14B_1	BottomLayer	pad	NetC14B_1	BottomLayer
+UnRoutedNet		7349.76	7008.512	BottomLayer	pad	NetC155_1	BottomLayer	pad	NetC155_1	BottomLayer
+UnRoutedNet		4009.063	8178.72	BottomLayer	pad	NetC15A_2	BottomLayer	pad	NetC15A_2	BottomLayer
+UnRoutedNet		3991.879	7212.559	BottomLayer	pad	NetC15B_2	BottomLayer	pad	NetC15B_2	BottomLayer
+UnRoutedNet		5846.048	8303.301	BottomLayer	pad	NetC161_1	BottomLayer	pad	NetC161_1	BottomLayer
+UnRoutedNet		5964.068	8156.55	BottomLayer	pad	NetC161_1	BottomLayer	pad	NetC161_1	MultiLayer
+UnRoutedNet		6007.371	8337.759	BottomLayer	pad	NetC161_1	BottomLayer	pad	NetC161_1	MultiLayer
+UnRoutedNet		4009.063	7951.54	BottomLayer	pad	NetC16A_2	BottomLayer	pad	NetC16A_2	BottomLayer
+UnRoutedNet		3991.879	6985.379	BottomLayer	pad	NetC16B_2	BottomLayer	pad	NetC16B_2	BottomLayer
+UnRoutedNet		4009.063	7989.404	BottomLayer	pad	NetC17A_2	BottomLayer	pad	NetC17A_2	BottomLayer
+UnRoutedNet		3991.879	7023.243	BottomLayer	pad	NetC17B_2	BottomLayer	pad	NetC17B_2	BottomLayer
+UnRoutedNet		4009.063	8027.267	BottomLayer	pad	NetC18A_2	BottomLayer	pad	NetC18A_2	BottomLayer
+UnRoutedNet		3991.879	7061.106	BottomLayer	pad	NetC18B_2	BottomLayer	pad	NetC18B_2	BottomLayer
+UnRoutedNet		4409.382	6275.02	BottomLayer	pad	NetC193_1	BottomLayer	pad	NetC193_1	BottomLayer
+UnRoutedNet		4407.89	6482.129	BottomLayer	pad	NetC194_1	BottomLayer	pad	NetC194_1	BottomLayer
+UnRoutedNet		4009.063	8065.13	BottomLayer	pad	NetC19A_2	BottomLayer	pad	NetC19A_2	BottomLayer
+UnRoutedNet		3991.879	7098.969	BottomLayer	pad	NetC19B_2	BottomLayer	pad	NetC19B_2	BottomLayer
+UnRoutedNet		8596.395	7968.5	BottomLayer	pad	NetC202_1	BottomLayer	pad	NetC202_1	BottomLayer
+UnRoutedNet		8493.027	7539.573	TopLayer	pad	NetC204_2	TopLayer	pad	NetC204_2	TopLayer
+UnRoutedNet		4009.063	8102.993	BottomLayer	pad	NetC20A_2	BottomLayer	pad	NetC20A_2	BottomLayer
+UnRoutedNet		3991.879	7136.832	BottomLayer	pad	NetC20B_2	BottomLayer	pad	NetC20B_2	BottomLayer
+UnRoutedNet		4588.343	8221.743	BottomLayer	pad	NetC210A_1	BottomLayer	pad	NetC210A_1	BottomLayer
+UnRoutedNet		4571.159	7255.582	BottomLayer	pad	NetC210B_1	BottomLayer	pad	NetC210B_1	BottomLayer
+UnRoutedNet		5257.55	6161.449	BottomLayer	pad	NetC217_1	BottomLayer	pad	NetC217_1	BottomLayer
+UnRoutedNet		5456.029	6089.018	BottomLayer	pad	NetC217_1	BottomLayer	pad	NetC217_1	BottomLayer
+UnRoutedNet		5563.985	6079.564	BottomLayer	pad	NetC217_1	BottomLayer	pad	NetC217_1	BottomLayer
+UnRoutedNet		4009.063	8140.856	BottomLayer	pad	NetC21A_2	BottomLayer	pad	NetC21A_2	BottomLayer
+UnRoutedNet		3991.879	7174.695	BottomLayer	pad	NetC21B_2	BottomLayer	pad	NetC21B_2	BottomLayer
+UnRoutedNet		6103.544	7112.815	TopLayer	pad	NetC221_1	BottomLayer	pad	NetC221_1	TopLayer
+UnRoutedNet		6651.524	6529.604	TopLayer	pad	NetC221_1	TopLayer	pad	NetC221_1	TopLayer
+UnRoutedNet		6733.067	6529.273	TopLayer	pad	NetC221_1	TopLayer	pad	NetC221_1	TopLayer
+UnRoutedNet		4433.198	7787.794	BottomLayer	pad	NetC22A_2	BottomLayer	pad	NetC22A_2	BottomLayer
+UnRoutedNet		4416.014	6821.633	BottomLayer	pad	NetC22B_2	BottomLayer	pad	NetC22B_2	BottomLayer
+UnRoutedNet		4392.568	7788.794	BottomLayer	pad	NetC23A_2	BottomLayer	pad	NetC23A_2	BottomLayer
+UnRoutedNet		4375.384	6822.633	BottomLayer	pad	NetC23B_2	BottomLayer	pad	NetC23B_2	BottomLayer
+UnRoutedNet		8610.976	8346.854	TopLayer	pad	NetC243_2	TopLayer	pad	NetC243_2	TopLayer
+UnRoutedNet		8593.557	3895.964	TopLayer	pad	NetC244_2	TopLayer	pad	NetC244_2	TopLayer
+UnRoutedNet		4650.687	6075.293	TopLayer	pad	NetC245_2	TopLayer	pad	NetC245_2	TopLayer
+UnRoutedNet		4355.938	7787.794	BottomLayer	pad	NetC24A_2	BottomLayer	pad	NetC24A_2	BottomLayer
+UnRoutedNet		4338.754	6821.633	BottomLayer	pad	NetC24B_2	BottomLayer	pad	NetC24B_2	BottomLayer
+UnRoutedNet		4319.086	7787.479	BottomLayer	pad	NetC26A_2	BottomLayer	pad	NetC26A_2	BottomLayer
+UnRoutedNet		4301.902	6821.318	BottomLayer	pad	NetC26B_2	BottomLayer	pad	NetC26B_2	BottomLayer
+UnRoutedNet		4280.679	7787.794	BottomLayer	pad	NetC27A_2	BottomLayer	pad	NetC27A_2	BottomLayer
+UnRoutedNet		4263.495	6821.633	BottomLayer	pad	NetC27B_2	BottomLayer	pad	NetC27B_2	BottomLayer
+UnRoutedNet		4241.938	7787.794	BottomLayer	pad	NetC28A_2	BottomLayer	pad	NetC28A_2	BottomLayer
+UnRoutedNet		4224.754	6821.633	BottomLayer	pad	NetC28B_2	BottomLayer	pad	NetC28B_2	BottomLayer
+UnRoutedNet		5841.034	3281.97	MultiLayer	via	NetC290_1	MultiLayer	via	NetC290_1	MultiLayer
+UnRoutedNet		6033.448	3575.733	TopLayer	track	NetC291_1	TopLayer	pad	NetC291_1	TopLayer
+UnRoutedNet		5696.191	3281.142	MultiLayer	via	NetC295_1	MultiLayer	via	NetC295_1	MultiLayer
+UnRoutedNet		5995.455	3589.406	TopLayer	track	NetC296_1	TopLayer	track	NetC296_1	TopLayer
+UnRoutedNet		6854.887	8265.353	BottomLayer	pad	NetC298_1	BottomLayer	pad	NetC298_1	BottomLayer
+UnRoutedNet		7020.403	8281.96	BottomLayer	pad	NetC298_1	BottomLayer	pad	NetC298_1	BottomLayer
+UnRoutedNet		7193.253	8285.342	BottomLayer	pad	NetC298_1	BottomLayer	pad	NetC298_1	BottomLayer
+UnRoutedNet		6615.761	8350.499	BottomLayer	pad	NetC299_2	BottomLayer	pad	NetC299_2	BottomLayer
+UnRoutedNet		6648.387	8438.345	BottomLayer	pad	NetC299_2	BottomLayer	pad	NetC299_2	BottomLayer
+UnRoutedNet		4396.005	8549.632	BottomLayer	pad	NetC2A_2	BottomLayer	pad	NetC2A_2	BottomLayer
+UnRoutedNet		4379.557	7583.263	BottomLayer	pad	NetC2B_2	BottomLayer	pad	NetC2B_2	BottomLayer
+UnRoutedNet		4357.014	8549.632	BottomLayer	pad	NetC3A_2	BottomLayer	pad	NetC3A_2	BottomLayer
+UnRoutedNet		4339.557	7583.263	BottomLayer	pad	NetC3B_2	BottomLayer	pad	NetC3B_2	BottomLayer
+UnRoutedNet		4318.022	8549.632	BottomLayer	pad	NetC4A_2	BottomLayer	pad	NetC4A_2	BottomLayer
+UnRoutedNet		4300.557	7580.263	BottomLayer	pad	NetC4B_2	BottomLayer	pad	NetC4B_2	BottomLayer
+UnRoutedNet		4279.031	8549.632	BottomLayer	pad	NetC5A_2	BottomLayer	pad	NetC5A_2	BottomLayer
+UnRoutedNet		4260.964	7580.948	BottomLayer	pad	NetC5B_2	BottomLayer	pad	NetC5B_2	BottomLayer
+UnRoutedNet		8351.791	7216.353	BottomLayer	pad	NetC69_2	BottomLayer	pad	NetC69_2	BottomLayer
+UnRoutedNet		8374.6	7213.928	BottomLayer	pad	NetC69_2	BottomLayer	pad	NetC69_2	BottomLayer
+UnRoutedNet		4240.04	8549.632	BottomLayer	pad	NetC6A_2	BottomLayer	pad	NetC6A_2	BottomLayer
+UnRoutedNet		4221.557	7581.263	BottomLayer	pad	NetC6B_2	BottomLayer	pad	NetC6B_2	BottomLayer
+UnRoutedNet		4201.048	8549.632	BottomLayer	pad	NetC7A_2	BottomLayer	pad	NetC7A_2	BottomLayer
+UnRoutedNet		4183.557	7581.263	BottomLayer	pad	NetC7B_2	BottomLayer	pad	NetC7B_2	BottomLayer
+UnRoutedNet		4009.063	8368.084	BottomLayer	pad	NetC8A_2	BottomLayer	pad	NetC8A_2	BottomLayer
+UnRoutedNet		3991.879	7401.923	BottomLayer	pad	NetC8B_2	BottomLayer	pad	NetC8B_2	BottomLayer
+UnRoutedNet		6657.326	6403.158	TopLayer	pad	NetC94_1	TopLayer	pad	NetC94_1	TopLayer
+UnRoutedNet		6732.966	6411.832	TopLayer	pad	NetC94_1	TopLayer	pad	NetC94_1	TopLayer
+UnRoutedNet		4009.063	8329.768	BottomLayer	pad	NetC9A_2	BottomLayer	pad	NetC9A_2	BottomLayer
+UnRoutedNet		3991.879	7363.607	BottomLayer	pad	NetC9B_2	BottomLayer	pad	NetC9B_2	BottomLayer
+UnRoutedNet		8528.766	8248.45	BottomLayer	pad	NetD1_1	BottomLayer	pad	NetD1_1	BottomLayer
+UnRoutedNet		8579.551	8295.47	BottomLayer	pad	NetD1_1	BottomLayer	pad	NetD1_1	BottomLayer
+UnRoutedNet		5610.544	6275.665	BottomLayer	pad	NetD4_1	BottomLayer	pad	NetD4_1	BottomLayer
+UnRoutedNet		5586.428	6118.501	BottomLayer	pad	NetD4_3	BottomLayer	pad	NetD4_3	BottomLayer
+UnRoutedNet		5489.313	6264.104	BottomLayer	pad	NetD4_4	BottomLayer	pad	NetD4_4	BottomLayer
+UnRoutedNet		5523.577	6222.44	BottomLayer	pad	NetD4_4	BottomLayer	pad	NetD4_4	BottomLayer
+UnRoutedNet		5945.379	6404.227	BottomLayer	pad	NetIC12_10	BottomLayer	pad	NetIC12_10	BottomLayer
+UnRoutedNet		5995.575	6548.765	BottomLayer	pad	NetIC12_10	BottomLayer	via	NetIC12_10	MultiLayer
+UnRoutedNet		4525.279	6464.802	BottomLayer	pad	NetIC14_10	BottomLayer	pad	NetIC14_10	BottomLayer
+UnRoutedNet		4567.898	6497.334	BottomLayer	pad	NetIC14_10	BottomLayer	pad	NetIC14_10	BottomLayer
+UnRoutedNet		4525.158	6288.346	BottomLayer	pad	NetIC14_16	BottomLayer	pad	NetIC14_16	BottomLayer
+UnRoutedNet		4569.552	6252.819	BottomLayer	pad	NetIC14_16	BottomLayer	pad	NetIC14_16	BottomLayer
+UnRoutedNet		7666.925	7900.245	BottomLayer	pad	NetIC18_5	BottomLayer	pad	NetIC18_5	BottomLayer
+UnRoutedNet		7725.527	7781.486	BottomLayer	pad	NetIC18_5	BottomLayer	pad	NetIC18_5	BottomLayer
+UnRoutedNet		7633.373	7838.632	TopLayer	pad	NetIC19_1	TopLayer	pad	NetIC19_1	TopLayer
+UnRoutedNet		7708.373	7955.757	TopLayer	pad	NetIC19_1	TopLayer	pad	NetIC19_1	TopLayer
+UnRoutedNet		7768.955	7833.616	TopLayer	pad	NetIC19_2	BottomLayer	pad	NetIC19_2	TopLayer
+UnRoutedNet		7929.657	8117.709	TopLayer	pad	NetIC19_2	TopLayer	pad	NetIC19_2	TopLayer
+UnRoutedNet		7944.657	8094.867	TopLayer	pad	NetIC19_3	TopLayer	pad	NetIC19_3	BottomLayer
+UnRoutedNet		8137.172	8258.924	TopLayer	pad	NetIC19_3	TopLayer	pad	NetIC19_3	BottomLayer
+UnRoutedNet		7626.877	7877.017	TopLayer	pad	NetIC19_6	TopLayer	pad	NetIC19_6	TopLayer
+UnRoutedNet		7879.066	7938.026	TopLayer	pad	NetIC19_6	TopLayer	pad	NetIC19_6	TopLayer
+UnRoutedNet		7673.137	7790.266	TopLayer	pad	NetIC19_7	TopLayer	pad	NetIC19_7	TopLayer
+UnRoutedNet		4547.614	7949.015	TopLayer	pad	NetIC1A_18	BottomLayer	pad	NetIC1A_18	TopLayer
+UnRoutedNet		4610.906	8321.676	BottomLayer	pad	NetIC1A_2	BottomLayer	pad	NetIC1A_2	BottomLayer
+UnRoutedNet		4406.418	7958.255	TopLayer	pad	NetIC1A_25	BottomLayer	pad	NetIC1A_25	TopLayer
+UnRoutedNet		4432.63	7882.141	TopLayer	pad	NetIC1A_25	TopLayer	pad	NetIC1A_25	BottomLayer
+UnRoutedNet		4377.697	7957.882	TopLayer	pad	NetIC1A_26	BottomLayer	pad	NetIC1A_26	TopLayer
+UnRoutedNet		4393.578	7882.768	TopLayer	pad	NetIC1A_26	BottomLayer	pad	NetIC1A_26	TopLayer
+UnRoutedNet		4338.977	7958.255	TopLayer	pad	NetIC1A_28	BottomLayer	pad	NetIC1A_28	TopLayer
+UnRoutedNet		4355.37	7883.141	TopLayer	pad	NetIC1A_28	BottomLayer	pad	NetIC1A_28	TopLayer
+UnRoutedNet		4309.555	7958.464	TopLayer	pad	NetIC1A_29	BottomLayer	pad	NetIC1A_29	TopLayer
+UnRoutedNet		4318.248	7883.35	TopLayer	pad	NetIC1A_29	TopLayer	pad	NetIC1A_29	BottomLayer
+UnRoutedNet		4280.111	7883.141	TopLayer	pad	NetIC1A_30	BottomLayer	pad	NetIC1A_30	TopLayer
+UnRoutedNet		4280.163	7958.255	TopLayer	pad	NetIC1A_30	BottomLayer	pad	NetIC1A_30	TopLayer
+UnRoutedNet		4241.121	7882.768	TopLayer	pad	NetIC1A_31	TopLayer	pad	NetIC1A_31	BottomLayer
+UnRoutedNet		4245.271	7957.882	TopLayer	pad	NetIC1A_31	TopLayer	pad	NetIC1A_31	BottomLayer
+UnRoutedNet		4100.761	7951.54	TopLayer	pad	NetIC1A_33	BottomLayer	pad	NetIC1A_33	TopLayer
+UnRoutedNet		4175.78	7981.583	TopLayer	pad	NetIC1A_33	TopLayer	pad	NetIC1A_33	BottomLayer
+UnRoutedNet		4100.761	7989.408	TopLayer	pad	NetIC1A_34	BottomLayer	pad	NetIC1A_34	TopLayer
+UnRoutedNet		4175.78	8010.359	TopLayer	pad	NetIC1A_34	TopLayer	pad	NetIC1A_34	BottomLayer
+UnRoutedNet		4100.761	8027.275	TopLayer	pad	NetIC1A_36	BottomLayer	pad	NetIC1A_36	TopLayer
+UnRoutedNet		4175.78	8048.978	TopLayer	pad	NetIC1A_36	TopLayer	pad	NetIC1A_36	BottomLayer
+UnRoutedNet		4100.761	8065.143	TopLayer	pad	NetIC1A_37	BottomLayer	pad	NetIC1A_37	TopLayer
+UnRoutedNet		4175.78	8077.754	TopLayer	pad	NetIC1A_37	TopLayer	pad	NetIC1A_37	BottomLayer
+UnRoutedNet		4100.761	8103.011	TopLayer	pad	NetIC1A_38	BottomLayer	pad	NetIC1A_38	TopLayer
+UnRoutedNet		4175.78	8106.531	TopLayer	pad	NetIC1A_38	TopLayer	pad	NetIC1A_38	BottomLayer
+UnRoutedNet		4100.761	8140.878	TopLayer	pad	NetIC1A_39	BottomLayer	pad	NetIC1A_39	TopLayer
+UnRoutedNet		4175.78	8140.878	TopLayer	pad	NetIC1A_39	TopLayer	pad	NetIC1A_39	BottomLayer
+UnRoutedNet		4100.761	8178.746	TopLayer	pad	NetIC1A_42	BottomLayer	pad	NetIC1A_42	TopLayer
+UnRoutedNet		4175.78	8183.768	TopLayer	pad	NetIC1A_42	TopLayer	pad	NetIC1A_42	BottomLayer
+UnRoutedNet		4100.761	8216.613	TopLayer	pad	NetIC1A_43	BottomLayer	pad	NetIC1A_43	TopLayer
+UnRoutedNet		4175.78	8216.613	TopLayer	pad	NetIC1A_43	TopLayer	pad	NetIC1A_43	BottomLayer
+UnRoutedNet		4100.761	8254.481	TopLayer	pad	NetIC1A_44	BottomLayer	pad	NetIC1A_44	TopLayer
+UnRoutedNet		4175.78	8247.62	TopLayer	pad	NetIC1A_44	TopLayer	pad	NetIC1A_44	BottomLayer
+UnRoutedNet		4100.761	8292.349	TopLayer	pad	NetIC1A_45	BottomLayer	pad	NetIC1A_45	TopLayer
+UnRoutedNet		4175.78	8276.397	TopLayer	pad	NetIC1A_45	TopLayer	pad	NetIC1A_45	BottomLayer
+UnRoutedNet		4100.761	8330.002	TopLayer	pad	NetIC1A_47	BottomLayer	pad	NetIC1A_47	TopLayer
+UnRoutedNet		4175.78	8315.015	TopLayer	pad	NetIC1A_47	TopLayer	pad	NetIC1A_47	BottomLayer
+UnRoutedNet		4100.761	8368.084	TopLayer	pad	NetIC1A_48	BottomLayer	pad	NetIC1A_48	TopLayer
+UnRoutedNet		4175.78	8343.792	TopLayer	pad	NetIC1A_48	TopLayer	pad	NetIC1A_48	BottomLayer
+UnRoutedNet		4201.841	8453.658	TopLayer	pad	NetIC1A_50	BottomLayer	pad	NetIC1A_50	TopLayer
+UnRoutedNet		4226.237	8374.633	TopLayer	pad	NetIC1A_50	TopLayer	pad	NetIC1A_50	BottomLayer
+UnRoutedNet		4241.203	8453.285	TopLayer	pad	NetIC1A_51	BottomLayer	pad	NetIC1A_51	TopLayer
+UnRoutedNet		4255.941	8374.26	TopLayer	pad	NetIC1A_51	TopLayer	pad	NetIC1A_51	BottomLayer
+UnRoutedNet		4279.993	8453.658	TopLayer	pad	NetIC1A_52	BottomLayer	pad	NetIC1A_52	TopLayer
+UnRoutedNet		4285.074	8374.633	TopLayer	pad	NetIC1A_52	TopLayer	pad	NetIC1A_52	BottomLayer
+UnRoutedNet		4318.573	8453.285	TopLayer	pad	NetIC1A_53	BottomLayer	pad	NetIC1A_53	TopLayer
+UnRoutedNet		4319.146	8374.26	TopLayer	pad	NetIC1A_53	BottomLayer	pad	NetIC1A_53	TopLayer
+UnRoutedNet		4357.668	8453.289	TopLayer	pad	NetIC1A_55	BottomLayer	pad	NetIC1A_55	TopLayer
+UnRoutedNet		4358.336	8374.263	TopLayer	pad	NetIC1A_55	BottomLayer	pad	NetIC1A_55	TopLayer
+UnRoutedNet		4388.523	8374.102	TopLayer	pad	NetIC1A_56	BottomLayer	pad	NetIC1A_56	TopLayer
+UnRoutedNet		4396.273	8453.128	TopLayer	pad	NetIC1A_56	BottomLayer	pad	NetIC1A_56	TopLayer
+UnRoutedNet		4415.54	8373.732	BottomLayer	pad	NetIC1A_58	BottomLayer	pad	NetIC1A_58	BottomLayer
+UnRoutedNet		4496.249	8373.732	BottomLayer	pad	NetIC1A_62	BottomLayer	pad	NetIC1A_62	BottomLayer
+UnRoutedNet		4530.43	6982.854	TopLayer	pad	NetIC1B_18	BottomLayer	pad	NetIC1B_18	TopLayer
+UnRoutedNet		4593.722	7355.515	BottomLayer	pad	NetIC1B_2	BottomLayer	pad	NetIC1B_2	BottomLayer
+UnRoutedNet		4389.234	6992.094	TopLayer	pad	NetIC1B_25	BottomLayer	pad	NetIC1B_25	TopLayer
+UnRoutedNet		4415.446	6915.98	TopLayer	pad	NetIC1B_25	TopLayer	pad	NetIC1B_25	BottomLayer
+UnRoutedNet		4360.513	6991.721	TopLayer	pad	NetIC1B_26	BottomLayer	pad	NetIC1B_26	TopLayer
+UnRoutedNet		4376.394	6916.607	TopLayer	pad	NetIC1B_26	BottomLayer	pad	NetIC1B_26	TopLayer
+UnRoutedNet		4321.793	6992.094	TopLayer	pad	NetIC1B_28	BottomLayer	pad	NetIC1B_28	TopLayer
+UnRoutedNet		4338.186	6916.98	TopLayer	pad	NetIC1B_28	BottomLayer	pad	NetIC1B_28	TopLayer
+UnRoutedNet		4292.371	6992.303	TopLayer	pad	NetIC1B_29	BottomLayer	pad	NetIC1B_29	TopLayer
+UnRoutedNet		4301.064	6917.189	TopLayer	pad	NetIC1B_29	TopLayer	pad	NetIC1B_29	BottomLayer
+UnRoutedNet		4262.927	6916.98	TopLayer	pad	NetIC1B_30	BottomLayer	pad	NetIC1B_30	TopLayer
+UnRoutedNet		4262.979	6992.093	TopLayer	pad	NetIC1B_30	BottomLayer	pad	NetIC1B_30	TopLayer
+UnRoutedNet		4223.937	6916.607	TopLayer	pad	NetIC1B_31	TopLayer	pad	NetIC1B_31	BottomLayer
+UnRoutedNet		4228.087	6991.721	TopLayer	pad	NetIC1B_31	TopLayer	pad	NetIC1B_31	BottomLayer
+UnRoutedNet		4083.577	6985.379	TopLayer	pad	NetIC1B_33	BottomLayer	pad	NetIC1B_33	TopLayer
+UnRoutedNet		4158.596	7015.422	TopLayer	pad	NetIC1B_33	TopLayer	pad	NetIC1B_33	BottomLayer
+UnRoutedNet		4083.577	7023.247	TopLayer	pad	NetIC1B_34	BottomLayer	pad	NetIC1B_34	TopLayer
+UnRoutedNet		4158.596	7044.198	TopLayer	pad	NetIC1B_34	TopLayer	pad	NetIC1B_34	BottomLayer
+UnRoutedNet		4083.577	7061.114	TopLayer	pad	NetIC1B_36	BottomLayer	pad	NetIC1B_36	TopLayer
+UnRoutedNet		4158.596	7082.817	TopLayer	pad	NetIC1B_36	TopLayer	pad	NetIC1B_36	BottomLayer
+UnRoutedNet		4083.577	7098.982	TopLayer	pad	NetIC1B_37	BottomLayer	pad	NetIC1B_37	TopLayer
+UnRoutedNet		4158.596	7111.593	TopLayer	pad	NetIC1B_37	TopLayer	pad	NetIC1B_37	BottomLayer
+UnRoutedNet		4083.577	7136.85	TopLayer	pad	NetIC1B_38	BottomLayer	pad	NetIC1B_38	TopLayer
+UnRoutedNet		4158.596	7140.37	TopLayer	pad	NetIC1B_38	TopLayer	pad	NetIC1B_38	BottomLayer
+UnRoutedNet		4083.577	7174.717	TopLayer	pad	NetIC1B_39	BottomLayer	pad	NetIC1B_39	TopLayer
+UnRoutedNet		4158.596	7174.717	TopLayer	pad	NetIC1B_39	TopLayer	pad	NetIC1B_39	BottomLayer
+UnRoutedNet		4083.577	7212.585	TopLayer	pad	NetIC1B_42	BottomLayer	pad	NetIC1B_42	TopLayer
+UnRoutedNet		4158.596	7217.607	TopLayer	pad	NetIC1B_42	TopLayer	pad	NetIC1B_42	BottomLayer
+UnRoutedNet		4083.577	7250.453	TopLayer	pad	NetIC1B_43	BottomLayer	pad	NetIC1B_43	TopLayer
+UnRoutedNet		4158.596	7250.453	TopLayer	pad	NetIC1B_43	TopLayer	pad	NetIC1B_43	BottomLayer
+UnRoutedNet		4083.577	7288.32	TopLayer	pad	NetIC1B_44	BottomLayer	pad	NetIC1B_44	TopLayer
+UnRoutedNet		4158.596	7281.459	TopLayer	pad	NetIC1B_44	TopLayer	pad	NetIC1B_44	BottomLayer
+UnRoutedNet		4083.577	7326.188	TopLayer	pad	NetIC1B_45	BottomLayer	pad	NetIC1B_45	TopLayer
+UnRoutedNet		4158.596	7310.235	TopLayer	pad	NetIC1B_45	TopLayer	pad	NetIC1B_45	BottomLayer
+UnRoutedNet		4083.577	7363.841	TopLayer	pad	NetIC1B_47	BottomLayer	pad	NetIC1B_47	TopLayer
+UnRoutedNet		4158.596	7348.854	TopLayer	pad	NetIC1B_47	TopLayer	pad	NetIC1B_47	BottomLayer
+UnRoutedNet		4083.577	7401.923	TopLayer	pad	NetIC1B_48	BottomLayer	pad	NetIC1B_48	TopLayer
+UnRoutedNet		4158.596	7377.631	TopLayer	pad	NetIC1B_48	TopLayer	pad	NetIC1B_48	BottomLayer
+UnRoutedNet		4184.349	7486.29	TopLayer	pad	NetIC1B_50	BottomLayer	pad	NetIC1B_50	TopLayer
+UnRoutedNet		4209.053	7408.472	TopLayer	pad	NetIC1B_50	TopLayer	pad	NetIC1B_50	BottomLayer
+UnRoutedNet		4223.668	7485.917	TopLayer	pad	NetIC1B_51	BottomLayer	pad	NetIC1B_51	TopLayer
+UnRoutedNet		4238.757	7408.099	TopLayer	pad	NetIC1B_51	TopLayer	pad	NetIC1B_51	BottomLayer
+UnRoutedNet		4262.822	7485.975	TopLayer	pad	NetIC1B_52	BottomLayer	pad	NetIC1B_52	TopLayer
+UnRoutedNet		4267.89	7408.472	TopLayer	pad	NetIC1B_52	TopLayer	pad	NetIC1B_52	BottomLayer
+UnRoutedNet		4301.211	7484.917	TopLayer	pad	NetIC1B_53	BottomLayer	pad	NetIC1B_53	TopLayer
+UnRoutedNet		4301.962	7408.099	TopLayer	pad	NetIC1B_53	BottomLayer	pad	NetIC1B_53	TopLayer
+UnRoutedNet		4340.263	7486.92	TopLayer	pad	NetIC1B_55	BottomLayer	pad	NetIC1B_55	TopLayer
+UnRoutedNet		4341.151	7408.102	TopLayer	pad	NetIC1B_55	BottomLayer	pad	NetIC1B_55	TopLayer
+UnRoutedNet		4371.339	7407.941	TopLayer	pad	NetIC1B_56	BottomLayer	pad	NetIC1B_56	TopLayer
+UnRoutedNet		4379.824	7486.759	TopLayer	pad	NetIC1B_56	TopLayer	pad	NetIC1B_56	BottomLayer
+UnRoutedNet		4398.356	7407.571	BottomLayer	pad	NetIC1B_58	BottomLayer	pad	NetIC1B_58	BottomLayer
+UnRoutedNet		4479.065	7407.571	BottomLayer	pad	NetIC1B_62	BottomLayer	pad	NetIC1B_62	BottomLayer
+UnRoutedNet		4047.358	6362.108	TopLayer	track	NetIC26A_9	TopLayer	pad	NetIC26A_9	TopLayer
+UnRoutedNet		4063.992	6439.923	TopLayer	track	NetIC27A_9	TopLayer	pad	NetIC27A_9	TopLayer
+UnRoutedNet		4899.107	3298.136	TopLayer	via	NetIC27B_9	MultiLayer	pad	NetIC27B_9	TopLayer
+UnRoutedNet		8028.419	5060.971	TopLayer	track	NetIC30A_68	BottomLayer	pad	NetIC30A_68	TopLayer
+UnRoutedNet		7718.224	3439.571	TopLayer	pad	NetIC30B_68	TopLayer	pad	NetIC30B_68	BottomLayer
+UnRoutedNet		7071.136	5528.756	BottomLayer	pad	NetIC31A_6	BottomLayer	pad	NetIC31A_6	BottomLayer
+UnRoutedNet		7047.942	4850.354	BottomLayer	track	NetIC31B_6	BottomLayer	arc	NetIC31B_6	BottomLayer
+UnRoutedNet		8914.378	7875.47	TopLayer	pad	NetIC3_1	TopLayer	pad	NetIC3_1	TopLayer
+UnRoutedNet		8895.422	7932.671	TopLayer	pad	NetIC3_15	TopLayer	pad	NetIC3_15	TopLayer
+UnRoutedNet		8895.035	8203.653	TopLayer	pad	NetIC3_2	TopLayer	pad	NetIC3_2	TopLayer
+UnRoutedNet		8883.193	8030.846	TopLayer	pad	NetIC3_3	TopLayer	pad	NetIC3_3	TopLayer
+UnRoutedNet		8876.85	8327.205	TopLayer	pad	NetIC3_4	TopLayer	pad	NetIC3_4	TopLayer
+UnRoutedNet		8868.008	8227.757	TopLayer	pad	NetIC3_5	TopLayer	pad	NetIC3_5	TopLayer
+UnRoutedNet		8855.665	8491.596	TopLayer	pad	NetIC3_6	TopLayer	pad	NetIC3_6	TopLayer
+UnRoutedNet		8846.323	8391.79	TopLayer	pad	NetIC3_7	TopLayer	pad	NetIC3_7	TopLayer
+UnRoutedNet		7237.985	6259.875	TopLayer	pad	NetIC6_29	TopLayer	pad	NetIC6_29	TopLayer
+UnRoutedNet		7070.934	6761.035	TopLayer	pad	NetIC6_52	TopLayer	pad	NetIC6_52	TopLayer
+UnRoutedNet		7149.403	6503.969	TopLayer	pad	NetIC6_61	TopLayer	pad	NetIC6_61	TopLayer
+UnRoutedNet		7139.56	6513.812	TopLayer	pad	NetIC6_62	TopLayer	pad	NetIC6_62	TopLayer
+UnRoutedNet		6442.387	8517.653	BottomLayer	pad	NetIC8_1	BottomLayer	pad	NetIC8_1	BottomLayer
+UnRoutedNet		6561.824	8520.853	BottomLayer	pad	NetIC8_1	BottomLayer	pad	NetIC8_1	BottomLayer
+UnRoutedNet		5551.095	7552.253	TopLayer	pad	NetJ19_9	MultiLayer	pad	NetJ19_9	TopLayer
+UnRoutedNet		8267.395	4939.04	TopLayer	pad	NetJ22A_1	BottomLayer	pad	NetJ22A_1	TopLayer
+UnRoutedNet		8177.493	3401.279	TopLayer	pad	NetJ22B_1	BottomLayer	pad	NetJ22B_1	TopLayer
+UnRoutedNet		4746.133	8115.184	TopLayer	pad	NetJ23A_1	BottomLayer	pad	NetJ23A_1	TopLayer
+UnRoutedNet		4677.047	7222.717	TopLayer	pad	NetJ23B_1	BottomLayer	pad	NetJ23B_1	TopLayer
+UnRoutedNet		4742.103	8361.735	TopLayer	pad	NetJ2A_1	BottomLayer	pad	NetJ2A_1	TopLayer
+UnRoutedNet		4724.919	7395.574	TopLayer	pad	NetJ2B_1	BottomLayer	pad	NetJ2B_1	TopLayer
+UnRoutedNet		8301.066	5424.538	TopLayer	pad	NetJ4A_1	TopLayer	pad	NetJ4A_1	TopLayer
+UnRoutedNet		8273.967	3727.762	TopLayer	pad	NetJ4B_1	TopLayer	pad	NetJ4B_1	TopLayer
+UnRoutedNet		8871.04	7386.819	TopLayer	pad	NetLD1_1	TopLayer	pad	NetLD1_1	MultiLayer
+UnRoutedNet		8869.819	7186.819	TopLayer	pad	NetLD1_3	TopLayer	pad	NetLD1_3	MultiLayer
+UnRoutedNet		8870.604	7739.658	TopLayer	pad	NetLD2_1	TopLayer	pad	NetLD2_1	MultiLayer
+UnRoutedNet		8868.604	7495.985	TopLayer	pad	NetLD2_3	TopLayer	pad	NetLD2_3	MultiLayer
+UnRoutedNet		8872.153	8041.082	TopLayer	pad	NetLD3_1	TopLayer	pad	NetLD3_1	MultiLayer
+UnRoutedNet		8873.153	7841.082	TopLayer	pad	NetLD3_3	TopLayer	pad	NetLD3_3	MultiLayer
+UnRoutedNet		8870.653	8368.213	TopLayer	pad	NetLD4_1	TopLayer	pad	NetLD4_1	MultiLayer
+UnRoutedNet		8871.153	8168.213	TopLayer	pad	NetLD4_3	TopLayer	pad	NetLD4_3	MultiLayer
+UnRoutedNet		6324.056	7964.404	BottomLayer	pad	NetOSC2_2	MultiLayer	pad	NetOSC2_2	BottomLayer
+UnRoutedNet		5042.323	6164.271	BottomLayer	pad	NetR168_2	BottomLayer	pad	NetR168_2	BottomLayer
+UnRoutedNet		5189.762	6218.454	BottomLayer	pad	NetR168_2	BottomLayer	pad	NetR168_2	BottomLayer
+UnRoutedNet		7825.299	8070.603	TopLayer	pad	NetR173_2	TopLayer	pad	NetR173_2	TopLayer
+UnRoutedNet		8097.172	8358.539	TopLayer	pad	NetR180_1	TopLayer	pad	NetR180_1	TopLayer
+UnRoutedNet		7136.877	6253.252	TopLayer	pad	OCXO_CURR_12	TopLayer	pad	OCXO_CURR_12	TopLayer
+UnRoutedNet		7296.934	6180.257	TopLayer	pad	OCXO_CURR_12	TopLayer	pad	OCXO_CURR_12	TopLayer
+UnRoutedNet		7250.243	6365.271	TopLayer	pad	OCXO_CURR_SENSE	TopLayer	pad	OCXO_CURR_SENSE	TopLayer
+UnRoutedNet		7364.709	7165.245	TopLayer	pad	OCXO_CURR_SENSE	TopLayer	pad	OCXO_CURR_SENSE	TopLayer
+UnRoutedNet		7586.889	7877.943	TopLayer	pad	OCXO_CURR_SENSE	TopLayer	pad	OCXO_CURR_SENSE	TopLayer
+UnRoutedNet		5709.001	5539.148	BottomLayer	pad	P11V_RF	BottomLayer	via	P11V_RF	MultiLayer
+UnRoutedNet		6225.145	3523.572	MultiLayer	via	P11V_RF	MultiLayer	via	P11V_RF	MultiLayer
+UnRoutedNet		6232.672	4223.29	MultiLayer	via	P11V_RF	MultiLayer	via	P11V_RF	MultiLayer
+UnRoutedNet		6233.247	4944.576	MultiLayer	via	P11V_RF	MultiLayer	via	P11V_RF	MultiLayer
+UnRoutedNet		5666.754	6584.137	BottomLayer	pad	P12V	MultiLayer	pad	P12V	BottomLayer
+UnRoutedNet		5723.025	6361.924	MultiLayer	pad	P12V	MultiLayer	via	P12V	MultiLayer
+UnRoutedNet		5851.587	6363.932	BottomLayer	via	P12V	MultiLayer	pad	P12V	BottomLayer
+UnRoutedNet		5864.139	6274.428	MultiLayer	via	P12V	MultiLayer	via	P12V	MultiLayer
+UnRoutedNet		6086.247	6354.009	MultiLayer	via	P12V	MultiLayer	via	P12V	MultiLayer
+UnRoutedNet		6203.794	6324.481	BottomLayer	via	P12V	MultiLayer	pad	P12V	BottomLayer
+UnRoutedNet		6326.284	6329.916	BottomLayer	track	P12V	BottomLayer	pad	P12V	BottomLayer
+UnRoutedNet		6333.174	6372.731	BottomLayer	pad	P12V	BottomLayer	pad	P12V	BottomLayer
+UnRoutedNet		6448.873	6369.828	BottomLayer	pad	P12V	BottomLayer	via	P12V	MultiLayer
+UnRoutedNet		4033.351	6779.595	BottomLayer	pad	P12VA	BottomLayer	pad	P12VA	BottomLayer
+UnRoutedNet		4117.043	6571.431	BottomLayer	pad	P12VA	BottomLayer	pad	P12VA	BottomLayer
+UnRoutedNet		4737.079	6451.251	BottomLayer	pad	P12VA	BottomLayer	pad	P12VA	BottomLayer
+UnRoutedNet		6451.263	7085.261	TopLayer	pad	P12VA	BottomLayer	pad	P12VA	TopLayer
+UnRoutedNet		7698.137	7801.427	TopLayer	pad	P12VA	TopLayer	pad	P12VA	TopLayer
+UnRoutedNet		7998.983	7874.875	TopLayer	pad	P12VA	TopLayer	pad	P12VA	BottomLayer
+UnRoutedNet		8294.806	8128.462	BottomLayer	pad	P12VA	BottomLayer	pad	P12VA	BottomLayer
+UnRoutedNet		8444.141	8409.643	BottomLayer	pad	P12VA	BottomLayer	pad	P12VA	BottomLayer
+UnRoutedNet		8534.275	8305.044	BottomLayer	pad	P12VA	BottomLayer	pad	P12VA	BottomLayer
+UnRoutedNet		8641.8	8382.427	BottomLayer	pad	P12VA	BottomLayer	pad	P12VA	BottomLayer
+UnRoutedNet		6831.499	6249.628	TopLayer	pad	P12V_DIV_12	TopLayer	pad	P12V_DIV_12	TopLayer
+UnRoutedNet		6949.788	6131.096	TopLayer	pad	P12V_DIV_12	TopLayer	pad	P12V_DIV_12	TopLayer
+UnRoutedNet		7542.294	4886.075	MultiLayer	via	P1V8A	MultiLayer	via	P1V8A	MultiLayer
+UnRoutedNet		7548.128	5516.587	MultiLayer	via	P1V8A	MultiLayer	via	P1V8A	MultiLayer
+UnRoutedNet		8046.166	4182.365	BottomLayer	track	P1V8A	BottomLayer	via	P1V8A	MultiLayer
+UnRoutedNet		8431.985	4037.063	BottomLayer	pad	P1V8A	BottomLayer	via	P1V8A	MultiLayer
+UnRoutedNet		8455.156	3941.947	MultiLayer	via	P1V8A	MultiLayer	via	P1V8A	MultiLayer
+UnRoutedNet		8541.294	3784.15	TopLayer	track	P1V8A	BottomLayer	pad	P1V8A	TopLayer
+UnRoutedNet		7447.808	5515.251	BottomLayer	pad	P1V8A_AD9910A	BottomLayer	pad	P1V8A_AD9910A	BottomLayer
+UnRoutedNet		7463.359	5360.16	BottomLayer	pad	P1V8A_AD9910A	BottomLayer	via	P1V8A_AD9910A	MultiLayer
+UnRoutedNet		7474.28	5204.85	MultiLayer	via	P1V8A_AD9910A	MultiLayer	via	P1V8A_AD9910A	MultiLayer
+UnRoutedNet		7534.409	5460.649	BottomLayer	pad	P1V8A_AD9910A	BottomLayer	pad	P1V8A_AD9910A	BottomLayer
+UnRoutedNet		7660.12	5515.638	MultiLayer	via	P1V8A_AD9910A	MultiLayer	via	P1V8A_AD9910A	MultiLayer
+UnRoutedNet		7669.687	5483.264	BottomLayer	via	P1V8D_AD9910A	MultiLayer	pad	P1V8D_AD9910A	BottomLayer
+UnRoutedNet		7882.128	4854.35	BottomLayer	pad	P1V8D_AD9910A	BottomLayer	pad	P1V8D_AD9910A	BottomLayer
+UnRoutedNet		7977.352	5515.672	MultiLayer	via	P1V8D_AD9910A	MultiLayer	via	P1V8D_AD9910A	MultiLayer
+UnRoutedNet		8072.439	4951.418	MultiLayer	via	P1V8D_AD9910A	MultiLayer	via	P1V8D_AD9910A	MultiLayer
+UnRoutedNet		8109.041	5415.77	MultiLayer	via	P1V8D_AD9910A	MultiLayer	via	P1V8D_AD9910A	MultiLayer
+UnRoutedNet		8193.137	5148.498	MultiLayer	via	P1V8D_AD9910A	MultiLayer	via	P1V8D_AD9910A	MultiLayer
+UnRoutedNet		8225.532	4907.103	BottomLayer	track	P1V8D_AD9910A	BottomLayer	pad	P1V8D_AD9910A	BottomLayer
+UnRoutedNet		7892.224	3602.655	BottomLayer	pad	P1V8D_AD9910B	BottomLayer	via	P1V8D_AD9910B	MultiLayer
+UnRoutedNet		7977.352	4232.266	MultiLayer	via	P1V8D_AD9910B	MultiLayer	via	P1V8D_AD9910B	MultiLayer
+UnRoutedNet		8072.439	3668.012	MultiLayer	via	P1V8D_AD9910B	MultiLayer	via	P1V8D_AD9910B	MultiLayer
+UnRoutedNet		8109.041	4132.365	MultiLayer	via	P1V8D_AD9910B	MultiLayer	via	P1V8D_AD9910B	MultiLayer
+UnRoutedNet		8193.137	3865.093	MultiLayer	via	P1V8D_AD9910B	MultiLayer	via	P1V8D_AD9910B	MultiLayer
+UnRoutedNet		8225.532	3623.697	BottomLayer	track	P1V8D_AD9910B	BottomLayer	pad	P1V8D_AD9910B	BottomLayer
+UnRoutedNet		7973.065	4890.676	TopLayer	pad	P1V8_EN	TopLayer	via	P1V8_EN	MultiLayer
+UnRoutedNet		7233.208	6315.893	TopLayer	pad	P1V8_PG	TopLayer	pad	P1V8_PG	TopLayer
+UnRoutedNet		7973.202	4989.494	TopLayer	pad	P1V8_PG	TopLayer	via	P1V8_PG	MultiLayer
+UnRoutedNet		8507.9	3699.682	BottomLayer	pad	P1V8_PG	BottomLayer	track	P1V8_PG	BottomLayer
+UnRoutedNet		3730.191	6392.642	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		3957.691	6431.642	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		4258.681	6396.486	BottomLayer	via	P3V3	MultiLayer	pad	P3V3	BottomLayer
+UnRoutedNet		4506.997	6348.802	BottomLayer	pad	P3V3	BottomLayer	pad	P3V3	BottomLayer
+UnRoutedNet		4540.414	6343.048	BottomLayer	pad	P3V3	BottomLayer	pad	P3V3	BottomLayer
+UnRoutedNet		4600.21	6346.65	BottomLayer	pad	P3V3	BottomLayer	pad	P3V3	BottomLayer
+UnRoutedNet		4686.743	6347.196	BottomLayer	pad	P3V3	BottomLayer	track	P3V3	BottomLayer
+UnRoutedNet		4732.008	7189.519	BottomLayer	pad	P3V3	BottomLayer	pad	P3V3	BottomLayer
+UnRoutedNet		4733.78	7675.946	BottomLayer	pad	P3V3	BottomLayer	pad	P3V3	BottomLayer
+UnRoutedNet		4749.192	8155.68	BottomLayer	pad	P3V3	BottomLayer	pad	P3V3	BottomLayer
+UnRoutedNet		4771.048	6746.43	BottomLayer	pad	P3V3	BottomLayer	via	P3V3	MultiLayer
+UnRoutedNet		4931.754	3347.855	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		5228.422	3382.966	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		5883.356	3361.408	TopLayer	track	P3V3	TopLayer	via	P3V3	MultiLayer
+UnRoutedNet		5929.929	6376.105	TopLayer	via	P3V3	MultiLayer	pad	P3V3	TopLayer
+UnRoutedNet		6383.675	4025.368	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		6385.114	3322.919	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		7014.972	4901.557	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		7435.077	5962.856	TopLayer	pad	P3V3	TopLayer	via	P3V3	MultiLayer
+UnRoutedNet		7669.351	3786.946	TopLayer	pad	P3V3	TopLayer	pad	P3V3	TopLayer
+UnRoutedNet		7723.081	5304.123	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		7752.93	4785.422	TopLayer	pad	P3V3	TopLayer	via	P3V3	MultiLayer
+UnRoutedNet		7765.18	4489.929	TopLayer	pad	P3V3	TopLayer	via	P3V3	MultiLayer
+UnRoutedNet		7794.453	3753.452	TopLayer	pad	P3V3	TopLayer	pad	P3V3	TopLayer
+UnRoutedNet		7800.723	5100.167	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		7822.952	3571.102	TopLayer	pad	P3V3	BottomLayer	pad	P3V3	TopLayer
+UnRoutedNet		7825.282	4232.266	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		7825.282	5515.672	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		7872.457	4774.507	BottomLayer	track	P3V3	BottomLayer	track	P3V3	BottomLayer
+UnRoutedNet		7897.375	3594.395	TopLayer	pad	P3V3	TopLayer	pad	P3V3	TopLayer
+UnRoutedNet		7919.556	3676.452	TopLayer	pad	P3V3	TopLayer	pad	P3V3	TopLayer
+UnRoutedNet		7921.351	4958.96	TopLayer	pad	P3V3	TopLayer	pad	P3V3	TopLayer
+UnRoutedNet		7934.084	4232.266	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		7934.084	5515.672	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		7939.107	3778.907	TopLayer	pad	P3V3	TopLayer	pad	P3V3	TopLayer
+UnRoutedNet		7947.188	3549.554	TopLayer	pad	P3V3	TopLayer	via	P3V3	MultiLayer
+UnRoutedNet		7948.085	4832.96	TopLayer	pad	P3V3	TopLayer	via	P3V3	MultiLayer
+UnRoutedNet		8032.994	3432.903	TopLayer	track	P3V3	BottomLayer	pad	P3V3	TopLayer
+UnRoutedNet		8056.167	4739.383	BottomLayer	via	P3V3	MultiLayer	pad	P3V3	BottomLayer
+UnRoutedNet		8073.581	5063.868	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		8082.114	3624.429	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		8101.504	4126.679	BottomLayer	pad	P3V3	BottomLayer	via	P3V3	MultiLayer
+UnRoutedNet		8193.137	3904.374	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet		8193.137	5187.779	MultiLayer	via	P3V3	MultiLayer	via	P3V3	MultiLayer
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	3779.526	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	4251.967	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	5196.849	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.152 sq. mils	3351.965	5669.29	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	3622.046	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	3937.007	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4094.487	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4409.448	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4566.928	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.158 sq. mils	3351.965	4724.408	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	4881.889	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5039.369	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5354.33	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5511.81	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 272.154 sq. mils	3351.965	5826.771	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet		4182.983	4919.752	BottomLayer	track	P3V3A	BottomLayer	track	P3V3A	BottomLayer
+UnRoutedNet		4220.69	7552.118	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4237.874	8518.279	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4442.477	4019.435	TopLayer	track	P3V3A	TopLayer	via	P3V3A	MultiLayer
+UnRoutedNet		4480.964	8027.411	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4483.287	6988.397	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4506.997	6407.857	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4514.573	7567.909	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4531.757	8534.07	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4540.535	6406.59	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4595.041	7585.583	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4600.413	6408.818	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4612.225	8551.744	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4697.119	6415.064	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4731.702	6261.107	TopLayer	pad	P3V3A	BottomLayer	pad	P3V3A	TopLayer
+UnRoutedNet		4736.769	6078.976	TopLayer	via	P3V3A	MultiLayer	pad	P3V3A	TopLayer
+UnRoutedNet		4767.716	6424.17	BottomLayer	pad	P3V3A	BottomLayer	pad	P3V3A	BottomLayer
+UnRoutedNet		4953.601	3226.105	MultiLayer	via	P3V3A	MultiLayer	via	P3V3A	MultiLayer
+UnRoutedNet		5713.191	3214.642	MultiLayer	via	P3V3A	MultiLayer	via	P3V3A	MultiLayer
+UnRoutedNet		6001.87	3384.659	TopLayer	pad	P3V3A	TopLayer	pad	P3V3A	TopLayer
+UnRoutedNet	Dead copper detected. Copper area is : 10828244.846 sq. mils	6535.454	5954.712	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 227.432 sq. mils	7780.995	3812.705	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 227.432 sq. mils	7780.995	5096.111	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 1022.544 sq. mils	7827.92	3665.5	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 216289.194 sq. mils	8043.556	3835.097	InternalPlane3	split_plane	P3V3A	InternalPlane3			
+UnRoutedNet		6874.568	6456.086	TopLayer	pad	P3V3_DIV_12	TopLayer	pad	P3V3_DIV_12	TopLayer
+UnRoutedNet		7031.805	6383.492	TopLayer	pad	P3V3_DIV_12	TopLayer	pad	P3V3_DIV_12	TopLayer
+UnRoutedNet		7625.347	7251.303	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		7760.4	7045.037	MultiLayer	via	P3V3_ECL_PLL	MultiLayer	via	P3V3_ECL_PLL	MultiLayer
+UnRoutedNet		7790.64	7302.401	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer	via	P3V3_ECL_PLL	MultiLayer
+UnRoutedNet		7809.353	7185.577	MultiLayer	via	P3V3_ECL_PLL	MultiLayer	via	P3V3_ECL_PLL	MultiLayer
+UnRoutedNet		7857.622	6984.544	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		7896.33	6985.206	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer	track	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		7935.7	6985.206	BottomLayer	track	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		7961.833	7341.841	BottomLayer	via	P3V3_ECL_PLL	MultiLayer	track	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		7975.732	6984.544	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		8026.856	7042.476	MultiLayer	via	P3V3_ECL_PLL	MultiLayer	via	P3V3_ECL_PLL	MultiLayer
+UnRoutedNet		8054.472	6991.792	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer	track	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		8100.271	7018.431	BottomLayer	via	P3V3_ECL_PLL	MultiLayer	pad	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		8117.685	7329.441	BottomLayer	via	P3V3_ECL_PLL	MultiLayer	pad	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		8215.091	7278.022	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		8239.385	7412.618	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer	via	P3V3_ECL_PLL	MultiLayer
+UnRoutedNet		8294.704	7265.566	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		8323.48	6030.104	MultiLayer	via	P3V3_ECL_PLL	MultiLayer	via	P3V3_ECL_PLL	MultiLayer
+UnRoutedNet		8376.052	7277.185	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		8404.982	7282.436	TopLayer	pad	P3V3_ECL_PLL	BottomLayer	pad	P3V3_ECL_PLL	TopLayer
+UnRoutedNet		8472.044	4927.164	BottomLayer	track	P3V3_ECL_PLL	BottomLayer	track	P3V3_ECL_PLL	BottomLayer
+UnRoutedNet		8472.044	4927.164	BottomLayer	pad	P3V3_ECL_PLL_2	BottomLayer	pad	P3V3_ECL_PLL_2	BottomLayer
+UnRoutedNet		8540.179	5079.342	BottomLayer	pad	P3V3_ECL_PLL_2	BottomLayer	pad	P3V3_ECL_PLL_2	BottomLayer
+UnRoutedNet		8556.129	4855.655	BottomLayer	pad	P3V3_ECL_PLL_2	BottomLayer	pad	P3V3_ECL_PLL_2	BottomLayer
+UnRoutedNet		4388.886	6378.33	BottomLayer	pad	P3V3_EN	BottomLayer	pad	P3V3_EN	BottomLayer
+UnRoutedNet		5939.637	6234.391	TopLayer	pad	P3V3_EN	BottomLayer	pad	P3V3_EN	TopLayer
+UnRoutedNet		4099.914	7510.422	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4108.513	7394.556	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4117.098	8476.583	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4120.214	7198.646	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4125.697	8360.717	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4137.398	8164.807	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4158.203	7091.363	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4158.203	7305.93	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4175.387	8057.524	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4175.387	8272.091	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4249.242	7052.256	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4249.242	7346.547	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4266.426	8018.417	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4271.924	8307.498	BottomLayer	pad	P3V3_LVPECL	BottomLayer	arc	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4317.685	7408.172	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4319.648	6990.854	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4327.258	7682.706	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4335	8387.025	BottomLayer	pad	P3V3_LVPECL	BottomLayer	via	P3V3_LVPECL	MultiLayer
+UnRoutedNet		4336.832	7957.015	BottomLayer	pad	P3V3_LVPECL	BottomLayer	pad	P3V3_LVPECL	BottomLayer
+UnRoutedNet		4447.941	6378.33	BottomLayer	pad	P3V3_PG	BottomLayer	pad	P3V3_PG	BottomLayer
+UnRoutedNet		4483.009	6492.306	BottomLayer	pad	P3V3_PG	BottomLayer	pad	P3V3_PG	BottomLayer
+UnRoutedNet		5861.574	6473.99	TopLayer	pad	P3V3_PG	BottomLayer	pad	P3V3_PG	TopLayer
+UnRoutedNet		7734.545	7327.244	BottomLayer	pad	P3V3_PLL	BottomLayer	via	P3V3_PLL	MultiLayer
+UnRoutedNet		8060.22	7098.423	BottomLayer	via	P3V3_PLL	MultiLayer	pad	P3V3_PLL	BottomLayer
+UnRoutedNet		8479.863	6195.005	BottomLayer	pad	P3V3_PLL	BottomLayer	pad	P3V3_PLL	BottomLayer
+UnRoutedNet		8528.674	7604.897	BottomLayer	track	P3V3_PLL	BottomLayer	track	P3V3_PLL	BottomLayer
+UnRoutedNet		8590.598	5339.802	BottomLayer	pad	P3V3_PLL	BottomLayer	pad	P3V3_PLL	BottomLayer
+UnRoutedNet		8050.062	7103.777	TopLayer	pad	P3V3_PLL_EN	TopLayer	pad	P3V3_PLL_EN	BottomLayer
+UnRoutedNet		7922.172	7112.764	TopLayer	pad	P3V3_PLL_PG	TopLayer	track	P3V3_PLL_PG	BottomLayer
+UnRoutedNet		7743.468	6962.113	BottomLayer	pad	P3V3_VP_PLL	BottomLayer	pad	P3V3_VP_PLL	BottomLayer
+UnRoutedNet		7754.128	6862.892	MultiLayer	via	P3V3_VP_PLL	MultiLayer	via	P3V3_VP_PLL	MultiLayer
+UnRoutedNet		7805.949	6773.118	MultiLayer	via	P3V3_VP_PLL	MultiLayer	via	P3V3_VP_PLL	MultiLayer
+UnRoutedNet		7896.992	6787.693	BottomLayer	pad	P3V3_VP_PLL	BottomLayer	pad	P3V3_VP_PLL	BottomLayer
+UnRoutedNet		7936.362	6779.068	BottomLayer	pad	P3V3_VP_PLL	BottomLayer	track	P3V3_VP_PLL	BottomLayer
+UnRoutedNet		8016.356	6739.976	BottomLayer	via	P3V3_VP_PLL	MultiLayer	track	P3V3_VP_PLL	BottomLayer
+UnRoutedNet		8081.856	6738.976	MultiLayer	via	P3V3_VP_PLL	MultiLayer	via	P3V3_VP_PLL	MultiLayer
+UnRoutedNet		8152.898	6905.803	BottomLayer	pad	P3V3_VP_PLL	BottomLayer	pad	P3V3_VP_PLL	BottomLayer
+UnRoutedNet		8153.47	6926.061	BottomLayer	pad	P3V3_VP_PLL	BottomLayer	track	P3V3_VP_PLL	BottomLayer
+UnRoutedNet		8178.856	6814.476	MultiLayer	via	P3V3_VP_PLL	MultiLayer	via	P3V3_VP_PLL	MultiLayer
+UnRoutedNet		8288.246	6779.018	MultiLayer	via	P3V3_VP_PLL	MultiLayer	via	P3V3_VP_PLL	MultiLayer
+UnRoutedNet		8391.627	6848.755	BottomLayer	pad	P3V3_VP_PLL	BottomLayer	via	P3V3_VP_PLL	MultiLayer
+UnRoutedNet		4158.203	7189.787	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4175.387	8155.948	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4191.663	7199.401	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4200.029	7101.468	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4200.029	7297.335	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4208.847	8165.562	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4215.324	7409.157	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4217.213	8067.629	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4217.962	6991.988	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4222.711	8258.285	BottomLayer	pad	P3V3_VS	BottomLayer	arc	P3V3_VS	BottomLayer
+UnRoutedNet		4235.146	7958.149	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4236.575	8388.009	BottomLayer	pad	P3V3_VS	BottomLayer	via	P3V3_VS	MultiLayer
+UnRoutedNet		4297.962	7374.598	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4315.315	8375	MultiLayer	via	P3V3_VS	MultiLayer	via	P3V3_VS	MultiLayer
+UnRoutedNet		4406.23	7374.598	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4423.583	8375	MultiLayer	via	P3V3_VS	MultiLayer	via	P3V3_VS	MultiLayer
+UnRoutedNet		4437.764	7407.188	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4442.844	6989.87	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4445.6	7024.205	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4445.6	7374.598	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4453.11	8362.309	BottomLayer	via	P3V3_VS	MultiLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4453.11	8386.04	BottomLayer	via	P3V3_VS	MultiLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4460.028	7956.031	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4462.784	7990.366	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4496.067	6903.921	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4504.163	7071.941	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4504.163	7366.232	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4513.251	7870.082	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4521.347	8038.102	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4521.347	8332.393	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4542.057	7140.346	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4542.057	7219.087	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4542.057	7317.512	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4553.554	7639.623	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4554.829	7410.701	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4559.241	8106.507	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4559.241	8185.248	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4559.241	8283.673	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4570.615	7288.173	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4571.615	7148.346	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4572.013	8376.862	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4587.799	8254.334	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4588.799	8114.507	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4611.305	7453.693	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4628.489	8419.854	BottomLayer	pad	P3V3_VS	BottomLayer	pad	P3V3_VS	BottomLayer
+UnRoutedNet		4270.449	6379.819	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		4299.698	6413.064	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		4349.516	6348.802	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		4349.516	6378.33	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		4349.516	6407.857	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		4384.457	6314.846	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		4384.457	6441.814	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		4536.774	6272.263	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		4641.435	6380.649	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		5787.69	6618.225	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		6997.097	6532.744	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		7194.19	6245.737	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		7275.908	6127.461	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		7280.66	6331.011	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		8014.519	7023.761	BottomLayer	pad	P3V6	BottomLayer	via	P3V6	MultiLayer
+UnRoutedNet		8322.979	8055.025	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		8381.099	3774.569	BottomLayer	pad	P3V6	BottomLayer	via	P3V6	MultiLayer
+UnRoutedNet		8406.097	3577.586	MultiLayer	via	P3V6	MultiLayer	via	P3V6	MultiLayer
+UnRoutedNet		8497.781	3480.664	MultiLayer	via	P3V6	MultiLayer	via	P3V6	MultiLayer
+UnRoutedNet		8523.123	8026.549	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		8529.33	8075.792	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		8557.08	7991.608	BottomLayer	pad	P3V6	BottomLayer	pad	P3V6	BottomLayer
+UnRoutedNet		8572.613	8155.397	TopLayer	pad	P3V6	BottomLayer	pad	P3V6	TopLayer
+UnRoutedNet		8603.108	3587.91	MultiLayer	via	P3V6	MultiLayer	via	P3V6	MultiLayer
+UnRoutedNet		8623.519	7830.683	BottomLayer	pad	P3V6	BottomLayer	via	P3V6	MultiLayer
+UnRoutedNet		8641.75	3784.477	BottomLayer	pad	P3V6	BottomLayer	via	P3V6	MultiLayer
+UnRoutedNet		8651.829	5715.016	MultiLayer	via	P3V6	MultiLayer	via	P3V6	MultiLayer
+UnRoutedNet		6840.071	6525.838	TopLayer	pad	P3V6_EN	BottomLayer	pad	P3V6_EN	TopLayer
+UnRoutedNet		6555.568	6252.392	TopLayer	via	P3V6_PG	MultiLayer	pad	P3V6_PG	TopLayer
+UnRoutedNet		6659.411	8339.608	BottomLayer	via	P5V0	MultiLayer	pad	P5V0	BottomLayer
+UnRoutedNet		6973.954	7344.805	MultiLayer	via	P5V0	MultiLayer	via	P5V0	MultiLayer
+UnRoutedNet		6992.383	8435.192	BottomLayer	pad	P5V0	BottomLayer	pad	P5V0	BottomLayer
+UnRoutedNet		7084.111	8456.987	BottomLayer	pad	P5V0	BottomLayer	pad	P5V0	BottomLayer
+UnRoutedNet		7684.554	6416.94	BottomLayer	via	P5V0	MultiLayer	track	P5V0	BottomLayer
+UnRoutedNet		8049.1	6467.645	MultiLayer	via	P5V0	MultiLayer	via	P5V0	MultiLayer
+UnRoutedNet		8285.508	6571.871	MultiLayer	via	P5V0	MultiLayer	via	P5V0	MultiLayer
+UnRoutedNet		8324.887	7102.235	TopLayer	via	P5V0	MultiLayer	pad	P5V0	TopLayer
+UnRoutedNet		8409.057	7592.663	TopLayer	pad	P5V0	TopLayer	via	P5V0	MultiLayer
+UnRoutedNet		8460.138	7676.166	BottomLayer	track	P5V0	BottomLayer	via	P5V0	MultiLayer
+UnRoutedNet		7707.525	6586.895	MultiLayer	via	P5V0_CP	MultiLayer	via	P5V0_CP	MultiLayer
+UnRoutedNet		7811.856	6657.249	BottomLayer	pad	P5V0_CP	BottomLayer	via	P5V0_CP	MultiLayer
+UnRoutedNet		7971.322	7113.619	TopLayer	pad	P5V0_EN	TopLayer	pad	P5V0_EN	BottomLayer
+UnRoutedNet		7768.626	7161.985	TopLayer	pad	P5V0_PG	TopLayer	via	P5V0_PG	MultiLayer
+UnRoutedNet		8342.516	7834.126	MultiLayer	via	P6V	MultiLayer	via	P6V	MultiLayer
+UnRoutedNet		8375.727	8255.892	BottomLayer	pad	P6V	BottomLayer	pad	P6V	BottomLayer
+UnRoutedNet		8406.853	8141.121	BottomLayer	pad	P6V	BottomLayer	track	P6V	BottomLayer
+UnRoutedNet		8430.112	7991.608	BottomLayer	pad	P6V	BottomLayer	pad	P6V	BottomLayer
+UnRoutedNet		8447.836	8057.558	BottomLayer	track	P6V	BottomLayer	pad	P6V	BottomLayer
+UnRoutedNet		8464.068	8026.549	BottomLayer	pad	P6V	BottomLayer	pad	P6V	BottomLayer
+UnRoutedNet		6772.659	5560.428	TopLayer	pad	P9V0_LO_DIV_12	TopLayer	via	P9V0_LO_DIV_12	MultiLayer
+UnRoutedNet		6920.11	5494.985	TopLayer	via	P9V0_LO_EN	MultiLayer	pad	P9V0_LO_EN	TopLayer
+UnRoutedNet		6770.691	5015.152	TopLayer	pad	P9V0_REF_DIV_12	TopLayer	via	P9V0_REF_DIV_12	MultiLayer
+UnRoutedNet		6921.471	4819.655	TopLayer	via	P9V0_REF_EN	MultiLayer	pad	P9V0_REF_EN	TopLayer
+UnRoutedNet	Dead copper detected. Copper area is : 160.337 sq. mils	4690.498	4946.489	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 177.888 sq. mils	4690.833	5543.16	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 260.056 sq. mils	4914.871	5186.22	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 260.056 sq. mils	4914.871	5630.708	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 471.192 sq. mils	4915.051	5233.053	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 441.822 sq. mils	4915.051	5481.86	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 471.192 sq. mils	4915.051	5677.542	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 443.189 sq. mils	4915.051	5927.542	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	5283.233	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	5333.233	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	5383.233	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	5433.233	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	5727.721	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	5777.721	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	5827.721	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	5877.721	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 471.192 sq. mils	4915.525	4835.373	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 443.189 sq. mils	4915.525	5085.373	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.705	4885.552	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.705	4935.552	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 449.587 sq. mils	4915.705	4983.02	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.705	5035.552	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 471.192 sq. mils	6455.837	5138.544	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 443.189 sq. mils	6455.837	5388.544	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	6456.017	5188.724	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	6456.017	5238.724	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	6456.017	5288.724	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	6456.017	5338.724	InternalPlane3	split_plane	P9V_RFA	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 107.139 sq. mils	4686.242	3754.571	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 168.668 sq. mils	4690.66	3705.358	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 260.056 sq. mils	4914.871	3902.362	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 471.192 sq. mils	4915.051	3949.195	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 443.189 sq. mils	4915.051	4199.195	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	3999.374	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	4049.374	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	4099.374	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.231	4149.374	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 260.056 sq. mils	4915.265	3453.543	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 260.056 sq. mils	4915.265	4343.701	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 471.192 sq. mils	4915.445	3500.376	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 443.189 sq. mils	4915.445	3750.376	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 471.192 sq. mils	4915.445	4390.534	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 443.189 sq. mils	4915.445	4640.534	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.624	3550.556	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.624	3600.556	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.624	3650.556	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.624	3700.556	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.625	4440.713	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 417.929 sq. mils	4915.625	4485.601	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.625	4540.713	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	4915.625	4590.713	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 471.192 sq. mils	6452.286	3774.895	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 443.189 sq. mils	6452.286	4024.895	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	6452.466	3825.074	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	6452.466	3875.074	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	6452.466	3925.074	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet	Dead copper detected. Copper area is : 456.938 sq. mils	6452.466	3975.074	InternalPlane3	split_plane	P9V_RFB	InternalPlane3			
+UnRoutedNet		6563.724	6799.904	BottomLayer	pad	PLL_CONTROL.SCLK_1	BottomLayer	via	PLL_CONTROL.SCLK_1	MultiLayer
+UnRoutedNet		6572.224	6841.746	BottomLayer	pad	PLL_CONTROL.SDI_1	BottomLayer	via	PLL_CONTROL.SDI_1	MultiLayer
+UnRoutedNet		6703.452	6868.932	TopLayer	pad	PLL_CONTROL.SDO_1	BottomLayer	arc	PLL_CONTROL.SDO_1	TopLayer
+UnRoutedNet		8335.457	6712.152	TopLayer	pad	PLL_CONTROL.SDO_1	TopLayer	arc	PLL_CONTROL.SDO_1	TopLayer
+UnRoutedNet		6563.224	6843.931	BottomLayer	pad	PLL_CONTROL.SYNC_1	BottomLayer	via	PLL_CONTROL.SYNC_1	MultiLayer
+UnRoutedNet		7081.06	7345.305	TopLayer	pad	POCXO_DIV_12	TopLayer	pad	POCXO_DIV_12	TopLayer
+UnRoutedNet		7441.702	8189.431	TopLayer	pad	POCXO_DIV_12	TopLayer	pad	POCXO_DIV_12	TopLayer
+UnRoutedNet		6646.989	5764.882	BottomLayer	pad	PROFILE0B	BottomLayer	pad	PROFILE0B	BottomLayer
+UnRoutedNet		6656.832	5755.04	BottomLayer	pad	PROFILE1B	BottomLayer	pad	PROFILE1B	BottomLayer
+UnRoutedNet		6666.674	5745.197	BottomLayer	pad	PROFILE2B	BottomLayer	pad	PROFILE2B	BottomLayer
+UnRoutedNet		6630.661	8307.444	TopLayer	via	PVADJ_OCXO	MultiLayer	pad	PVADJ_OCXO	TopLayer
+UnRoutedNet		7590.618	8032.887	TopLayer	pad	PVADJ_OCXO	TopLayer	pad	PVADJ_OCXO	BottomLayer
+UnRoutedNet		7639.496	7857.871	BottomLayer	pad	PVADJ_OCXO	BottomLayer	pad	PVADJ_OCXO	BottomLayer
+UnRoutedNet		7701.374	7931.741	BottomLayer	pad	PVADJ_OCXO	BottomLayer	pad	PVADJ_OCXO	BottomLayer
+UnRoutedNet		7410.095	7141.517	TopLayer	pad	PVADJ_OCXO_EN	TopLayer	pad	PVADJ_OCXO_EN	BottomLayer
+UnRoutedNet		4904.586	3991.444	MultiLayer	via	PWR_DISTRA	MultiLayer	via	PWR_DISTRA	MultiLayer
+UnRoutedNet		5758.845	3471.538	MidLayer1	via	PWR_PAA	MultiLayer	track	PWR_PAA	MidLayer1
+UnRoutedNet		5720.522	3485.904	MidLayer1	via	PWR_PAB	MultiLayer	track	PWR_PAB	MidLayer1
+UnRoutedNet		6339.73	4353.356	BottomLayer	track	PWR_PAB	BottomLayer	track	PWR_PAB	BottomLayer
+UnRoutedNet		5063.544	5333.122	TopLayer	pad	REF_CONTROL.SER_1	TopLayer	pad	REF_CONTROL.SER_1	BottomLayer
+UnRoutedNet		5080.891	5302.18	BottomLayer	pad	REF_CONTROL.SHIFTCLK_1	BottomLayer	via	REF_CONTROL.SHIFTCLK_1	MultiLayer
+UnRoutedNet		5086.473	3271.642	TopLayer	pad	REF_CONTROL.SHIFTCLK_1	TopLayer	via	REF_CONTROL.SHIFTCLK_1	MultiLayer
+UnRoutedNet		5329.324	5316.577	BottomLayer	pad	REF_CONTROL.UPDATECLK_1	BottomLayer	via	REF_CONTROL.UPDATECLK_1	MultiLayer
+UnRoutedNet		6449.562	6023.712	BottomLayer	pad	REF_DDS_CONTROL.RESET_1	BottomLayer	via	REF_DDS_CONTROL.RESET_1	MultiLayer
+UnRoutedNet		6535.68	5799.624	TopLayer	pad	REF_DDS_CONTROL.SCLK_1_N	BottomLayer	pad	REF_DDS_CONTROL.SCLK_1_N	TopLayer
+UnRoutedNet		7795.304	3762.339	TopLayer	pad	REF_DDS_CONTROL.SCLK_1_N	TopLayer	pad	REF_DDS_CONTROL.SCLK_1_N	TopLayer
+UnRoutedNet		6535.68	5776.986	TopLayer	pad	REF_DDS_CONTROL.SCLK_1_P	BottomLayer	pad	REF_DDS_CONTROL.SCLK_1_P	TopLayer
+UnRoutedNet		7795.304	3728.481	TopLayer	pad	REF_DDS_CONTROL.SCLK_1_P	TopLayer	pad	REF_DDS_CONTROL.SCLK_1_P	TopLayer
+UnRoutedNet		6539.286	5712.781	TopLayer	pad	REF_DDS_CONTROL.SDI_1_N	BottomLayer	pad	REF_DDS_CONTROL.SDI_1_N	TopLayer
+UnRoutedNet		7973.052	3513.396	TopLayer	pad	REF_DDS_CONTROL.SDI_1_N	TopLayer	pad	REF_DDS_CONTROL.SDI_1_N	TopLayer
+UnRoutedNet		6539.286	5690.144	TopLayer	pad	REF_DDS_CONTROL.SDI_1_P	BottomLayer	pad	REF_DDS_CONTROL.SDI_1_P	TopLayer
+UnRoutedNet		7954.548	3500.601	TopLayer	pad	REF_DDS_CONTROL.SDI_1_P	TopLayer	pad	REF_DDS_CONTROL.SDI_1_P	TopLayer
+UnRoutedNet		6536.235	5643.351	TopLayer	pad	REF_DDS_CONTROL.SDO_1	BottomLayer	pad	REF_DDS_CONTROL.SDO_1	TopLayer
+UnRoutedNet		7800.611	3298.354	TopLayer	pad	REF_DDS_CONTROL.SDO_1	TopLayer	pad	REF_DDS_CONTROL.SDO_1	TopLayer
+UnRoutedNet		6575.88	5589.006	TopLayer	pad	REF_DDS_CONTROL.SYNC_CLK_1_N	BottomLayer	pad	REF_DDS_CONTROL.SYNC_CLK_1_N	TopLayer
+UnRoutedNet		6627.061	5579.163	TopLayer	pad	REF_DDS_CONTROL.SYNC_CLK_1_P	BottomLayer	pad	REF_DDS_CONTROL.SYNC_CLK_1_P	TopLayer
+UnRoutedNet		6519.109	5962.809	TopLayer	pad	REF_DDS_CONTROL.SYNC_ERROR_1	BottomLayer	pad	REF_DDS_CONTROL.SYNC_ERROR_1	TopLayer
+UnRoutedNet		6399.755	5999.278	BottomLayer	pad	REF_DDS_CONTROL.SYNC_IN_1_N	BottomLayer	via	REF_DDS_CONTROL.SYNC_IN_1_N	MultiLayer
+UnRoutedNet		6385.484	5989.435	BottomLayer	pad	REF_DDS_CONTROL.SYNC_IN_1_P	BottomLayer	via	REF_DDS_CONTROL.SYNC_IN_1_P	MultiLayer
+UnRoutedNet		7556.302	5298.837	TopLayer	pad	REF_DDS_PD_1	TopLayer	via	REF_DDS_PD_1	MultiLayer
+UnRoutedNet		5565.43	3523.195	TopLayer	pad	REF_DISTR_1	TopLayer	arc	REF_DISTR_1	TopLayer
+UnRoutedNet		4716.746	5495.611	BottomLayer	arc	RF_FAN3_4A	BottomLayer	track	RF_FAN3_4A	BottomLayer
+UnRoutedNet		5801.381	5353.708	BottomLayer	pad	RF_IND	BottomLayer	pad	RF_IND	BottomLayer
+UnRoutedNet		5797.886	4511.664	BottomLayer	pad	RF_INH	BottomLayer	pad	RF_INH	BottomLayer
+UnRoutedNet		6036.396	4959.19	BottomLayer	track	RF_PROBEA	BottomLayer	arc	RF_PROBEA	BottomLayer
+UnRoutedNet		4812.181	5282.353	BottomLayer	track	RF_SW_12A	BottomLayer	pad	RF_SW_12A	BottomLayer
+UnRoutedNet		4812.181	5282.353	BottomLayer	pad	RF_SW_4A	BottomLayer	track	RF_SW_4A	BottomLayer
+UnRoutedNet		4812.181	5332.353	BottomLayer	pad	RF_SW_5A	BottomLayer	track	RF_SW_5A	BottomLayer
+UnRoutedNet		4812.181	5432.353	BottomLayer	pad	RF_SW_6A	BottomLayer	track	RF_SW_6A	BottomLayer
+UnRoutedNet		4722.131	5482.353	BottomLayer	track	RF_SW_7A	BottomLayer	arc	RF_SW_7A	BottomLayer
+UnRoutedNet		3845.492	6376.573	TopLayer	pad	R\E\S\E\T\_1	TopLayer	pad	R\E\S\E\T\_1	TopLayer
+UnRoutedNet		4062.886	6390.537	TopLayer	via	R\E\S\E\T\_1	MultiLayer	pad	R\E\S\E\T\_1	TopLayer
+UnRoutedNet		4350.596	4807.458	TopLayer	pad	R\E\S\E\T\_1	TopLayer	via	R\E\S\E\T\_1	MultiLayer
+UnRoutedNet		5570.511	6556.97	TopLayer	pad	R\E\S\E\T\_1	TopLayer	pad	R\E\S\E\T\_1	TopLayer
+UnRoutedNet		7188.773	6523.654	TopLayer	pad	R\E\S\E\T\_1	TopLayer	pad	R\E\S\E\T\_1	TopLayer
+UnRoutedNet		7958.265	7592.226	TopLayer	pad	R\E\S\E\T\_1	TopLayer	pad	R\E\S\E\T\_1	TopLayer
+UnRoutedNet		7857.998	4727.083	TopLayer	pad	SYNC_CLKA	TopLayer	via	SYNC_CLKA	MultiLayer
+UnRoutedNet		8140.032	3405.826	TopLayer	via	SYNC_CLKB	MultiLayer	pad	SYNC_CLKB	TopLayer
+UnRoutedNet		5579.225	4664.646	TopLayer	pad	TEMP1_SCL	TopLayer	pad	TEMP1_SCL	TopLayer
+UnRoutedNet		6641.283	4003.038	TopLayer	pad	TEMP1_SCL	TopLayer	pad	TEMP1_SCL	TopLayer
+UnRoutedNet		6742.029	8033.723	TopLayer	pad	TEMP1_SCL	BottomLayer	pad	TEMP1_SCL	TopLayer
+UnRoutedNet		6901.89	7118.747	TopLayer	pad	TEMP1_SCL	BottomLayer	pad	TEMP1_SCL	TopLayer
+UnRoutedNet		7241.444	6520.016	TopLayer	pad	TEMP1_SCL	TopLayer	pad	TEMP1_SCL	TopLayer
+UnRoutedNet		7595.614	6680.897	TopLayer	pad	TEMP1_SCL	TopLayer	pad	TEMP1_SCL	TopLayer
+UnRoutedNet		7680.694	8412.064	TopLayer	pad	TEMP1_SCL	TopLayer	pad	TEMP1_SCL	TopLayer
+UnRoutedNet		7757.362	4561.108	TopLayer	pad	TEMP1_SCL	TopLayer	pad	TEMP1_SCL	TopLayer
+UnRoutedNet		7856.133	6002.412	TopLayer	pad	TEMP1_SCL	TopLayer	pad	TEMP1_SCL	TopLayer
+UnRoutedNet		5685.524	4664.646	TopLayer	pad	TEMP1_SDA	TopLayer	pad	TEMP1_SDA	TopLayer
+UnRoutedNet		6635.73	8033.723	TopLayer	pad	TEMP1_SDA	BottomLayer	pad	TEMP1_SDA	TopLayer
+UnRoutedNet		6695.304	5222.716	TopLayer	pad	TEMP1_SDA	TopLayer	pad	TEMP1_SDA	TopLayer
+UnRoutedNet		6848.741	7108.904	TopLayer	pad	TEMP1_SDA	BottomLayer	pad	TEMP1_SDA	TopLayer
+UnRoutedNet		7241.444	6467.393	TopLayer	pad	TEMP1_SDA	TopLayer	pad	TEMP1_SDA	TopLayer
+UnRoutedNet		7496.012	5810.645	TopLayer	pad	TEMP1_SDA	TopLayer	pad	TEMP1_SDA	TopLayer
+UnRoutedNet		7542.464	6650.012	TopLayer	pad	TEMP1_SDA	TopLayer	pad	TEMP1_SDA	TopLayer
+UnRoutedNet		7627.545	8358.914	TopLayer	pad	TEMP1_SDA	TopLayer	pad	TEMP1_SDA	TopLayer
+UnRoutedNet		7757.362	4561.108	TopLayer	pad	TEMP1_SDA	TopLayer	pad	TEMP1_SDA	TopLayer
+UnRoutedNet		4325.946	7714.222	TopLayer	pad	TEMP2_SCL	TopLayer	pad	TEMP2_SCL	TopLayer
+UnRoutedNet		5542.949	6811.101	TopLayer	pad	TEMP2_SCL	TopLayer	pad	TEMP2_SCL	TopLayer
+UnRoutedNet		7071.351	6459.546	TopLayer	pad	TEMP2_SCL	TopLayer	pad	TEMP2_SCL	TopLayer
+UnRoutedNet		4432.245	7714.222	TopLayer	pad	TEMP2_SDA	TopLayer	pad	TEMP2_SDA	TopLayer
+UnRoutedNet		5596.099	6801.259	TopLayer	pad	TEMP2_SDA	TopLayer	pad	TEMP2_SDA	TopLayer
+UnRoutedNet		7071.351	6411.318	TopLayer	pad	TEMP2_SDA	TopLayer	pad	TEMP2_SDA	TopLayer
+UnRoutedNet		6640.523	6669.5	TopLayer	pad	UNIV_ID_SCL_12	TopLayer	pad	UNIV_ID_SCL_12	TopLayer
+UnRoutedNet		6801.999	6710.271	TopLayer	pad	UNIV_ID_SCL_12	TopLayer	pad	UNIV_ID_SCL_12	TopLayer
+UnRoutedNet		6641.023	6736.303	TopLayer	pad	UNIV_ID_SDA_12	TopLayer	pad	UNIV_ID_SDA_12	TopLayer
+UnRoutedNet		6792.157	6724.572	TopLayer	pad	UNIV_ID_SDA_12	TopLayer	pad	UNIV_ID_SDA_12	TopLayer
+UnRoutedNet		6757.088	8319.416	BottomLayer	pad	VREF_INT_8	BottomLayer	pad	VREF_INT_8	BottomLayer
+UnRoutedNet		6824.383	8265.353	BottomLayer	pad	VREF_OCXO_8	BottomLayer	pad	VREF_OCXO_8	BottomLayer
+UnRoutedNet		7800.759	7866.828	BottomLayer	pad	VSENSE_N	BottomLayer	pad	VSENSE_N	BottomLayer
+UnRoutedNet		7839.886	7658.254	BottomLayer	pad	VSENSE_N	BottomLayer	pad	VSENSE_N	BottomLayer
+UnRoutedNet		7956.323	8122.184	BottomLayer	pad	VSENSE_N	BottomLayer	pad	VSENSE_N	BottomLayer
+UnRoutedNet		7850.032	7787.112	BottomLayer	pad	VSENSE_P	BottomLayer	pad	VSENSE_P	BottomLayer
+UnRoutedNet		8035.235	8008.698	BottomLayer	pad	VSENSE_P	BottomLayer	pad	VSENSE_P	BottomLayer
+UnRoutedNet		8119.491	8122.39	BottomLayer	pad	VSENSE_P	BottomLayer	pad	VSENSE_P	BottomLayer

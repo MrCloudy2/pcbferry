@@ -1,0 +1,151 @@
+diff --git a/eeschema/sch_io/altium/sch_io_altium.cpp b/eeschema/sch_io/altium/sch_io_altium.cpp
+index fb17816..4ed0127 100644
+--- a/eeschema/sch_io/altium/sch_io_altium.cpp
++++ b/eeschema/sch_io/altium/sch_io_altium.cpp
+@@ -95,6 +95,8 @@ static void matchSheetPinsToHarnessPorts( SCH_SHEET* aTop );
+ static void unifyNetNameCase( const std::vector<SCH_SHEET*>& aTopSheets );
+ static wxString harnessName( const wxString& aName );
+ static wxString harnessType( const wxString& aType );
++static int groupBrace( const wxString& aText );
++static wxString groupPrefix( const wxString& aText );
+ wxString AltiumDeriveSheetName( const wxString& aFilename, const std::set<wxString>& aExistingNames );
+ 
+ 
+@@ -1206,7 +1208,7 @@ void SCH_IO_ALTIUM::CreateAliases()
+         std::set<SCH_LINE*> visited;
+         SCH_LABEL_BASE*     label = walkBusLine( pos, visited, SCH_HIER_LABEL_T );
+ 
+-        if( label && !label->GetText().Contains( wxT( "{" ) ) )
++        if( label && groupBrace( label->GetText() ) == wxNOT_FOUND )
+             label = nullptr;
+ 
+         if( !label )
+@@ -1216,7 +1218,7 @@ void SCH_IO_ALTIUM::CreateAliases()
+ 
+             // Only a plain net label names the harness; an existing group label does not say
+             // which prefix the members carry.
+-            if( label && label->GetText().Contains( wxT( "{" ) ) )
++            if( label && groupBrace( label->GetText() ) != wxNOT_FOUND )
+                 label = nullptr;
+         }
+ 
+@@ -1225,14 +1227,14 @@ void SCH_IO_ALTIUM::CreateAliases()
+         // However, if there is no harness name, the nets will be named just netname.
+ 
+         // KiCad bus labels need some special handling to be recognized as bus labels
+-        if( label && !label->GetText().Contains( wxT( "{" ) ) )
++        if( label && groupBrace( label->GetText() ) == wxNOT_FOUND )
+             label->SetText( harnessName( label->GetText() ) + wxT( "{" ) + harness.m_name + wxT( "}" ) );
+ 
+         // The group prefix becomes the prefix of every member net.
+         wxString prefix;
+ 
+         if( label )
+-            prefix = label->GetText().BeforeFirst( '{' );
++            prefix = groupPrefix( label->GetText() );
+ 
+         if( !label )
+         {
+@@ -1455,11 +1457,8 @@ static void matchSheetPinsToHarnessPorts( SCH_SHEET* aTop )
+             {
+                 wxString text = static_cast<SCH_HIERLABEL*>( label )->GetText();
+ 
+-                if( !text.StartsWith( wxT( "{" ) ) && text.Contains( wxT( "{" ) )
+-                    && text.EndsWith( wxT( "}" ) ) )
+-                {
+-                    typedPorts[text.BeforeFirst( '{' )] = text;
+-                }
++                if( groupBrace( text ) > 0 )
++                    typedPorts[groupPrefix( text )] = text;
+             }
+ 
+             for( SCH_SHEET_PIN* pin : sheet->GetPins() )
+@@ -1537,6 +1536,44 @@ static void unifyNetNameCase( const std::vector<SCH_SHEET*>& aTopSheets )
+ }
+ 
+ 
++// The brace opening the bus group that ends a label (I2C_{CAM}{I2C}: the second one, as KiCad's
++// subscript, superscript and overbar markup _{..} ^{..} ~{..} may come before it or nest inside
++// it), or wxNOT_FOUND when the text ends in no group. A harness port or sheet entry is named
++// NAME{TYPE}, and NAME may carry markup of its own.
++static int groupBrace( const wxString& aText )
++{
++    if( !aText.EndsWith( wxT( "}" ) ) )
++        return wxNOT_FOUND;
++
++    int depth = 0;
++
++    for( int i = (int) aText.length() - 1; i >= 0; --i )
++    {
++        if( aText[i] == '}' )
++        {
++            ++depth;
++        }
++        else if( aText[i] == '{' && --depth == 0 )
++        {
++            if( i > 0 && wxString( wxT( "_^~" ) ).Find( aText[i - 1] ) != wxNOT_FOUND )
++                return wxNOT_FOUND;
++
++            return i;
++        }
++    }
++
++    return wxNOT_FOUND;
++}
++
++
++// The text before a label's bus group: the prefix of its member nets
++static wxString groupPrefix( const wxString& aText )
++{
++    int brace = groupBrace( aText );
++    return brace == wxNOT_FOUND ? aText : aText.Left( brace );
++}
++
++
+ // Altium harness names and types may contain spaces ("DRIVER DIGITAL INPUT"), which KiCad bus
+ // groups use as separators, and Altium matches types regardless of case. Use one KiCad-safe
+ // spelling everywhere a harness name or type ends up in a label.
+@@ -1628,10 +1665,12 @@ void SCH_IO_ALTIUM::PostProcessBusLabels()
+             {
+                 auto typeOf = []( const wxString& aText ) -> wxString
+                 {
+-                    if( aText.StartsWith( wxT( "{" ) ) || !aText.EndsWith( wxT( "}" ) ) )
++                    int brace = groupBrace( aText );
++
++                    if( brace <= 0 )
+                         return wxEmptyString;
+ 
+-                    wxString type = aText.AfterFirst( '{' ).BeforeLast( '}' );
++                    wxString type = aText.Mid( brace + 1 ).BeforeLast( '}' );
+                     return type.Contains( wxT( "{" ) ) ? wxString() : type;
+                 };
+ 
+@@ -1695,19 +1734,26 @@ void SCH_IO_ALTIUM::PostProcessBusLabels()
+         SCH_LABEL* label = static_cast<SCH_LABEL*>( item );
+ 
+         // A label holding a group already (even one KiCad can't parse) is never wrapped again
+-        if( SCH_CONNECTION::IsBusLabel( label->GetText() ) || label->GetText().Contains( wxT( "{" ) )
++        if( SCH_CONNECTION::IsBusLabel( label->GetText() ) || groupBrace( label->GetText() ) != wxNOT_FOUND
+             || m_harnessEntryLabels.contains( label ) )
+         {
+             continue;
+         }
+ 
++        // A name with KiCad's markup only (I2C_{SYS}) still names a signal harness it sits on
++        bool markup = label->GetText().Contains( wxT( "{" ) );
++
+         for( SCH_ITEM* busItem : screen->Items().Overlapping( SCH_LINE_T, label->GetBoundingBox() ) )
+         {
+             SCH_LINE* busLine = static_cast<SCH_LINE*>( busItem );
+ 
+             if( busLine->IsBus() && busLine->HitTest( label->GetPosition() ) )
+             {
+-                labelsToWrap.emplace_back( label, harnessTypeOnBus( busLine ) );
++                wxString type = harnessTypeOnBus( busLine );
++
++                if( !markup || !type.IsEmpty() )
++                    labelsToWrap.emplace_back( label, type );
++
+                 break;
+             }
+         }

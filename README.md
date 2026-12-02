@@ -6,7 +6,7 @@
 (`.PrjPcb`) into a KiCad 10 project: schematics, board, libraries and design
 rules, with every symbol and footprint linked to a library.
 
-It is KiCad's own Altium importer with [30 fixes](PATCHES.md), packaged as a
+It is KiCad's own Altium importer with [32 fixes](PATCHES.md), packaged as a
 container, so it runs the same on Linux, macOS and Windows. The result is a plain
 KiCad 10 project.
 
@@ -79,6 +79,19 @@ nothing happens on a click, `plugin.log` says why; it is in `~/.local/share/pcbf
 The engine is the same patched `kicad-cli` as in the container, so results are
 identical. It is built for Linux (x86_64), macOS (Apple Silicon) and Windows (x86_64), and
 CI converts a real Altium project with each.
+
+## Desktop app (preview)
+
+A native app for Linux, macOS and Windows, written in Rust, converting both ways: Altium →
+KiCad, and KiCad → Altium (the PcbDoc, SchDocs and a .PrjPcb). Download
+`pcbferry-app-PLATFORM` from the [latest release](https://github.com/MrCloudy2/pcbferry/releases/latest)
+and start `pcbferry-app` (on macOS, `pcbferry.app`; it is not signed yet, so open it with
+right-click → Open the first time). Choose a design or drop it on the window, choose where
+the result goes, and convert. No Docker and no Python needed.
+
+The first Altium → KiCad conversion downloads the same converter engine as the plugin (about
+150 MB, once). The archive also holds `pcbferry`, the same converter on the command line, with
+the options below. The app is in [app/](app/README.md).
 
 ## Options
 
