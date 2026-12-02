@@ -650,7 +650,7 @@ impl Out<'_> {
         } else {
             3
         };
-        let value = unescape(net);
+        let value = crate::altium::net_name(&unescape(net));
         let ground = orient == 3 || value.to_uppercase().contains("GND");
         let mut p = record(17);
         p.num("IndexInSheet", -1)
@@ -1167,7 +1167,7 @@ fn bus_members_spell_out_vectors() {
 /// A bus label naming an alias, `{ALIAS}` or `PREFIX{ALIAS}`, with the alias's members spelled
 /// out: an alias is a KiCad definition the SchDoc has no place for
 pub fn expand_alias(text: &str, aliases: &HashMap<String, Vec<String>>) -> String {
-    let t = unescape(&expand(text, aliases));
+    let t = crate::altium::net_name(&unescape(&expand(text, aliases)));
     // A group's vector members bit by bit: Altium reads `[a..b]` anywhere in a port's name as a
     // bus, and KiCad names the bits of `G{D[0..1]}` and `G{D0 D1}` alike (G.D0, G.D1). A group
     // without a prefix whose members share one (`{IOEXP.A IOEXP.B}`) is written with it
@@ -1463,7 +1463,21 @@ pub fn convert(
             .push(format!("symbol {m} is not in the schematic's library"));
     }
 
-    for (kind, segs) in [(27, &sch.wires), (26, &sch.buses)] {
+    // KiCad connects a label anywhere along a wire, Altium a port or power port (what global
+    // and hierarchical labels become) only at a wire's end, as KiCad's importer does: the wire
+    // is split where such a label sits on it
+    let cuts: Vec<P> = sch
+        .labels
+        .iter()
+        .filter(|l| l.kind != LabelKind::Local)
+        .map(|l| l.at)
+        .collect();
+    let wires: Vec<(P, P)> = sch
+        .wires
+        .iter()
+        .flat_map(|&(a, b)| split_at(a, b, &cuts))
+        .collect();
+    for (kind, segs) in [(27, &wires), (26, &sch.buses)] {
         for (i, (a, b)) in segs.iter().enumerate() {
             if kind == 26 && out.plan.harness_segments.contains(&i) {
                 // A bus joining harness ports and entries only: a signal harness
@@ -1617,8 +1631,69 @@ pub fn convert(
     }
     let warnings = std::mem::take(&mut out.plan.warnings);
     out.report.warnings.extend(warnings);
+    // Labels and sheet entries named with a backslash (see altium::net_name)
+    let names: std::collections::BTreeSet<String> = sch
+        .labels
+        .iter()
+        .map(|l| l.text.as_str())
+        .chain(
+            sch.sheets
+                .iter()
+                .flat_map(|s| s.pins.iter().map(|p| p.name.as_str())),
+        )
+        .map(unescape)
+        .collect();
+    out.report.warnings.extend(crate::altium::net_name_notes(
+        names.iter().map(String::as_str),
+    ));
     doc.streams.insert("Storage".into(), storage.encode());
     (doc, out.report)
+}
+
+/// The wire from `a` to `b` in pieces, split at each of `cuts` that lies on it between its ends
+fn split_at(a: P, b: P, cuts: &[P]) -> Vec<(P, P)> {
+    let inside = |q: &P| {
+        let cross =
+            (b.x - a.x) as i128 * (q.y - a.y) as i128 - (b.y - a.y) as i128 * (q.x - a.x) as i128;
+        cross == 0
+            && *q != a
+            && *q != b
+            && q.x >= a.x.min(b.x)
+            && q.x <= a.x.max(b.x)
+            && q.y >= a.y.min(b.y)
+            && q.y <= a.y.max(b.y)
+    };
+    let mut pts: Vec<P> = cuts.iter().copied().filter(inside).collect();
+    pts.sort_by_key(|q| (q.x - a.x).abs() + (q.y - a.y).abs());
+    pts.dedup();
+    let mut out = Vec::with_capacity(pts.len() + 1);
+    let mut from = a;
+    for q in pts {
+        out.push((from, q));
+        from = q;
+    }
+    out.push((from, b));
+    out
+}
+
+#[cfg(test)]
+#[test]
+fn wires_split_under_ports() {
+    let p = |x, y| P { x, y };
+    // A global label part way along a wire: two wires meeting at the label
+    assert_eq!(
+        split_at(p(0, 0), p(100, 0), &[p(40, 0), p(40, 1), p(100, 0)]),
+        vec![(p(0, 0), p(40, 0)), (p(40, 0), p(100, 0))]
+    );
+    // Drawn the other way, two labels on it
+    assert_eq!(
+        split_at(p(0, 100), p(0, 0), &[p(0, 30), p(0, 60)]),
+        vec![
+            (p(0, 100), p(0, 60)),
+            (p(0, 60), p(0, 30)),
+            (p(0, 30), p(0, 0))
+        ]
+    );
 }
 
 /// Division rounding up, for lengths that are never negative

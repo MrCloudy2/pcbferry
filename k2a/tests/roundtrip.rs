@@ -174,7 +174,7 @@ fn all_demos() {
     );
 }
 
-/// Altium's copper without a net stays out of every net, as in Altium (patch 0029): a no-net
+/// Altium's copper without a net stays out of every net, as in Altium (patch 0030): a no-net
 /// track between two GND pads and a no-net via between a top and a bottom GND pad connect
 /// nothing, and KiCad's DRC reports where they touch the pads as shorts. Needs pcbferry's engine
 /// (stock KiCad gives such copper the net of the pad it touches).

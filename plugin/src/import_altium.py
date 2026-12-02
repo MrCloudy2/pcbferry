@@ -87,6 +87,8 @@ def report(out: Path) -> list[str]:
     for step in summary.get("steps", []):
         if not step.get("ok"):
             notes.append(f"The {step['step']} step failed.")
+        if step["step"] == "project documents":
+            notes.extend(step.get("warnings", []))  # sheets, board, libraries not found
         missing = [e for e in step.get("errors", []) if e.startswith("File not found")]
         if missing:
             names = ", ".join(e.replace("\\", "/").rsplit("/", 1)[-1].rstrip(".") for e in missing)

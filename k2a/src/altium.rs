@@ -20,6 +20,46 @@ pub fn mil(nm: i64) -> String {
     format!("{}mil", if s.is_empty() || s == "-" { "0" } else { s })
 }
 
+/// A net name as Altium spells it. Altium reads a backslash after a character as an overbar on
+/// that character and has no escape for a literal one, so KiCad's `GPIO3\SD_DET` (a pin's two
+/// functions) would show as `GPIO` and an overbarred `3`: the backslash is written as `/`. The
+/// board and the schematic use the same name, so Altium still matches their nets
+pub fn net_name(name: &str) -> String {
+    name.replace('\\', "/")
+}
+
+#[test]
+fn backslash_is_no_overbar() {
+    assert_eq!(net_name("/GPIO3\\SD_DET"), "/GPIO3/SD_DET");
+    assert_eq!(net_name("~{RST}"), "~{RST}");
+}
+
+/// The nets whose names `net_name` changes, as a note for the user (empty if none), and a
+/// warning for each name that the change makes the same as another net's
+pub fn net_name_notes<'a>(names: impl IntoIterator<Item = &'a str>) -> Vec<String> {
+    let names: Vec<&str> = names.into_iter().collect();
+    let renamed: Vec<&str> = names.iter().copied().filter(|n| n.contains('\\')).collect();
+    let Some(first) = renamed.first() else {
+        return Vec::new();
+    };
+    let mut notes = vec![format!(
+        "{} net names with a backslash, which Altium reads as an overbar, are written with '/' \
+         ({first} as {})",
+        renamed.len(),
+        net_name(first)
+    )];
+    let taken: std::collections::HashSet<&str> = names.iter().copied().collect();
+    for n in &renamed {
+        let m = net_name(n);
+        if taken.contains(m.as_str()) {
+            notes.push(format!(
+                "net {n} is written as {m}, the name of another net"
+            ));
+        }
+    }
+    notes
+}
+
 #[derive(Default)]
 pub struct Buf(pub Vec<u8>);
 

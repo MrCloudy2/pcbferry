@@ -50,7 +50,13 @@ def find_case_insensitive(base: Path, rel: str) -> Path | None:
     return path if path.is_file() else None
 
 
-def project_documents(prjpcb: Path) -> list[Path]:
+# Project documents the schematic import reads, and reports itself when they are missing: the
+# sheets and the libraries it copies and links (0015)
+SCH_IMPORT_DOCUMENTS = (".schdoc", ".schlib", ".pcblib", ".intlib")
+
+
+def project_documents(prjpcb: Path) -> tuple[list[Path], list[str]]:
+    """The documents a .PrjPcb lists that exist, and the paths of those that don't."""
     raw = prjpcb.read_bytes()
     try:
         text = raw.decode("utf-8-sig")
@@ -59,7 +65,7 @@ def project_documents(prjpcb: Path) -> list[Path]:
     parser = configparser.ConfigParser(interpolation=None, strict=False)
     parser.optionxform = str
     parser.read_string(text)
-    docs = []
+    docs, missing = [], []
     for section in parser.sections():
         if section.startswith("Document"):
             rel = parser[section].get("DocumentPath", "")
@@ -67,8 +73,31 @@ def project_documents(prjpcb: Path) -> list[Path]:
             if path:
                 docs.append(path)
             elif rel:
-                log(f"warning: {prjpcb.name} lists {rel}, which was not found")
-    return docs
+                missing.append(rel)
+    return docs, missing
+
+
+def missing_documents_step(prjpcb: Path, missing: list[str], board_missing: bool,
+                           sch_import: bool) -> dict:
+    """summary.json entry for the documents a .PrjPcb lists that are not there. A missing
+    PcbDoc is a warning (counted in the final line), and so are missing sheets and libraries
+    when no schematic import runs to report them; anything else (OutJob, Harness, DbLib, ...)
+    is a note."""
+    warnings, notes = [], []
+    for rel in missing:
+        msg = f"{prjpcb.name} lists {rel}, which was not found"
+        suffix = Path(rel.replace("\\", "/")).suffix.lower()
+        used = suffix == ".pcbdoc" or (suffix in SCH_IMPORT_DOCUMENTS and not sch_import)
+        (warnings if used else notes).append(msg)
+        log(("warning: " if used else "note: ") + msg)
+    if board_missing:
+        nearby = sorted(p.name for p in prjpcb.parent.iterdir() if p.suffix.lower() == ".pcbdoc")
+        msg = (f"no board converted: {prjpcb.name} lists no PcbDoc that exists (pass the board "
+               f"with --board" + (f"; next to the project: {', '.join(nearby)})" if nearby else ")"))
+        warnings.append(msg)
+        log(f"warning: {msg}")
+    return {"step": "project documents", "input": str(prjpcb), "ok": True,
+            "missing": missing, "warnings": warnings, "notes": notes}
 
 
 def run(cmd: list[str]) -> subprocess.CompletedProcess:
@@ -231,9 +260,15 @@ def main(argv=None) -> int:
     reports.mkdir(parents=True, exist_ok=True)
 
     name = args.name or src.stem
+    summary = {"tool": f"pcbferry {__version__}", "input": str(src), "output": str(out),
+               "project": name, "options": {"remove_unused_lands": args.remove_unused_lands,
+                                            "footprint_slash": args.footprint_slash,
+                                            "fill_zones": args.fill_zones,
+                                            "custom_rules": not args.no_custom_rules},
+               "steps": []}
     sch_src = pcb_src = None
     if suffix == ".prjpcb":
-        docs = project_documents(src)
+        docs, missing = project_documents(src)
         if any(d.suffix.lower() == ".schdoc" for d in docs):
             sch_src = src  # import the whole project: flat designs, variants
         boards = [d for d in docs if d.suffix.lower() == ".pcbdoc"]
@@ -244,20 +279,22 @@ def main(argv=None) -> int:
             if len(boards) > 1:
                 log(f"warning: project lists {len(boards)} boards; converting {pcb_src.name} "
                     f"(choose another with --board)")
+        board_missing = not pcb_src and any(
+            Path(rel.replace("\\", "/")).suffix.lower() == ".pcbdoc" for rel in missing)
+        summary["steps"].append(
+            missing_documents_step(src, missing, board_missing, sch_src is not None))
         if not sch_src and not pcb_src:
-            log(f"error: {src.name} lists no SchDoc or PcbDoc that exists")
+            msg = f"{src.name} lists no SchDoc or PcbDoc that exists"
+            summary["steps"][-1].update(ok=False, errors=[msg])
+            summary["ok"] = False
+            (reports / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+            log(f"error: {msg}")
             return 1
     elif suffix == ".schdoc":
         sch_src = src
     else:
         pcb_src = src
 
-    summary = {"tool": f"pcbferry {__version__}", "input": str(src), "output": str(out),
-               "project": name, "options": {"remove_unused_lands": args.remove_unused_lands,
-                                            "footprint_slash": args.footprint_slash,
-                                            "fill_zones": args.fill_zones,
-                                            "custom_rules": not args.no_custom_rules},
-               "steps": []}
     kicad_sch = out / f"{name}.kicad_sch"
     kicad_pcb = out / f"{name}.kicad_pcb"
     ok = True
