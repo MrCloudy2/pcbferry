@@ -136,6 +136,17 @@ fn crc32(data: &[u8]) -> u32 {
     c.sum()
 }
 
+/// Altium's model checksum: the sum of every byte of the STEP file (as on disk, uncompressed)
+/// times its position, plus 73. Altium checks it when it loads an embedded model and drops the
+/// data of a model whose checksum is wrong; saving the board then dies on that model (access
+/// violation in Altium.PCB.DataModel.dll, #36). The model record has it signed, the body
+/// unsigned, as Altium writes them
+pub(crate) fn checksum(data: &[u8]) -> u32 {
+    data.iter().enumerate().fold(73u32, |s, (i, &b)| {
+        s.wrapping_add((i as u32).wrapping_mul(b as u32))
+    })
+}
+
 /// The footprint's extent for the body's outline: its courtyard, else its pads
 fn outline(fp: &Footprint) -> Vec<Pt> {
     let mut pts: Vec<Pt> = fp
@@ -210,6 +221,7 @@ pub fn write(doc: &mut Doc, b: &Board, board_dir: &Path, report: &mut Report) {
                 ));
             }
             let crc = crc32(&data);
+            let sum = checksum(&data);
             let (id, name) = match index.get(&crc) {
                 Some(x) => x.clone(),
                 None => {
@@ -228,13 +240,13 @@ pub fn write(doc: &mut Doc, b: &Board, board_dir: &Path, report: &mut Report) {
                         .set("ROTY", "0.000")
                         .set("ROTZ", "0.000")
                         .set("DZ", "0");
-                    p.num("CHECKSUM", crc as i32).set("NAME", name.as_str());
+                    p.num("CHECKSUM", sum as i32).set("NAME", name.as_str());
                     doc.storage("Models").push(&p.encode());
                     index.insert(crc, (id.clone(), name.clone()));
                     (id, name)
                 }
             };
-            body(doc, fp, ci as u16, m, &id, &name, crc, b.thickness);
+            body(doc, fp, ci as u16, m, &id, &name, sum, b.thickness);
         }
     }
     match missing.len() {
@@ -259,7 +271,7 @@ fn body(
     m: &Model,
     id: &str,
     name: &str,
-    crc: u32,
+    sum: u32,
     thickness: Nm,
 ) {
     let theta = fp.place.rot;
@@ -307,7 +319,7 @@ fn body(
         .set("BODYCOLOR3D", "8421504");
     p.set("BODYOPACITY3D", format!("{:.3}", m.opacity));
     p.set("MODELID", id)
-        .num("MODEL.CHECKSUM", crc)
+        .num("MODEL.CHECKSUM", sum)
         .bool("MODEL.EMBED", true)
         .set("MODEL.NAME", name);
     p.set("MODEL.2D.X", mil(pos.x))
@@ -334,4 +346,82 @@ fn body(
     let mut r = Buf::default();
     r.u8(12).block(&s.0);
     doc.storage("ComponentBodies6").push(&r.0);
+}
+
+#[test]
+fn checksum_is_altiums() {
+    // 73 + 0*'A' + 1*'B' + 2*'\r' + 3*'\n'
+    assert_eq!(checksum(b"AB\r\n"), 73 + 66 + 2 * 13 + 3 * 10);
+    // Wraps past 2^32
+    let big = vec![0xffu8; 200_000];
+    let expect = (0..200_000u64).map(|i| i * 255).sum::<u64>() + 73;
+    assert_eq!(checksum(&big), (expect % (1u64 << 32)) as u32);
+}
+
+/// Every body's model has a record with its STEP data and Altium's checksum of that data, on the
+/// record (signed) and on the body (unsigned): Altium drops the data of a model whose checksum is
+/// wrong, and saving the board then crashed (#36)
+#[test]
+fn every_body_finds_its_model_with_altiums_checksum() {
+    use std::io::Read;
+    let dir = std::env::temp_dir().join(format!("k2a-models-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let step = b"ISO-10303-21;\r\nHEADER;\r\nENDSEC;\r\nEND-ISO-10303-21;\r\n".repeat(50);
+    std::fs::write(dir.join("m.step"), &step).unwrap();
+    let fp = |r: &str, at: &str, rot: &str, z: &str| {
+        format!(
+            r#"(footprint "L:F" (layer "F.Cu") (at {at})
+                 (property "Reference" "{r}" (at 0 0) (layer "F.SilkS"))
+                 (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu"))
+                 (model "${{KIPRJMOD}}/m.step" (offset (xyz 0 0 {z})) (scale (xyz 1 1 1))
+                   (rotate (xyz 0 0 {rot}))))"#
+        )
+    };
+    let text = format!(
+        r#"(kicad_pcb (version 20240108) (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
+             (net 0 "") {} {})"#,
+        fp("U1", "10 10", "0", "0"),
+        fp("U2", "30 10 90", "0", "0.24"),
+    );
+    let b = crate::kicad::read(&text).unwrap();
+    let (doc, _) = crate::convert::convert(&b, None, &dir);
+    let _ = std::fs::remove_dir_all(&dir);
+
+    let props = |r: &[u8]| -> HashMap<String, String> {
+        String::from_utf8_lossy(r)
+            .split(['|', '\0'])
+            .filter_map(|kv| kv.split_once('='))
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect()
+    };
+    let d = &doc.storages["Models"].data;
+    let (mut records, mut i) = (Vec::new(), 0);
+    while i < d.len() {
+        let n = u32::from_le_bytes(d[i..i + 4].try_into().unwrap()) as usize;
+        records.push(props(&d[i + 4..i + 4 + n]));
+        i += 4 + n;
+    }
+    assert_eq!(records.len(), 1);
+    let want = checksum(&step);
+    for (n, m) in records.iter().enumerate() {
+        let z = &doc.streams[&format!("Models/{n}")];
+        let mut data = Vec::new();
+        flate2::read::ZlibDecoder::new(z.as_slice())
+            .read_to_end(&mut data)
+            .unwrap();
+        assert_eq!(data, step, "Models/{n} holds the STEP file");
+        assert_eq!(m["CHECKSUM"], (checksum(&data) as i32).to_string());
+    }
+    let d = &doc.storages["ComponentBodies6"].data;
+    let (mut bodies, mut i) = (Vec::new(), 0);
+    while i < d.len() {
+        let n = u32::from_le_bytes(d[i + 1..i + 5].try_into().unwrap()) as usize;
+        bodies.push(props(&d[i + 5..i + 5 + n]));
+        i += 5 + n;
+    }
+    assert_eq!(bodies.len(), 2);
+    for body in &bodies {
+        assert!(records.iter().any(|m| m["ID"] == body["MODELID"]));
+        assert_eq!(body["MODEL.CHECKSUM"], want.to_string());
+    }
 }
