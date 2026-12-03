@@ -1,0 +1,33 @@
+diff --git a/pcbnew/connectivity/connectivity_data.cpp b/pcbnew/connectivity/connectivity_data.cpp
+index 45321521..220c54da 100644
+--- a/pcbnew/connectivity/connectivity_data.cpp
++++ b/pcbnew/connectivity/connectivity_data.cpp
+@@ -275,6 +275,28 @@ void CONNECTIVITY_DATA::internalRecalculateRatsnest( BOARD_COMMIT* aCommit  )
+                 continue;
+         }
+ 
++        // Copper that only conducts needs no connection of its own: copper graphics and pads
++        // without a number, which is what Altium's regions and fills (free, or in a footprint)
++        // become. Altium connects through them but never asks for them to be connected, so a
++        // cluster of nothing else stays out of the ratsnest. With a numbered pad, a track, a
++        // via or a zone in it, it stays in.
++        if( std::none_of( c->begin(), c->end(),
++                          []( CN_ITEM* aItem )
++                          {
++                              const BOARD_CONNECTED_ITEM* parent = aItem->Parent();
++
++                              if( parent->Type() == PCB_SHAPE_T )
++                                  return false;
++
++                              if( parent->Type() == PCB_PAD_T )
++                                  return !static_cast<const PAD*>( parent )->GetNumber().IsEmpty();
++
++                              return true;
++                          } ) )
++        {
++            continue;
++        }
++
+         if( m_connAlgo->IsNetDirty( net ) )
+             addRatsnestCluster( c );
+     }

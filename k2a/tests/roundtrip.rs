@@ -293,3 +293,61 @@ fn no_net_copper_connects_nothing() {
         "no violation reported for the no-net via: {violations:#?}"
     );
 }
+
+/// Copper that Altium only conducts through needs no connection of its own (patch 0036): a
+/// footprint region (an unnumbered custom pad) on pad 2's land but with pad 1's net is a short,
+/// not an unconnected item, as Altium reports cyber60's S214 and S235 (#28). A region bridging two
+/// pads of its own net still connects them, an isolated filled copper rectangle (an Altium fill)
+/// needs no connection, and an isolated track still does. Needs pcbferry's engine: stock KiCad
+/// 10.0.7 reports 3 unconnected items (the region, the rectangle, the track).
+#[test]
+fn region_pad_needs_no_connection() {
+    let Some(cli) = kicad_cli() else {
+        eprintln!("skipped: set KICAD_CLI");
+        return;
+    };
+    let about = Command::new(&cli)
+        .args(["version", "--format", "about"])
+        .output()
+        .expect("kicad-cli");
+    if !String::from_utf8_lossy(&about.stdout).contains("pcbferry") {
+        eprintln!("skipped: KICAD_CLI is not pcbferry's engine");
+        return;
+    }
+    let src =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/region-pad-on-other-net.kicad_pcb");
+    let dir = std::env::temp_dir().join(format!("k2a-{}-region-pad", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let drc = dir.join("drc.json");
+    let out = Command::new(&cli)
+        .args(["pcb", "drc", "--format", "json", "--severity-all", "-o"])
+        .arg(&drc)
+        .arg(&src)
+        .output()
+        .expect("kicad-cli");
+    assert!(
+        out.status.success(),
+        "pcb drc failed: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let report: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&drc).unwrap()).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+
+    // Only the isolated track is unconnected; R1's pads connect through their region
+    let unconnected = report["unconnected_items"].as_array().unwrap();
+    assert_eq!(unconnected.len(), 1, "unconnected: {unconnected:#?}");
+    let only = unconnected[0].to_string();
+    assert!(
+        only.contains("Track [GND]") && !only.contains("Rectangle") && !only.contains("Pad [ROW1]"),
+        "unconnected: {unconnected:#?}"
+    );
+    // SW1's region (ROW1) on pad 2 (COL) is a short
+    let shorted = report["violations"].as_array().unwrap().iter().any(|v| {
+        let s = v.to_string();
+        v["type"] == "shorting_items"
+            && s.contains("Pad 2 [COL] of SW1")
+            && s.contains("Pad [ROW1] of SW1")
+    });
+    assert!(shorted, "no short between SW1's region and pad 2");
+}
