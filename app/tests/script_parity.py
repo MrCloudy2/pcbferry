@@ -72,8 +72,9 @@ def main() -> int:
         # The script finds olefile (for the custom rules) next to the plugin
         py = subprocess.run([sys.executable, str(REPO / "pcbferry"), "--check", "--fill-zones",
                              str(prj), str(py_out)], capture_output=True, text=True, env=env)
-        rs = subprocess.run([args.rust, "--check", "--fill-zones", str(prj), str(rs_out)],
-                            capture_output=True, text=True, env=env)
+        # --verbose: the Rust command line shows the kicad-cli commands only with it
+        rs = subprocess.run([args.rust, "--verbose", "--check", "--fill-zones", str(prj),
+                             str(rs_out)], capture_output=True, text=True, env=env)
         problems = []
         if py.returncode != rs.returncode:
             problems.append(f"exit codes: script {py.returncode}, rust {rs.returncode}")

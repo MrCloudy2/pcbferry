@@ -3,7 +3,7 @@
 //! original.
 
 use crate::engine::Engine;
-use crate::run::Log;
+use crate::run::{Level, Log};
 use pcbferry_k2a as k2a;
 use std::path::{Path, PathBuf};
 
@@ -60,10 +60,10 @@ pub fn convert(
     let (board, sheet): (Option<Pair>, Option<Pair>);
     match ext(&input).as_str() {
         "kicad_pro" => {
-            log(format!(
-                "pcbferry: converting the project {}",
-                input.display()
-            ));
+            log(
+                Level::Info,
+                format!("pcbferry: converting the project {}", input.display()),
+            );
             let r = k2a::convert_project(&input, out).map_err(|e| e.to_string())?;
             if let Some((p, b)) = &r.board {
                 board_lines(p, b, log, &mut o);
@@ -73,7 +73,10 @@ pub fn convert(
             }
             o.project = Some(r.project.clone());
             o.files.push(r.project.clone());
-            log(format!("pcbferry: project: {}", r.project.display()));
+            log(
+                Level::Info,
+                format!("pcbferry: project: {}", r.project.display()),
+            );
             board = r
                 .board
                 .as_ref()
@@ -118,7 +121,7 @@ pub fn convert(
                 Ok((ok, lines)) => {
                     o.ok &= ok;
                     for l in &lines {
-                        log(format!("pcbferry: {l}"));
+                        log(Level::Info, format!("pcbferry: {l}"));
                     }
                     if !ok {
                         o.notes.push(format!(
@@ -129,7 +132,7 @@ pub fn convert(
                 }
                 Err(e) => {
                     o.ok = false;
-                    log(format!("pcbferry: error: board check: {e}"));
+                    log(Level::Failure, format!("pcbferry: error: board check: {e}"));
                     o.notes.push(format!("The board check failed: {e}"));
                 }
             }
@@ -139,18 +142,21 @@ pub fn convert(
                 Ok(d) => {
                     let ok = d.ok();
                     o.ok &= ok;
-                    log(format!(
-                        "pcbferry: schematic check: {} components, {} nets: {}",
-                        d.components,
-                        d.nets,
-                        if ok {
-                            "the same as in KiCad"
-                        } else {
-                            "DIFFERENT"
-                        }
-                    ));
+                    log(
+                        Level::Info,
+                        format!(
+                            "pcbferry: schematic check: {} components, {} nets: {}",
+                            d.components,
+                            d.nets,
+                            if ok {
+                                "the same as in KiCad"
+                            } else {
+                                "DIFFERENT"
+                            }
+                        ),
+                    );
                     for p in d.problems.iter().take(20) {
-                        log(format!("  {p}"));
+                        log(Level::Info, format!("  {p}"));
                     }
                     if !ok {
                         o.notes.push(format!(
@@ -161,17 +167,23 @@ pub fn convert(
                 }
                 Err(e) => {
                     o.ok = false;
-                    log(format!("pcbferry: error: schematic check: {e}"));
+                    log(
+                        Level::Failure,
+                        format!("pcbferry: error: schematic check: {e}"),
+                    );
                     o.notes.push(format!("The schematic check failed: {e}"));
                 }
             }
         }
     }
-    log(format!(
-        "pcbferry: {}: {}",
-        if o.ok { "done" } else { "FAILED" },
-        out.display()
-    ));
+    log(
+        Level::Info,
+        format!(
+            "pcbferry: {}: {}",
+            if o.ok { "done" } else { "FAILED" },
+            out.display()
+        ),
+    );
     Ok(o)
 }
 
@@ -181,13 +193,12 @@ fn board_lines(p: &Path, b: &k2a::convert::Report, log: Log, o: &mut Outcome) {
         .iter()
         .map(|(k, n)| format!("{n} {}", k.trim_end_matches('6').to_lowercase()))
         .collect();
-    log(format!(
-        "pcbferry: board -> {}: {}",
-        p.display(),
-        counts.join(", ")
-    ));
+    log(
+        Level::Info,
+        format!("pcbferry: board -> {}: {}", p.display(), counts.join(", ")),
+    );
     for w in &b.warnings {
-        log(format!("  note: {w}"));
+        log(Level::Info, format!("  note: {w}"));
         o.notes.push(w.clone());
     }
     o.files.push(p.to_path_buf());
@@ -195,14 +206,17 @@ fn board_lines(p: &Path, b: &k2a::convert::Report, log: Log, o: &mut Outcome) {
 
 fn sheet_lines(s: &k2a::sch::Report, log: Log, o: &mut Outcome) {
     let comps: usize = s.sheets.iter().map(|(_, r)| r.components).sum();
-    log(format!(
-        "pcbferry: schematic -> {} sheet(s), {comps} components",
-        s.sheets.len()
-    ));
+    log(
+        Level::Info,
+        format!(
+            "pcbferry: schematic -> {} sheet(s), {comps} components",
+            s.sheets.len()
+        ),
+    );
     for (p, r) in &s.sheets {
         o.files.push(p.clone());
         for w in &r.warnings {
-            log(format!("  note: {w}"));
+            log(Level::Info, format!("  note: {w}"));
             if !o.notes.contains(w) {
                 o.notes.push(w.clone());
             }
@@ -230,7 +244,7 @@ pub fn check_board(
         .arg("-o")
         .arg(&back)
         .current_dir(&dir);
-    let quiet = |_: String| {};
+    let quiet = |_: Level, _: String| {};
     let code = crate::run::run(cmd, &quiet);
     let result = (|| {
         if code != Some(0) || !back.exists() {
