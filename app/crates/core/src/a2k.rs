@@ -6,7 +6,7 @@
 use crate::altium::{self, Listed};
 use crate::engine::Engine;
 use crate::rules;
-use crate::run::{run, Log};
+use crate::run::{run, Level, Log};
 use serde_json::{json, Map, Value};
 use std::path::{Path, PathBuf};
 
@@ -112,14 +112,18 @@ fn library_issues(types: &[(String, usize)]) -> Value {
     Value::Object(m)
 }
 
-fn erc_counts(path: &Path) -> Map<String, Value> {
-    let r = read_report(path);
-    let violations: Vec<Value> = r["sheets"]
+/// An ERC report's violations, from all its sheets
+fn erc_violations(report: &Value) -> Vec<Value> {
+    report["sheets"]
         .as_array()
         .into_iter()
         .flatten()
         .flat_map(|s| s["violations"].as_array().cloned().unwrap_or_default())
-        .collect();
+        .collect()
+}
+
+fn erc_counts(path: &Path) -> Map<String, Value> {
+    let violations = erc_violations(&read_report(path));
     let types = by_type(&violations);
     let mut m = Map::new();
     m.insert("violations".into(), json!(violations.len()));
@@ -172,7 +176,7 @@ impl Run<'_> {
             line.push(' ');
             line += a;
         }
-        (self.log)(line);
+        (self.log)(Level::Detail, line);
     }
 
     fn import(
@@ -227,12 +231,50 @@ impl Run<'_> {
         }));
         if !ok {
             let name = src.file_name().unwrap_or_default().to_string_lossy();
-            (self.log)(format!(
-                "pcbferry: error: {kind} import of {name} failed (exit {})",
-                code_text(code)
-            ));
+            (self.log)(
+                Level::Failure,
+                format!(
+                    "pcbferry: error: {kind} import of {name} failed (exit {})",
+                    code_text(code)
+                ),
+            );
+        }
+        let step = self.steps.last().unwrap();
+        for key in ["errors", "warnings"] {
+            let what = &key[..key.len() - 1];
+            self.report_lines(step[key].as_array(), what, rel.as_deref());
         }
         ok
+    }
+
+    /// The import report's errors or warnings: the first few, each once
+    fn report_lines(&self, items: Option<&Vec<Value>>, what: &str, report: Option<&str>) {
+        const SHOWN: usize = 5;
+        let mut seen: Vec<(&str, usize)> = Vec::new();
+        for m in items.into_iter().flatten().filter_map(Value::as_str) {
+            match seen.iter_mut().find(|(k, _)| *k == m) {
+                Some(s) => s.1 += 1,
+                None => seen.push((m, 1)),
+            }
+        }
+        for (m, n) in seen.iter().take(SHOWN) {
+            let times = if *n > 1 {
+                format!(" ({n} times)")
+            } else {
+                String::new()
+            };
+            (self.log)(Level::Info, format!("pcbferry: {what}: {m}{times}"));
+        }
+        if seen.len() > SHOWN {
+            (self.log)(
+                Level::Info,
+                format!(
+                    "pcbferry: ... and {} more {what}s in {}",
+                    seen.len() - SHOWN,
+                    report.unwrap_or("the import report")
+                ),
+            );
+        }
     }
 
     fn check(
@@ -251,10 +293,10 @@ impl Run<'_> {
         }
         self.steps.push(entry);
         if !ok {
-            (self.log)(format!(
-                "pcbferry: error: {name} failed (exit {})",
-                code_text(code)
-            ));
+            (self.log)(
+                Level::Failure,
+                format!("pcbferry: error: {name} failed (exit {})", code_text(code)),
+            );
         }
         ok
     }
@@ -279,7 +321,7 @@ impl Run<'_> {
                     .map(|r| json!({"rule": r.name, "kind": r.kind, "why": r.reason.clone().unwrap_or_default()}))
                     .collect();
                 let n = |k: &str| counts.get(k).and_then(Value::as_u64).unwrap_or(0);
-                (self.log)(format!(
+                (self.log)(Level::Info, format!(
                     "pcbferry: custom rules: {} written to {}, {} imported as board settings and netclasses",
                     n("translated"),
                     dru.file_name().unwrap_or_default().to_string_lossy(),
@@ -290,9 +332,10 @@ impl Run<'_> {
                 e.insert("untranslated".into(), json!(untranslated));
             }
             Err(err) => {
-                (self.log)(format!(
-                    "pcbferry: warning: custom rules not written ({err})"
-                ));
+                (self.log)(
+                    Level::Info,
+                    format!("pcbferry: warning: custom rules not written ({err})"),
+                );
                 e.insert("ok".into(), json!(false));
                 e.insert("errors".into(), json!([err.to_string()]));
             }
@@ -325,10 +368,10 @@ fn missing_documents_step(
         let msg = format!("{name} lists {rel}, which was not found");
         let ext = listed_ext(rel);
         let used = ext == "pcbdoc" || (SCH_IMPORT_DOCUMENTS.contains(&ext.as_str()) && !sch_import);
-        log(format!(
-            "pcbferry: {}: {msg}",
-            if used { "warning" } else { "note" }
-        ));
+        log(
+            Level::Info,
+            format!("pcbferry: {}: {msg}", if used { "warning" } else { "note" }),
+        );
         if used {
             warnings.push(msg);
         } else {
@@ -354,7 +397,7 @@ fn missing_documents_step(
                 format!("; next to the project: {}", nearby.join(", "))
             }
         );
-        log(format!("pcbferry: warning: {msg}"));
+        log(Level::Info, format!("pcbferry: warning: {msg}"));
         warnings.push(msg);
     }
     json!({"step": "project documents", "input": s(prjpcb), "ok": true,
@@ -387,6 +430,110 @@ fn write_summary(reports: &Path, summary: &Value) {
         reports.join("summary.json"),
         serde_json::to_string_pretty(summary).unwrap_or_default() + "\n",
     );
+}
+
+fn file_name(p: &Path) -> String {
+    p.file_name()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .into_owned()
+}
+
+fn plural(n: usize, one: &str, many: &str) -> String {
+    format!("{n} {}", if n == 1 { one } else { many })
+}
+
+/// "N errors, M warnings", from a report's violations
+fn severities(violations: &[Value]) -> String {
+    let count = |s: &str| violations.iter().filter(|v| v["severity"] == s).count();
+    let (errors, warnings) = (count("error"), count("warning"));
+    let mut parts = vec![
+        plural(errors, "error", "errors"),
+        plural(warnings, "warning", "warnings"),
+    ];
+    if errors + warnings < violations.len() {
+        parts.push(format!("{} other", violations.len() - errors - warnings));
+    }
+    parts.join(", ")
+}
+
+/// The three most frequent types: "69 endpoint_off_grid, 6 power_pin_not_driven, ..."
+fn top_types(violations: &[Value]) -> String {
+    let mut types = by_type(violations);
+    // A stable sort: equal counts keep the report's order
+    types.sort_by_key(|t| std::cmp::Reverse(t.1));
+    let mut top: Vec<String> = types
+        .iter()
+        .take(3)
+        .map(|(t, n)| format!("{n} {t}"))
+        .collect();
+    if types.len() > 3 {
+        top.push("...".into());
+    }
+    top.join(", ")
+}
+
+/// A few lines on what --check found: the ERC, DRC and schematic parity counts, from the
+/// reports the checks wrote, and where those are
+pub fn check_lines(summary: &Value, out: &Path) -> Vec<String> {
+    let steps = summary["steps"].as_array().cloned().unwrap_or_default();
+    let step = |name: &str| steps.iter().find(|s| s["step"] == name);
+    let mut lines = Vec::new();
+    let mut reports = Vec::new();
+    for (name, label) in [("sch erc", "ERC"), ("pcb drc", "DRC")] {
+        let Some(st) = step(name) else {
+            continue;
+        };
+        if st["ok"] != json!(true) {
+            lines.push(format!("pcbferry: {label}: failed, no report"));
+            continue;
+        }
+        let path = PathBuf::from(st["output"].as_str().unwrap_or_default());
+        reports.push(file_name(&path));
+        let report = read_report(&path);
+        let violations = if name == "sch erc" {
+            erc_violations(&report)
+        } else {
+            report["violations"].as_array().cloned().unwrap_or_default()
+        };
+        let mut line = format!(
+            "pcbferry: {label}: {}",
+            plural(violations.len(), "violation", "violations")
+        );
+        if !violations.is_empty() {
+            line += &format!(" ({})", severities(&violations));
+        }
+        if name == "pcb drc" {
+            let unconnected = report["unconnected_items"].as_array().map_or(0, Vec::len);
+            line += &format!(
+                ", {}",
+                plural(unconnected, "unconnected item", "unconnected items")
+            );
+        }
+        if !violations.is_empty() {
+            line += &format!("; {}", top_types(&violations));
+        }
+        lines.push(line);
+        // DRC compares the board with the schematic when there is one
+        if let (Some(parity), Some(_)) = (report["schematic_parity"].as_array(), step("sch erc")) {
+            let mut line = format!(
+                "pcbferry: schematic parity: {}",
+                plural(parity.len(), "issue", "issues")
+            );
+            if !parity.is_empty() {
+                line += &format!("; {}", top_types(parity));
+            }
+            lines.push(line);
+        }
+    }
+    if !reports.is_empty() {
+        lines.push(format!(
+            "pcbferry: check reports: {}/import-reports/{}",
+            file_name(out),
+            reports.join(", ")
+        ));
+    }
+    lines
 }
 
 fn code_text(code: Option<i32>) -> String {
@@ -451,7 +598,7 @@ pub fn convert(
             } else if let Some(first) = boards.first() {
                 pcb_src = Some(first.clone());
                 if boards.len() > 1 {
-                    log(format!(
+                    log(Level::Info, format!(
                         "pcbferry: warning: project lists {} boards; converting {} (choose another with --board)",
                         boards.len(),
                         first.file_name().unwrap().to_string_lossy()
@@ -477,7 +624,7 @@ pub fn convert(
                 step.insert("errors".into(), json!([msg]));
                 let summary = summary(&src, &out, &name, opts, r.steps, false);
                 write_summary(&reports, &summary);
-                log(format!("pcbferry: error: {msg}"));
+                log(Level::Failure, format!("pcbferry: error: {msg}"));
                 return Ok(Outcome {
                     ok: false,
                     out,
@@ -497,6 +644,10 @@ pub fn convert(
     // board part with the same reference in NAME.kicad_pcb. Both write their settings (rules,
     // netclasses, libraries) to NAME.kicad_pro.
     if let Some(pcb) = &pcb_src {
+        log(
+            Level::Info,
+            format!("pcbferry: importing the board {}", file_name(pcb)),
+        );
         // Before the import, so --fill-zones fills planes with Altium's plane rules
         if !opts.no_custom_rules {
             r.rules(pcb, &out.join(format!("{name}.kicad_dru")));
@@ -514,6 +665,10 @@ pub fn convert(
         ok &= r.import("pcb", pcb, &kicad_pcb, &reports, &extra);
     }
     if let Some(sch) = &sch_src {
+        log(
+            Level::Info,
+            format!("pcbferry: importing the schematics of {}", file_name(sch)),
+        );
         ok &= r.import("sch", sch, &kicad_sch, &reports, &[]);
     }
     // The second import rewrites the library tables and leaves .bak copies of tables the first
@@ -527,6 +682,21 @@ pub fn convert(
     }
 
     if opts.check && ok {
+        let checks: Vec<&str> = [
+            sch_src.is_some().then_some("netlist, ERC"),
+            pcb_src.is_some().then_some(if sch_src.is_some() {
+                "DRC with schematic parity"
+            } else {
+                "DRC"
+            }),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
+        log(
+            Level::Info,
+            format!("pcbferry: checking: {}", checks.join(", ")),
+        );
         if sch_src.is_some() {
             let net = reports.join(format!("{name}.net"));
             let args = ["sch", "export", "netlist", "-o"]
@@ -572,6 +742,9 @@ pub fn convert(
         .map(|s| s["errors"].as_array().map_or(0, Vec::len))
         .sum();
     if opts.check {
+        for line in check_lines(&summary, &out) {
+            log(Level::Info, line);
+        }
         let expected: Vec<&str> = [
             sch_src.is_some().then_some("sch erc"),
             pcb_src.is_some().then_some("pcb drc"),
@@ -586,7 +759,10 @@ pub fn convert(
             .filter_map(|s| s["step"].as_str())
             .collect();
         if checked.len() != expected.len() || !expected.iter().all(|e| checked.contains(e)) {
-            log("pcbferry: library links: not checked (a step failed)".into());
+            log(
+                Level::Info,
+                "pcbferry: library links: not checked (a step failed)".into(),
+            );
         } else {
             let mut issues: Vec<(String, u64)> = Vec::new();
             for st in steps {
@@ -599,17 +775,20 @@ pub fn convert(
                 }
             }
             let text: Vec<String> = issues.iter().map(|(t, n)| format!("{n} {t}")).collect();
-            log(format!(
-                "pcbferry: library links: {}",
-                if text.is_empty() {
-                    "all clean".into()
-                } else {
-                    text.join(", ")
-                }
-            ));
+            log(
+                Level::Info,
+                format!(
+                    "pcbferry: library links: {}",
+                    if text.is_empty() {
+                        "all clean".into()
+                    } else {
+                        text.join(", ")
+                    }
+                ),
+            );
         }
     }
-    log(format!(
+    log(Level::Info, format!(
         "pcbferry: {}: {} ({warnings} warnings, {errors} errors; see {}/import-reports/summary.json)",
         if ok { "done" } else { "FAILED" },
         out.display(),
@@ -713,7 +892,7 @@ mod tests {
             .map(String::from)
             .into();
         let lines = std::sync::Mutex::new(Vec::new());
-        let log = |l: String| lines.lock().unwrap().push(l);
+        let log = |_: Level, l: String| lines.lock().unwrap().push(l);
         let step = missing_documents_step(&prj, &missing, true, false, &log);
         let sch = missing_documents_step(&prj, &missing, false, true, &log);
         let _ = std::fs::remove_dir_all(&dir);
@@ -746,5 +925,42 @@ mod tests {
         );
         let summary = json!({"options": {}, "steps": [step]});
         assert_eq!(notes(&summary).len(), 3);
+    }
+
+    #[test]
+    fn check_summary() {
+        let dir = std::env::temp_dir().join(format!("pcbferry-checks-{}", std::process::id()));
+        let reports = dir.join("import-reports");
+        std::fs::create_dir_all(&reports).unwrap();
+        let v = |t: &str, s: &str| json!({"type": t, "severity": s});
+        let erc = json!({"sheets": [{"violations": [v("pin_not_connected", "error")]},
+                                    {"violations": [v("endpoint_off_grid", "warning"),
+                                                    v("endpoint_off_grid", "warning")]}]});
+        let drc = json!({"violations": [v("clearance", "error"), v("silk_overlap", "warning"),
+                                        v("text_height", "warning"), v("via_diameter", "error"),
+                                        v("silk_overlap", "warning")],
+                         "unconnected_items": [v("unconnected_items", "error")],
+                         "schematic_parity": []});
+        std::fs::write(reports.join("erc.json"), erc.to_string()).unwrap();
+        std::fs::write(reports.join("drc.json"), drc.to_string()).unwrap();
+        let out = |f: &str| s(&reports.join(f));
+        let summary = json!({"steps": [
+            {"step": "sch erc", "ok": true, "output": out("erc.json")},
+            {"step": "pcb drc", "ok": true, "output": out("drc.json")},
+        ]});
+        let lines = check_lines(&summary, &dir.join("board"));
+        let failed = json!({"steps": [{"step": "sch erc", "ok": false, "output": out("x")}]});
+        let failed = check_lines(&failed, &dir.join("board"));
+        let _ = std::fs::remove_dir_all(&dir);
+        assert_eq!(
+            lines,
+            [
+                "pcbferry: ERC: 3 violations (1 error, 2 warnings); 2 endpoint_off_grid, 1 pin_not_connected",
+                "pcbferry: DRC: 5 violations (2 errors, 3 warnings), 1 unconnected item; 2 silk_overlap, 1 clearance, 1 text_height, ...",
+                "pcbferry: schematic parity: 0 issues",
+                "pcbferry: check reports: board/import-reports/erc.json, drc.json",
+            ]
+        );
+        assert_eq!(failed, ["pcbferry: ERC: failed, no report"]);
     }
 }

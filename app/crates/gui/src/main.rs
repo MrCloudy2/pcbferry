@@ -237,7 +237,8 @@ impl App {
                 let _ = tx.send(m);
                 ctx.request_repaint();
             };
-            let log = |line: String| send(Msg::Log(line));
+            // The window's log shows everything, the kicad-cli commands and output too
+            let log = |_: pcbferry_core::run::Level, line: String| send(Msg::Log(line));
             let engine = match (need_engine, engine) {
                 (true, None) => match download(&send) {
                     Ok(e) => {

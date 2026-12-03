@@ -6,7 +6,7 @@ macOS and Windows, converting Altium → KiCad and KiCad → Altium.
 | Crate | |
 |---|---|
 | `crates/core` (pcbferry-core) | The conversions. `a2k`: Altium → KiCad, a port of the [`pcbferry`](../pcbferry) script (the same kicad-cli steps, files and `import-reports/summary.json`). `rules`: the custom-rules translator, a port of [`pcbferry_dru.py`](../pcbferry_dru.py). `engine`: finding (bundled or downloaded), downloading (the release's `engine.json`, SHA-256 checked) and unpacking the engine. `k2a`: KiCad → Altium with [kicad2altium](../k2a/README.md) and its read-back checks. `update`: the check for a newer release. |
-| `crates/cli` (pcbferry) | The script's options, plus KiCad inputs, `--install-engine`, `--check-update` and `--custom-rules BOARD.PcbDoc`. |
+| `crates/cli` (pcbferry) | The script's options, plus KiCad inputs, `--verbose`, `--install-engine`, `--check-update` and `--custom-rules BOARD.PcbDoc`. |
 | `crates/gui` (pcbferry-app) | egui/eframe with native file dialogs (rfd). `pcbferry-app DESIGN` starts with that design chosen; `--convert` also starts converting it. |
 
 Altium → KiCad needs the engine: pcbferry's patched kicad-cli, built for each platform with
@@ -24,6 +24,31 @@ KiCad → Altium needs no engine, except to check the result. The engine used is
 5. otherwise (a cargo-built binary) the app downloads that engine on first use, from the
    release's `engine.json` (SHA-256 checked); `pcbferry --install-engine` does it from the
    command line.
+
+## Command line
+
+`pcbferry [options] INPUT OUTPUT_DIR` (`pcbferry --help` lists the options). Altium → KiCad
+prints one line for each step (importing the board, the schematics, checking) and pcbferry's
+notes, warnings and errors, then where the result is:
+
+```
+pcbferry: note: ATTiny85.PrjPcb lists ATTiny85.OutJob, which was not found
+pcbferry: importing the board ATTiny85.PcbDoc
+pcbferry: custom rules: 1 written to ATTiny85.kicad_dru, 12 imported as board settings and netclasses
+pcbferry: importing the schematics of ATTiny85.PrjPcb
+pcbferry: checking: netlist, ERC, DRC with schematic parity
+pcbferry: ERC: 78 violations (6 errors, 72 warnings); 69 endpoint_off_grid, 6 power_pin_not_driven, 3 unconnected_wire_endpoint
+pcbferry: DRC: 204 violations (33 errors, 171 warnings), 0 unconnected items; 101 silk_over_copper, 34 silk_overlap, 30 text_height, ...
+pcbferry: schematic parity: 36 issues; 19 net_conflict, 17 footprint_symbol_field_mismatch
+pcbferry: check reports: attiny/import-reports/erc.json, drc.json
+pcbferry: library links: all clean
+pcbferry: done: /home/me/attiny (2 warnings, 0 errors; see attiny/import-reports/summary.json)
+```
+
+The ERC, DRC and schematic parity lines come with `--check`, counted from the reports in
+`OUTPUT_DIR/import-reports`. `-v` (`--verbose`) also shows each kicad-cli command pcbferry runs
+and everything it prints. Without it, a step that fails still shows its command and output.
+The app's log shows all of it.
 
 ## Packages
 
@@ -85,6 +110,7 @@ desktop's own file dialogs through the XDG portal.
 With an engine archive, `PCBFERRY_TEST_ENGINE_ARCHIVE=…/pcbferry-engine-linux-x86_64.tar.xz
 cargo test --release --test engine` unpacks it with the app's own code and runs its kicad-cli.
 `tests/script_parity.py` runs the script and the Rust converter on Altium projects with one
-engine and checks that they run the same commands and write the same files, summaries and
-custom rules (CI does this for every change). kicad-cli's ERC and DRC counts vary by a few
-percent between runs of the same command, so those are printed, not compared.
+engine (the Rust one with `--verbose`, so it prints its kicad-cli commands) and checks that
+they run the same commands and write the same files, summaries and custom rules (CI does this
+for every change). kicad-cli's ERC and DRC counts vary by a few percent between runs of the
+same command, so those are printed, not compared.

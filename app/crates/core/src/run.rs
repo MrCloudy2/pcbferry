@@ -3,11 +3,22 @@
 use std::io::{BufRead, BufReader, Read};
 use std::process::{Command, Stdio};
 
-/// Where progress goes: the terminal for the command line, the window for the app
-pub type Log<'a> = &'a (dyn Fn(String) + Sync);
+/// What a log line is, so each front end can choose what to show
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Level {
+    /// pcbferry's own progress, notes, warnings and results
+    Info,
+    /// A command pcbferry runs (`$ kicad-cli ...`) and, indented, what it prints
+    Detail,
+    /// A step failed (or couldn't start): the details just before it say why
+    Failure,
+}
 
-/// Run `cmd`; every non-empty line it prints goes to `log`, indented. Returns the exit code
-/// (None when it couldn't start or was killed by a signal).
+/// Where progress goes: the terminal for the command line, the window for the app
+pub type Log<'a> = &'a (dyn Fn(Level, String) + Sync);
+
+/// Run `cmd`; every non-empty line it prints goes to `log`, indented, as a detail. Returns the
+/// exit code (None when it couldn't start or was killed by a signal).
 pub fn run(mut cmd: Command, log: Log) -> Option<i32> {
     cmd.stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -21,10 +32,13 @@ pub fn run(mut cmd: Command, log: Log) -> Option<i32> {
     let mut child = match cmd.spawn() {
         Ok(c) => c,
         Err(e) => {
-            log(format!(
-                "pcbferry: error: couldn't start {}: {e}",
-                cmd.get_program().to_string_lossy()
-            ));
+            log(
+                Level::Failure,
+                format!(
+                    "pcbferry: error: couldn't start {}: {e}",
+                    cmd.get_program().to_string_lossy()
+                ),
+            );
             return None;
         }
     };
@@ -49,7 +63,7 @@ fn lines(r: impl Read, log: Log) {
                 let line = String::from_utf8_lossy(&buf);
                 let line = line.trim_end();
                 if !line.trim().is_empty() {
-                    log(format!("  {line}"));
+                    log(Level::Detail, format!("  {line}"));
                 }
             }
         }
