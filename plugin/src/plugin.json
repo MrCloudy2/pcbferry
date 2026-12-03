@@ -2,7 +2,7 @@
   "$schema": "https://go.kicad.org/api/schemas/v1",
   "identifier": "io.github.mrcloudy2.pcbferry",
   "name": "pcbferry",
-  "description": "Convert Altium Designer projects to KiCad",
+  "description": "Convert Altium Designer projects to KiCad, and KiCad projects to Altium",
   "runtime": {
     "type": "exec"
   },
@@ -24,6 +24,25 @@
       "icons-dark": [
         "icons/pcbferry-24.png",
         "icons/pcbferry-48.png"
+      ]
+    },
+    {
+      "identifier": "export-altium",
+      "name": "Export to Altium",
+      "description": "Convert the open KiCad project to an Altium project (PcbDoc, SchDocs, .PrjPcb) with pcbferry",
+      "show-button": true,
+      "scopes": [
+        "pcb",
+        "schematic"
+      ],
+      "entrypoint": "pcbferry-export.sh",
+      "icons-light": [
+        "icons/pcbferry-export-24.png",
+        "icons/pcbferry-export-48.png"
+      ],
+      "icons-dark": [
+        "icons/pcbferry-export-24.png",
+        "icons/pcbferry-export-48.png"
       ]
     }
   ]

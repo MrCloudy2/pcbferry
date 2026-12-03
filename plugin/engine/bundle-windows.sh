@@ -2,12 +2,13 @@
 # Pack a Windows build of the patched kicad-cli (MSYS2 UCRT64) into a self-contained
 # engine: the program, its kifaces and every DLL it loads from MSYS2, next to each other.
 #
-#     plugin/engine/bundle-windows.sh BUILD_DIR SOURCE_DIR OUT.tar.xz
+#     plugin/engine/bundle-windows.sh BUILD_DIR SOURCE_DIR OUT.tar.xz PCBFERRY_EXE
 #
 # Runs in an MSYS2 UCRT64 shell. Windows finds DLLs in the program's own folder first,
-# so the engine needs nothing installed.
+# so the engine needs nothing installed. PCBFERRY_EXE is the app's command line (KiCad ->
+# Altium, cargo-built for MSVC with a static CRT): bin/pcbferry.exe.
 set -euo pipefail -x
-build=$1 src=$2 out=$(realpath -m "$3")
+build=$1 src=$2 out=$(realpath -m "$3") pcbferry=$4
 E=$(mktemp -d)/pcbferry-engine
 mkdir -p "$E/bin" "$E/share/kicad/template" "$E/share/kicad/schemas" "$E/share/doc/pcbferry"
 
@@ -34,10 +35,14 @@ while [ ${#todo[@]} -gt 0 ]; do
 done
 find "$E/bin" -maxdepth 1 -type f | wc -l
 
+# KiCad -> Altium, after the DLL search: it loads only Windows' own DLLs
+cp "$pcbferry" "$E/bin/pcbferry.exe"
+
 cp "$src/resources/project_template/kicad.kicad_pro" "$E/share/kicad/template/"
 cp "$src"/api/schemas/*.json "$src"/resources/schemas/*.json "$E/share/kicad/schemas/"
 cp "$src"/LICENSE* "$E/share/doc/pcbferry/"
 
 timeout 300 "$E/bin/kicad-cli.exe" version
+timeout 60 "$E/bin/pcbferry.exe" --version
 tar -C "$(dirname "$E")" -cf - pcbferry-engine | xz -9 -T0 > "$out"
 ls -la "$out"

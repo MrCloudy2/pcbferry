@@ -56,6 +56,8 @@ unpack_engine() {  # DIR
         *) tar -xf "$engine" -C "$work" ;;
     esac
     [ -d "$work/pcbferry-engine/bin" ] || { echo "package.sh: $engine holds no pcbferry-engine/bin" >&2; exit 1; }
+    # The engine's own pcbferry (for the KiCad plugin): the app has its own, next to it
+    rm -f "$work/pcbferry-engine/bin/pcbferry" "$work/pcbferry-engine/bin/pcbferry.exe"
     mv "$work/pcbferry-engine" "$1/engine"
 }
 

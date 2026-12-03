@@ -197,9 +197,12 @@ def convert(cli: Path, src: Path, out: Path, board: Path | None = None,
 
 
 def open_project() -> Path | None:
-    """The .kicad_pro open in the KiCad that started us (KiCad sets KIPRJMOD to its folder)."""
+    """The .kicad_pro open in the KiCad that started us: KiCad sets KIPRJMOD to its folder,
+    and keeps a lock file next to the open project (which tells several apart)."""
     folder = os.environ.get("KIPRJMOD")
     projects = sorted(Path(folder).glob("*.kicad_pro")) if folder else []
+    if len(projects) > 1:
+        projects = [p for p in projects if p.with_name(f"~{p.name}.lck").exists()]
     return projects[0] if len(projects) == 1 else None
 
 

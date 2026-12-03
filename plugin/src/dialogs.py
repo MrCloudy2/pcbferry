@@ -44,10 +44,10 @@ def _tk():
     return root
 
 
-def choose_file(prompt: str, start: str, patterns: list[str]) -> str | None:
-    """A file to open; patterns like '*.PrjPcb'."""
+def choose_file(prompt: str, start: str, patterns: list[str], kind: str = "Altium files") -> str | None:
+    """A file to open; patterns like '*.PrjPcb', `kind` names them."""
     if sys.platform == "win32":
-        flt = "Altium files|" + ";".join(patterns) + "|All files|*.*"
+        flt = f"{kind}|" + ";".join(patterns) + "|All files|*.*"
         r = _ps("$d = New-Object System.Windows.Forms.OpenFileDialog; "
                 f"$d.Title = {_ps_str(prompt)}; $d.Filter = {_ps_str(flt)}; "
                 f"$d.InitialDirectory = {_ps_str(start)}; "
@@ -61,16 +61,16 @@ def choose_file(prompt: str, start: str, patterns: list[str]) -> str | None:
     tool = _linux_tool()
     if tool == "kdialog":
         r = _run(["kdialog", "--title", TITLE, "--getopenfilename", start,
-                  " ".join(patterns) + " |Altium files"])
+                  " ".join(patterns) + f" |{kind}"])
         return r.stdout.strip() or None
     if tool == "zenity":
         r = _run(["zenity", "--file-selection", "--title", prompt, f"--filename={start}/",
-                  "--file-filter=Altium files | " + " ".join(patterns + [p.lower() for p in patterns])])
+                  f"--file-filter={kind} | " + " ".join(patterns + [p.lower() for p in patterns])])
         return r.stdout.strip() or None
     from tkinter import filedialog
     root = _tk()
     path = filedialog.askopenfilename(parent=root, title=prompt, initialdir=start,
-                                      filetypes=[("Altium files", " ".join(patterns))])
+                                      filetypes=[(kind, " ".join(patterns))])
     root.destroy()
     return path or None
 
