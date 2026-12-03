@@ -55,10 +55,10 @@ case "${1:-}" in
         ;;
 esac
 
-[ -x "$here/pcbferry-app" ] && [ -d "$here/engine" ] || {
+if ! [ -x "$here/pcbferry-app" ] || ! [ -d "$here/engine" ]; then
     echo "install.sh: run it from the unpacked pcbferry-app folder" >&2
     exit 1
-}
+fi
 if [ "$here" = "$LIB" ]; then
     echo "install.sh: this is the installed copy; run the one in the unpacked folder" >&2
     exit 1
