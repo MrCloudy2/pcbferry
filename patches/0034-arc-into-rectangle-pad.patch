@@ -1,0 +1,19 @@
+diff --git a/libs/kimath/src/geometry/shape_collisions.cpp b/libs/kimath/src/geometry/shape_collisions.cpp
+index 6ab3034..08a1f8f 100644
+--- a/libs/kimath/src/geometry/shape_collisions.cpp
++++ b/libs/kimath/src/geometry/shape_collisions.cpp
+@@ -683,6 +683,14 @@ static inline bool Collide( const SHAPE_ARC& aA, const SHAPE_RECT& aB, int aClea
+         return retval;
+     }
+ 
++    // NearestPoints() below keeps the first edge that comes within half the arc's width, then
++    // measures from points moved half a width towards it, which can overshoot that edge: an arc
++    // ending on the centre of a small pad can then miss the pad while it crosses another edge,
++    // and stays unconnected (0.4693 mm fan-out arcs into 0.45 x 0.40 mm pads). The outline
++    // tests every edge with the arc's width, as for rounded rectangles; it has no MTV.
++    if( !aMTV )
++        return Collide( aA, aB.Outline(), aClearance, aActual, aLocation, aMTV );
++
+     VECTOR2I ptA, ptB;
+     int64_t  dist_sq = std::numeric_limits<int64_t>::max();
+     aA.NearestPoints( aB, ptA, ptB, dist_sq );
