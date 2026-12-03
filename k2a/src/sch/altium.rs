@@ -280,6 +280,10 @@ impl Out<'_> {
     }
 
     fn component(&mut self, s: &Symbol, lib: &LibSymbol, reference: &str, libref: Option<&str>) {
+        // A symbol placed as unit 0 (schematics imported from Altium have them) selects no unit: KiCad draws, and connects, every unit's items on it. Altium numbers
+        // parts from 1 and shows a component only the items of its current part, so it becomes
+        // part 1 with all of them
+        let unit = s.unit.max(1);
         let tr = symbol_transform(s);
         let place = |q: P| tr.apply(q) + s.at;
         let (orient, mirrored) = altium_orientation(tr);
@@ -301,7 +305,7 @@ impl Out<'_> {
         if s.style > 1 {
             c.num("DisplayMode", s.style - 1);
         }
-        c.num("CurrentPartId", s.unit);
+        c.num("CurrentPartId", unit);
         if !lib_name.is_empty() {
             c.set("SourceLibraryName", format!("{lib_name}.SchLib"));
         }
@@ -315,7 +319,7 @@ impl Out<'_> {
         }
         let ci = self.push(c);
         self.report.components += 1;
-        let part = s.unit as i64;
+        let part = unit as i64;
         let mode = |p: &mut Props| {
             if s.style > 1 {
                 p.num("OwnerPartDisplayMode", s.style - 1);
@@ -323,7 +327,7 @@ impl Out<'_> {
         };
 
         let mine = |d: &&super::kicad::Drawn| {
-            (d.unit == 0 || d.unit == s.unit) && (d.style == 0 || d.style == s.style)
+            (s.unit == 0 || d.unit == 0 || d.unit == s.unit) && (d.style == 0 || d.style == s.style)
         };
         // KiCad joins pins stacked on one point; Altium joins a hidden pin to nothing there, so
         // a hidden pin under a shown one is shown too (it draws on top of it)
@@ -1836,6 +1840,37 @@ mod tests {
                 assert_eq!(back, t, "{angle} {mirror:?}");
             }
         }
+    }
+
+    /// The records of one kind in the SchDoc's FileHeader, as text
+    fn records(doc: &Doc, kind: i32) -> Vec<String> {
+        let text = String::from_utf8_lossy(&doc.streams["FileHeader"]).to_string();
+        text.split('\0')
+            .filter(|r| r.contains(&format!("|RECORD={kind}|")))
+            .map(str::to_string)
+            .collect()
+    }
+
+    #[test]
+    fn unit_zero_symbol_keeps_its_pins() {
+        // J1 is placed as unit 0 (#37): its pins are part 1's, as U1's (unit 1) are
+        let sch =
+            crate::sch::kicad::read(include_str!("../../tests/data/unit-zero.kicad_sch")).unwrap();
+        let path = format!("/{}", sch.uuid);
+        let (doc, report) = convert(&sch, &path, &[], false, &HashMap::new());
+        assert_eq!(report.components, 2);
+        let comps = records(&doc, 1);
+        assert_eq!(comps.len(), 2);
+        assert!(
+            comps.iter().all(|c| c.contains("|CurrentPartId=1|")),
+            "{comps:?}"
+        );
+        let pins = records(&doc, 2);
+        assert_eq!(pins.len(), 4, "{pins:?}");
+        assert!(
+            pins.iter().all(|p| p.contains("|OwnerPartId=1|")),
+            "{pins:?}"
+        );
     }
 
     #[test]
