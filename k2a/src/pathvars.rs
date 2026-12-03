@@ -1,7 +1,8 @@
 //! ${VARIABLES} in KiCad paths (a 3D model's file), resolved from, in order: the environment, the
 //! project's text variables, then the path variables in the user's KiCad settings (Preferences »
 //! Configure Paths: `environment.vars` in kicad_common.json, in the settings folder of the KiCad
-//! version that saved the board). ${KIPRJMOD} is the project's folder.
+//! version that saved the board). ${KIPRJMOD} is the project's folder; ${KICADn_3RD_PARTY}
+//! (packages KiCad's Plugin and Content Manager installs) defaults to its folder as in KiCad.
 
 use crate::project::Project;
 use serde_json::Value;
@@ -21,6 +22,8 @@ pub struct PathVars {
     pub settings: HashMap<String, String>,
     /// The kicad_common.json they come from
     pub settings_file: Option<PathBuf>,
+    /// KiCad's folder for the user's own files, a folder per version inside (3rdparty in it)
+    pub documents: Option<PathBuf>,
 }
 
 impl PathVars {
@@ -37,6 +40,7 @@ impl PathVars {
                 .unwrap_or_default(),
             settings: file.as_deref().map(read_settings).unwrap_or_default(),
             settings_file: file,
+            documents: documents_root(&env, std::env::consts::OS),
         }
     }
 
@@ -56,6 +60,43 @@ impl PathVars {
             .into_iter()
             .find_map(|m| m.get(name).filter(|v| !v.is_empty()))
             .cloned()
+            .or_else(|| self.third_party(name))
+    }
+
+    /// ${KICADn_3RD_PARTY} that nothing sets: as KiCad, another version's from the settings, else
+    /// KiCad's default folder (DOCUMENTS/n.0/3rdparty, else the newest version's), if it exists
+    fn third_party(&self, name: &str) -> Option<String> {
+        let n: u32 = name
+            .strip_prefix("KICAD")?
+            .strip_suffix("_3RD_PARTY")?
+            .parse()
+            .ok()?;
+        let mut set: Vec<(u32, &String)> = self
+            .settings
+            .iter()
+            .filter(|(_, v)| !v.is_empty())
+            .filter_map(|(k, v)| {
+                let m = k.strip_prefix("KICAD")?.strip_suffix("_3RD_PARTY")?;
+                Some((m.parse().ok()?, v))
+            })
+            .collect();
+        set.sort_by_key(|a| std::cmp::Reverse(a.0));
+        if let Some((_, v)) = set.first() {
+            return Some(v.to_string());
+        }
+        let docs = self.documents.as_ref()?;
+        let mut dirs = vec![docs.join(format!("{n}.0")).join("3rdparty")];
+        let mut versions: Vec<((u32, u32), PathBuf)> = std::fs::read_dir(docs)
+            .into_iter()
+            .flatten()
+            .flatten()
+            .filter_map(|e| Some((version_of(&e.file_name().to_string_lossy())?, e.path())))
+            .collect();
+        versions.sort_by_key(|a| std::cmp::Reverse(a.0));
+        dirs.extend(versions.into_iter().map(|(_, d)| d.join("3rdparty")));
+        dirs.into_iter()
+            .find(|d| d.is_dir())
+            .map(|d| d.to_string_lossy().into_owned())
     }
 
     /// `text` with each ${NAME} and $(NAME) replaced by its value (values may hold variables too);
@@ -126,6 +167,32 @@ impl PathVars {
     }
 }
 
+/// A settings folder's version: "9.0" -> (9, 0)
+fn version_of(s: &str) -> Option<(u32, u32)> {
+    let (a, b) = s.split_once('.')?;
+    Some((a.parse().ok()?, b.parse().ok()?))
+}
+
+/// Where KiCad keeps the user's own files (libraries, 3rdparty), a folder per version inside:
+/// $KICAD_DOCUMENTS_HOME/kicad, else Linux $XDG_DATA_HOME/kicad or ~/.local/share/kicad, macOS
+/// and Windows ~/Documents/KiCad
+pub fn documents_root(env: &dyn Fn(&str) -> Option<OsString>, os: &str) -> Option<PathBuf> {
+    let set = |k: &str| env(k).filter(|v| !v.is_empty()).map(PathBuf::from);
+    let pretty = matches!(os, "windows" | "macos");
+    let name = if pretty { "KiCad" } else { "kicad" };
+    if let Some(d) = set("KICAD_DOCUMENTS_HOME") {
+        return Some(d.join(name));
+    }
+    let base = match os {
+        "windows" => set("USERPROFILE")?.join("Documents"),
+        "macos" => set("HOME")?.join("Documents"),
+        _ => set("XDG_DATA_HOME")
+            .filter(|p| p.is_absolute())
+            .or_else(|| set("HOME").map(|h| h.join(".local/share")))?,
+    };
+    Some(base.join(name))
+}
+
 fn library_version(name: &str) -> Option<u32> {
     name.strip_prefix("KICAD")?
         .strip_suffix("_3DMODEL_DIR")?
@@ -185,17 +252,13 @@ pub fn kicad_common(
             }
         }
     }
-    let num = |s: &str| -> Option<(u32, u32)> {
-        let (a, b) = s.split_once('.')?;
-        Some((a.parse().ok()?, b.parse().ok()?))
-    };
     roots
         .iter()
         .filter_map(|r| std::fs::read_dir(r).ok())
         .flatten()
         .flatten()
         .filter_map(|e| {
-            let v = num(&e.file_name().to_string_lossy())?;
+            let v = version_of(&e.file_name().to_string_lossy())?;
             let f = e.path().join("kicad_common.json");
             f.is_file().then_some((v, f))
         })
@@ -235,6 +298,7 @@ mod tests {
             project: m(project),
             settings: m(settings),
             settings_file: None,
+            documents: None,
         }
     }
 
@@ -324,6 +388,41 @@ mod tests {
         for os in ["linux", "macos", "windows"] {
             assert_eq!(settings_roots(&own, os), vec![PathBuf::from("/mine")]);
         }
+    }
+
+    #[test]
+    fn third_party_as_kicad_has_it() {
+        let dir = std::env::temp_dir().join(format!("k2a-pathvars-3rd-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("9.0/3rdparty")).unwrap();
+        std::fs::create_dir_all(dir.join("10.0/3rdparty")).unwrap();
+        std::fs::create_dir_all(dir.join("11.0")).unwrap();
+        let mut v = vars(&[], &[]);
+        v.documents = Some(dir.clone());
+        let at = |p: &str| dir.join(p).to_string_lossy().into_owned();
+        assert_eq!(v.get("KICAD9_3RD_PARTY"), Some(at("9.0/3rdparty")));
+        // KiCad 8's folder isn't there: the newest that is
+        assert_eq!(v.get("KICAD8_3RD_PARTY"), Some(at("10.0/3rdparty")));
+        assert_eq!(v.get("KICAD_3RD_PARTY"), None);
+        // One the settings set, for any version
+        v.settings.insert("KICAD10_3RD_PARTY".into(), "/pcm".into());
+        assert_eq!(v.get("KICAD9_3RD_PARTY").as_deref(), Some("/pcm"));
+        let _ = std::fs::remove_dir_all(&dir);
+
+        let env = |k: &str| (k == "HOME").then(|| OsString::from("/home/u"));
+        assert_eq!(
+            documents_root(&env, "linux"),
+            Some(PathBuf::from("/home/u/.local/share/kicad"))
+        );
+        assert_eq!(
+            documents_root(&env, "macos"),
+            Some(PathBuf::from("/home/u/Documents/KiCad"))
+        );
+        let env = |k: &str| (k == "KICAD_DOCUMENTS_HOME").then(|| OsString::from("/d"));
+        assert_eq!(
+            documents_root(&env, "linux"),
+            Some(PathBuf::from("/d/kicad"))
+        );
     }
 
     #[test]

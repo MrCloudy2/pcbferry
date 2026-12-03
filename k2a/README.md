@@ -37,7 +37,8 @@ kicad2altium --check project.kicad_sch      # compare the netlists
   variables, else the path variables of the user's KiCad settings (Preferences » Configure
   Paths: `kicad_common.json` of the KiCad version that saved the board, in `$KICAD_CONFIG_HOME`
   or `~/.config/kicad/<version>`, `~/Library/Preferences/kicad/<version>`,
-  `%APPDATA%\kicad\<version>`); a model under a variable nothing defines is noted with its name
+  `%APPDATA%\kicad\<version>`), and `${KICADn_3RD_PARTY}` at KiCad's default; a model under
+  a variable nothing defines is noted with its name
 - Copper zones as polygons, with their fill
 - Rule areas as keep-outs (vias, tracks, copper, pads)
 - Net classes (from the `.kicad_pro` next to the board: classes, patterns, assignments) as
