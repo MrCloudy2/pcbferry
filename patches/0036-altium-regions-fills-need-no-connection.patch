@@ -1,16 +1,17 @@
 diff --git a/pcbnew/connectivity/connectivity_data.cpp b/pcbnew/connectivity/connectivity_data.cpp
-index 45321521..220c54da 100644
+index 45321521..655d06f1 100644
 --- a/pcbnew/connectivity/connectivity_data.cpp
 +++ b/pcbnew/connectivity/connectivity_data.cpp
-@@ -275,6 +275,28 @@ void CONNECTIVITY_DATA::internalRecalculateRatsnest( BOARD_COMMIT* aCommit  )
+@@ -275,6 +275,35 @@ void CONNECTIVITY_DATA::internalRecalculateRatsnest( BOARD_COMMIT* aCommit  )
                  continue;
          }
  
-+        // Copper that only conducts needs no connection of its own: copper graphics and pads
-+        // without a number, which is what Altium's regions and fills (free, or in a footprint)
-+        // become. Altium connects through them but never asks for them to be connected, so a
-+        // cluster of nothing else stays out of the ratsnest. With a numbered pad, a track, a
-+        // via or a zone in it, it stays in.
++        // Copper that only conducts needs no connection of its own: copper graphics, and pads
++        // without a number or a hole in a footprint with a reference, which is what Altium's
++        // regions and fills (free, or in a component) become. Altium connects through them but
++        // never asks for them to be connected, so a cluster of nothing else stays out of the
++        // ratsnest. With a numbered pad, a track, a via, a zone, a pad with a hole (a
++        // component's via) or a free pad (a footprint without a reference) in it, it stays in.
 +        if( std::none_of( c->begin(), c->end(),
 +                          []( CN_ITEM* aItem )
 +                          {
@@ -20,7 +21,13 @@ index 45321521..220c54da 100644
 +                                  return false;
 +
 +                              if( parent->Type() == PCB_PAD_T )
-+                                  return !static_cast<const PAD*>( parent )->GetNumber().IsEmpty();
++                              {
++                                  const PAD*       pad = static_cast<const PAD*>( parent );
++                                  const FOOTPRINT* fp = pad->GetParentFootprint();
++
++                                  return !pad->GetNumber().IsEmpty() || pad->HasHole() || !fp
++                                         || fp->GetReference().IsEmpty();
++                              }
 +
 +                              return true;
 +                          } ) )

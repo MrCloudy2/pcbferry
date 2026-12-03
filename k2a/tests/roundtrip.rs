@@ -298,8 +298,9 @@ fn no_net_copper_connects_nothing() {
 /// footprint region (an unnumbered custom pad) on pad 2's land but with pad 1's net is a short,
 /// not an unconnected item, as Altium reports cyber60's S214 and S235 (#28). A region bridging two
 /// pads of its own net still connects them, an isolated filled copper rectangle (an Altium fill)
-/// needs no connection, and an isolated track still does. Needs pcbferry's engine: stock KiCad
-/// 10.0.7 reports 3 unconnected items (the region, the rectangle, the track).
+/// needs no connection, and an isolated track, free pad (a footprint without a reference) and
+/// component via (a pad with a hole and no number) still do. Needs pcbferry's engine: stock KiCad
+/// 10.0.7 reports 5 unconnected items (the region and the rectangle besides those).
 #[test]
 fn region_pad_needs_no_connection() {
     let Some(cli) = kicad_cli() else {
@@ -334,14 +335,18 @@ fn region_pad_needs_no_connection() {
         serde_json::from_str(&std::fs::read_to_string(&drc).unwrap()).unwrap();
     let _ = std::fs::remove_dir_all(&dir);
 
-    // Only the isolated track is unconnected; R1's pads connect through their region
+    // R1's pads connect through their region; the track, the free pad and J1's via are left
+    // unconnected from them, the rectangle and SW1's region are not asked to connect
     let unconnected = report["unconnected_items"].as_array().unwrap();
-    assert_eq!(unconnected.len(), 1, "unconnected: {unconnected:#?}");
-    let only = unconnected[0].to_string();
+    assert_eq!(unconnected.len(), 3, "unconnected: {unconnected:#?}");
+    let all = serde_json::Value::Array(unconnected.clone()).to_string();
     assert!(
-        only.contains("Track [GND]") && !only.contains("Rectangle") && !only.contains("Pad [ROW1]"),
+        !all.contains("Rectangle") && !all.contains("[ROW1]"),
         "unconnected: {unconnected:#?}"
     );
+    for item in ["Track [GND]", "Pad [GND] of  on", "PTH pad [GND] of J1"] {
+        assert!(all.contains(item), "{item} not unconnected: {unconnected:#?}");
+    }
     // SW1's region (ROW1) on pad 2 (COL) is a short
     let shorted = report["violations"].as_array().unwrap().iter().any(|v| {
         let s = v.to_string();
