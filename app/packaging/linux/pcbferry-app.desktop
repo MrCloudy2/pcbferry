@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=pcbferry
+GenericName=Altium and KiCad converter
+Comment=Convert Altium designs to KiCad, and KiCad designs to Altium
+Exec=pcbferry-app %f
+Icon=pcbferry-app
+Terminal=false
+Categories=Development;Electronics;Engineering;
+Keywords=Altium;KiCad;PCB;schematic;convert;
+StartupWMClass=pcbferry-app

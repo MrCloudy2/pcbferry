@@ -1,7 +1,7 @@
 //! pcbferry on the command line: Altium -> KiCad (the same flags as the pcbferry script) and
 //! KiCad -> Altium.
 
-use pcbferry_core::{a2k, engine, k2a};
+use pcbferry_core::{a2k, altium, engine, k2a, update};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -23,13 +23,16 @@ options:
   --no-custom-rules        don't write the board's scoped Altium rules to NAME.kicad_dru
   --fill-zones             fill the zones the import leaves unfilled
   --footprint-slash CHAR   replace '/' in footprint names with CHAR
-  --install-engine         download the converter engine for this version and exit
+  --install-engine         print the converter engine in use, downloading it first if there
+                           is none (a cargo-built pcbferry), and exit
+  --check-update           say whether a newer pcbferry has been released, and exit
   --custom-rules PCBDOC    print the custom rules pcbferry writes for a board, then what
                            happened to each Altium rule, and exit
   --version
 
-The converter engine (pcbferry's patched kicad-cli) is downloaded on first use; KICAD_CLI
-points at another one.";
+The converter engine (pcbferry's patched kicad-cli) comes with the app, in the engine folder
+next to pcbferry; without one it is downloaded on first use. KICAD_CLI points at another
+kicad-cli, PCBFERRY_ENGINE_DIR at another unpacked engine.";
 
 fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
@@ -72,6 +75,7 @@ fn main() -> ExitCode {
             "--footprint-slash" => {
                 value("--footprint-slash").map(|v| opts.footprint_slash = Some(v))
             }
+            "--check-update" => return check_update(),
             "--install-engine" => {
                 install_only = true;
                 Ok(())
@@ -115,6 +119,9 @@ fn main() -> ExitCode {
             .cloned()
             .unwrap_or_else(|| k2a::default_out(&input));
         let engine = if opts.check {
+            if let Err(code) = exists(&input) {
+                return code;
+            }
             match get_engine(&log) {
                 Some(e) => Some(e),
                 None => return ExitCode::from(2),
@@ -135,6 +142,10 @@ fn main() -> ExitCode {
         eprintln!("pcbferry: an output folder is needed\n\n{USAGE}");
         return ExitCode::from(2);
     };
+    // A missing input is reported as such, before looking for (or downloading) the engine
+    if let Err(code) = exists(&input) {
+        return code;
+    }
     let Some(engine) = get_engine(&log) else {
         return ExitCode::from(2);
     };
@@ -144,6 +155,37 @@ fn main() -> ExitCode {
         Err(e) => {
             eprintln!("pcbferry: error: {e}");
             ExitCode::from(2)
+        }
+    }
+}
+
+fn exists(input: &std::path::Path) -> Result<(), ExitCode> {
+    let path = altium::resolve(input).unwrap_or_else(|_| input.to_path_buf());
+    if path.is_file() {
+        return Ok(());
+    }
+    eprintln!("pcbferry: error: {}: no such file", input.display());
+    Err(ExitCode::from(2))
+}
+
+fn check_update() -> ExitCode {
+    match update::check() {
+        Ok(Some(r)) => {
+            println!(
+                "pcbferry {} is out (this is {}): {}",
+                r.version,
+                engine::VERSION,
+                r.url
+            );
+            ExitCode::SUCCESS
+        }
+        Ok(None) => {
+            println!("pcbferry {}: no newer release", engine::VERSION);
+            ExitCode::SUCCESS
+        }
+        Err(e) => {
+            eprintln!("pcbferry: error: {e}");
+            ExitCode::FAILURE
         }
     }
 }

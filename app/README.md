@@ -5,16 +5,71 @@ macOS and Windows, converting Altium → KiCad and KiCad → Altium.
 
 | Crate | |
 |---|---|
-| `crates/core` (pcbferry-core) | The conversions. `a2k`: Altium → KiCad, a port of the [`pcbferry`](../pcbferry) script (the same kicad-cli steps, files and `import-reports/summary.json`). `rules`: the custom-rules translator, a port of [`pcbferry_dru.py`](../pcbferry_dru.py). `engine`: finding, downloading (the release's `engine.json`, SHA-256 checked) and unpacking the engine. `k2a`: KiCad → Altium with [kicad2altium](../k2a/README.md) and its read-back checks. |
-| `crates/cli` (pcbferry) | The script's options, plus KiCad inputs, `--install-engine` and `--custom-rules BOARD.PcbDoc`. |
+| `crates/core` (pcbferry-core) | The conversions. `a2k`: Altium → KiCad, a port of the [`pcbferry`](../pcbferry) script (the same kicad-cli steps, files and `import-reports/summary.json`). `rules`: the custom-rules translator, a port of [`pcbferry_dru.py`](../pcbferry_dru.py). `engine`: finding (bundled or downloaded), downloading (the release's `engine.json`, SHA-256 checked) and unpacking the engine. `k2a`: KiCad → Altium with [kicad2altium](../k2a/README.md) and its read-back checks. `update`: the check for a newer release. |
+| `crates/cli` (pcbferry) | The script's options, plus KiCad inputs, `--install-engine`, `--check-update` and `--custom-rules BOARD.PcbDoc`. |
 | `crates/gui` (pcbferry-app) | egui/eframe with native file dialogs (rfd). `pcbferry-app DESIGN` starts with that design chosen; `--convert` also starts converting it. |
 
 Altium → KiCad needs the engine: pcbferry's patched kicad-cli, built for each platform with
-every release. The app downloads it on first use into the folder the KiCad plugin uses
-(`~/.local/share/pcbferry`, `~/Library/Application Support/pcbferry`,
-`%LOCALAPPDATA%\pcbferry`), so the two share it. `KICAD_CLI` points both at another
-kicad-cli (one built with the [patches](../PATCHES.md)); `PCBFERRY_ENGINE_DIR` at an unpacked
-engine. KiCad → Altium needs no engine, except to check the result.
+every release. The packages carry it (see below), so the app works offline from the start.
+KiCad → Altium needs no engine, except to check the result. The engine used is the first of:
+
+1. `KICAD_CLI`: another kicad-cli (one built with the [patches](../PATCHES.md));
+2. `PCBFERRY_ENGINE_DIR`: an unpacked engine (its `pcbferry-engine` folder);
+3. the engine bundled with the app: `engine/` next to the executable (symlinks to the
+   executable, as in `~/.local/bin`, are followed), on macOS
+   `pcbferry.app/Contents/Resources/engine`;
+4. the engine downloaded for this version into the folder the KiCad plugin uses
+   (`~/.local/share/pcbferry`, `~/Library/Application Support/pcbferry`,
+   `%LOCALAPPDATA%\pcbferry`), so the two share it;
+5. otherwise (a cargo-built binary) the app downloads that engine on first use, from the
+   release's `engine.json` (SHA-256 checked); `pcbferry --install-engine` does it from the
+   command line.
+
+## Packages
+
+Each release has, for each platform, the app, the command line and the engine together
+(`packaging/package.sh` builds them, in CI for every change to `app/`):
+
+| File | Holds |
+|---|---|
+| `pcbferry-app-linux-x86_64.tar.xz` | `pcbferry-app-linux-x86_64/`: `pcbferry-app`, `pcbferry`, `engine/`, `pcbferry-app.desktop`, `pcbferry-app.png`, `pcbferry-app.svg`, `install.sh`, `LICENSE` |
+| `pcbferry-app-windows-x86_64-setup.exe` | An installer: for the current user (no administrator), into `%LOCALAPPDATA%\Programs\pcbferry`, with a Start menu entry and an uninstaller (Settings → Apps) |
+| `pcbferry-app-windows-x86_64.zip` | The same files, portable: `pcbferry-app.exe`, `pcbferry.exe`, `engine\`, `LICENSE.txt` |
+| `pcbferry-app-macos-arm64.zip` | `pcbferry.app`: `Contents/MacOS/{pcbferry-app,pcbferry}`, `Contents/Resources/{engine,pcbferry.icns}`. Not signed or notarized yet: open it with right-click → Open the first time |
+
+The app runs from the unpacked folder as it is. On Linux, `./install.sh` installs it for you:
+
+| | |
+|---|---|
+| `~/.local/lib/pcbferry-app/` | the unpacked folder (app, command line, engine) |
+| `~/.local/bin/pcbferry-app`, `~/.local/bin/pcbferry` | links into it (an existing file that isn't a link is left alone) |
+| `~/.local/share/applications/pcbferry-app.desktop` | the menu entry |
+| `~/.local/share/icons/hicolor/{256x256,scalable}/apps/pcbferry-app.*` | the icon |
+
+`./install.sh --uninstall` removes all of that (the KiCad plugin's engine in
+`~/.local/share/pcbferry` is not touched); installing a new version replaces the old one.
+`sudo PREFIX=/usr/local ./install.sh` installs for everyone (and `--uninstall` with the same
+`PREFIX` removes it).
+
+The pull request and main builds bundle the latest release's engines; a release bundles the
+engines built for it.
+
+## Updates
+
+At start the app asks GitHub for the latest release (once, in the background, giving up after
+a few seconds; offline it says nothing). If that release is newer, a link to its page appears
+next to the version at the top right. The app doesn't update itself: download the new package
+(on Linux, run its `install.sh` again; on Windows, its setup, which replaces the old version).
+The check is turned off with the checkbox at the bottom of the window (kept in `app.json` in
+the folder above) or with `PCBFERRY_NO_UPDATE_CHECK=1`. `pcbferry --check-update` asks from
+the command line.
+
+## Icon
+
+`packaging/icon.svg` is the KiCad plugin's ferry, as a vector. `packaging/make_icons.sh`
+(rsvg-convert and Python with Pillow) renders the committed `packaging/icons/`: the PNG the
+window shows, `pcbferry.ico` (built into `pcbferry-app.exe` by `crates/gui/build.rs`, and the
+installer's) and `pcbferry.icns` (the macOS bundle's).
 
 ## Build and test
 

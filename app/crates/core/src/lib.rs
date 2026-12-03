@@ -7,3 +7,4 @@ pub mod engine;
 pub mod k2a;
 pub mod rules;
 pub mod run;
+pub mod update;

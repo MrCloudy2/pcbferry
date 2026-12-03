@@ -83,15 +83,21 @@ CI converts a real Altium project with each.
 ## Desktop app (preview)
 
 A native app for Linux, macOS and Windows, written in Rust, converting both ways: Altium →
-KiCad, and KiCad → Altium (the PcbDoc, SchDocs and a .PrjPcb). Download
-`pcbferry-app-PLATFORM` from the [latest release](https://github.com/MrCloudy2/pcbferry/releases/latest)
-and start `pcbferry-app` (on macOS, `pcbferry.app`; it is not signed yet, so open it with
-right-click → Open the first time). Choose a design or drop it on the window, choose where
-the result goes, and convert. No Docker and no Python needed.
+KiCad, and KiCad → Altium (the PcbDoc, SchDocs and a .PrjPcb). From the
+[latest release](https://github.com/MrCloudy2/pcbferry/releases/latest) download:
 
-The first Altium → KiCad conversion downloads the same converter engine as the plugin (about
-150 MB, once). The archive also holds `pcbferry`, the same converter on the command line, with
-the options below. The app is in [app/](app/README.md).
+- Linux: `pcbferry-app-linux-x86_64.tar.xz`; unpack it and start `pcbferry-app`, or run
+  `./install.sh` to add it to your menu and `~/.local/bin` (`./install.sh --uninstall` removes
+  it);
+- Windows: `pcbferry-app-windows-x86_64-setup.exe` (installs for you, no administrator
+  needed), or the portable `pcbferry-app-windows-x86_64.zip`;
+- macOS: `pcbferry-app-macos-arm64.zip` with `pcbferry.app` (it is not signed yet, so open it
+  with right-click → Open the first time).
+
+Choose a design or drop it on the window, choose where the result goes, and convert. No
+Docker, no Python and no download on first use: each package carries the converter engine.
+It also holds `pcbferry`, the same converter on the command line, with the options below. The
+app tells you when a newer release is out. The app is in [app/](app/README.md).
 
 ## Options
 

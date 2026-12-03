@@ -1,5 +1,7 @@
 # The Rust app (app/): lint, test and build pcbferry-app and the pcbferry command line on
-# Linux, macOS and Windows, and package each. Called by ci.yml for a release.
+# Linux, macOS and Windows, and package each with its engine (app/packaging/package.sh).
+# Pull requests and main bundle the latest release's engines; ci.yml calls this for a release
+# with engines: run, which bundles the engines built in that run.
 name: app
 
 on:
@@ -10,6 +12,11 @@ on:
     paths: ["app/**", "k2a/**", ".github/workflows/app.yml"]
   workflow_dispatch:
   workflow_call:
+    inputs:
+      engines:
+        description: "release: the latest release's engines; run: this run's engine artifacts"
+        type: string
+        default: release
 
 permissions:
   contents: read
@@ -26,10 +33,13 @@ jobs:
         include:
           - os: ubuntu-24.04
             platform: linux-x86_64
+            engine-artifact: kicad-plugin
           - os: macos-15
             platform: macos-arm64
+            engine-artifact: engine-macos
           - os: windows-2022
             platform: windows-x86_64
+            engine-artifact: engine-windows
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     defaults:
@@ -53,33 +63,29 @@ jobs:
           cargo clippy --release --all-targets -- -D warnings
           cargo test --release
 
-      - name: Build and package
+      - name: Build
+        run: cargo build --release
+
+      - name: Engine from this run
+        if: inputs.engines == 'run'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.engine-artifact }}
+          path: engine-dl
+
+      - name: Engine from the latest release
+        if: inputs.engines != 'run'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          cargo build --release
-          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          mkdir -p ../dist
-          name=pcbferry-app-${{ matrix.platform }}
-          case "${{ matrix.platform }}" in
-            linux-*)
-              mkdir -p "pkg/$name"
-              cp target/release/pcbferry-app target/release/pcbferry "pkg/$name/"
-              tar -C pkg -czf "../dist/$name.tar.gz" "$name"
-              ;;
-            macos-*)
-              app=pkg/pcbferry.app/Contents
-              mkdir -p "$app/MacOS"
-              cp target/release/pcbferry-app target/release/pcbferry "$app/MacOS/"
-              sed "s/@VERSION@/$version/" packaging/Info.plist > "$app/Info.plist"
-              (cd pkg && ditto -c -k --keepParent pcbferry.app "../../dist/$name.zip")
-              ;;
-            windows-*)
-              mkdir -p "pkg/$name"
-              cp target/release/pcbferry-app.exe target/release/pcbferry.exe "pkg/$name/"
-              (cd pkg && 7z a -bso0 "../../dist/$name.zip" "$name")
-              ;;
-          esac
-          ls -l ../dist
+          gh release download -R "$GITHUB_REPOSITORY" -D engine-dl \
+            --pattern "pcbferry-engine-${{ matrix.platform }}.tar.xz"
+
+      - name: Package
+        run: |
+          packaging/package.sh ${{ matrix.platform }} target/release \
+            ../engine-dl/pcbferry-engine-${{ matrix.platform }}.tar.xz ../dist
 
       - uses: actions/upload-artifact@v4
         with:
