@@ -215,6 +215,47 @@ fn arc_into_rectangular_pad_connects() {
     assert!(unconnected.is_empty(), "unconnected: {unconnected:#?}");
 }
 
+/// Copper that only touches connects, as in Altium (patch 0035): a via whose edge lies on a pad's
+/// edge (PSM_REV_C's U801, #27), and a via 20 nm from a pad, the gap importing left on the
+/// Inverter where Altium has a 2.5 nm overlap. Needs pcbferry's engine: stock KiCad 10.0.7
+/// reports both unconnected.
+#[test]
+fn touching_copper_connects() {
+    let Some(cli) = kicad_cli() else {
+        eprintln!("skipped: set KICAD_CLI");
+        return;
+    };
+    let about = Command::new(&cli)
+        .args(["version", "--format", "about"])
+        .output()
+        .expect("kicad-cli");
+    if !String::from_utf8_lossy(&about.stdout).contains("pcbferry") {
+        eprintln!("skipped: KICAD_CLI is not pcbferry's engine");
+        return;
+    }
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/touching-copper.kicad_pcb");
+    let dir = std::env::temp_dir().join(format!("k2a-{}-touching-copper", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let drc = dir.join("drc.json");
+    let out = Command::new(&cli)
+        .args(["pcb", "drc", "--format", "json", "--severity-all", "-o"])
+        .arg(&drc)
+        .arg(&src)
+        .output()
+        .expect("kicad-cli");
+    assert!(
+        out.status.success(),
+        "pcb drc failed: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let report: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&drc).unwrap()).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+
+    let unconnected = report["unconnected_items"].as_array().unwrap();
+    assert!(unconnected.is_empty(), "unconnected: {unconnected:#?}");
+}
+
 /// Altium's copper without a net stays out of every net, as in Altium (patch 0030): a no-net
 /// track between two GND pads and a no-net via between a top and a bottom GND pad connect
 /// nothing, and KiCad's DRC reports where they touch the pads as shorts. Needs pcbferry's engine
