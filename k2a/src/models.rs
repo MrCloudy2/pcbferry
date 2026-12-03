@@ -4,6 +4,7 @@
 use crate::altium::{mil, Buf, Doc, Props};
 use crate::convert::Report;
 use crate::kicad::{rotate, Board, Footprint, Model, Nm, Pt};
+use crate::pathvars::{is_library_var, PathVars};
 use base64::Engine;
 use std::collections::HashMap;
 use std::io::{Read, Write};
@@ -39,29 +40,28 @@ fn default_dirs() -> Vec<PathBuf> {
 }
 
 /// The candidates for a model path: ${VARIABLES} expanded, and STEP in place of VRML
-fn candidates(path: &str, board_dir: &Path) -> Vec<PathBuf> {
-    let mut bases: Vec<String> = Vec::new();
-    if let Some(rest) = path.strip_prefix("${").and_then(|r| r.split_once('}')) {
-        let (var, tail) = rest;
+fn candidates(path: &str, board_dir: &Path, vars: &PathVars) -> Vec<PathBuf> {
+    let mut bases: Vec<PathBuf> = Vec::new();
+    if let Ok(p) = vars.expand(path) {
+        // Relative to the board; an absolute path stays as it is
+        bases.push(board_dir.join(p));
+    }
+    // Under a variable: also in KiCad's 3D library, wherever it is
+    if let Some((var, tail)) = path.strip_prefix("${").and_then(|r| r.split_once('}')) {
         let tail = tail.trim_start_matches(['/', '\\']);
-        if var == "KIPRJMOD" {
-            bases.push(board_dir.join(tail).to_string_lossy().into_owned());
-        } else {
-            if let Some(v) = std::env::var_os(var) {
-                bases.push(Path::new(&v).join(tail).to_string_lossy().into_owned());
-            }
-            for d in default_dirs() {
-                bases.push(d.join(tail).to_string_lossy().into_owned());
+        if var != "KIPRJMOD" {
+            let settings = if is_library_var(var) {
+                vars.library_dirs()
+            } else {
+                Vec::new()
+            };
+            for d in settings.into_iter().chain(default_dirs()) {
+                bases.push(d.join(tail));
             }
         }
-    } else if Path::new(path).is_absolute() {
-        bases.push(path.to_string());
-    } else {
-        bases.push(board_dir.join(path).to_string_lossy().into_owned());
     }
     let mut out = Vec::new();
-    for b in bases {
-        let p = PathBuf::from(&b);
+    for p in bases {
         // Altium takes STEP only: a .wrl's STEP twin, which KiCad's libraries ship
         for ext in ["step", "stp", "STEP", "STP"] {
             out.push(p.with_extension(ext));
@@ -71,30 +71,127 @@ fn candidates(path: &str, board_dir: &Path) -> Vec<PathBuf> {
     out
 }
 
+/// Why a model was left out
+#[derive(Debug, PartialEq)]
+enum Missing {
+    /// Its path has variables nothing defines: (them, the path)
+    Unset(Vec<String>, String),
+    /// No file in KiCad's 3D library, which may not be installed here
+    Library(String),
+    /// No file where its path points: (the path, as expanded)
+    File(String, String),
+    /// Embedded data that can't be read
+    Bad(String),
+}
+
+/// The notes for the models left out: one per variable nothing defines, then KiCad's library,
+/// then the rest
+fn missing_notes(missing: &[Missing], vars: &PathVars) -> Vec<String> {
+    let mut notes = Vec::new();
+    let models = |n: usize| {
+        if n == 1 {
+            "3D model".to_string()
+        } else {
+            format!("{n} 3D models")
+        }
+    };
+    let mut names: Vec<&str> = Vec::new();
+    for m in missing {
+        if let Missing::Unset(v, _) = m {
+            for n in v {
+                if !names.contains(&n.as_str()) {
+                    names.push(n);
+                }
+            }
+        }
+    }
+    let settings = match &vars.settings_file {
+        Some(f) => format!("KiCad's path settings in {}", f.display()),
+        None => "KiCad's path settings (no kicad_common.json found)".to_string(),
+    };
+    for name in names {
+        let paths: Vec<&str> = missing
+            .iter()
+            .filter_map(|m| match m {
+                Missing::Unset(v, p) if v.iter().any(|x| x == name) => Some(p.as_str()),
+                _ => None,
+            })
+            .collect();
+        notes.push(format!(
+            "{} left out: the path variable ${{{name}}} is not defined (not in the environment, \
+             the project's text variables or {settings}; KiCad: Preferences > Configure Paths); \
+             {}{}",
+            models(paths.len()),
+            if paths.len() > 1 { "first: " } else { "" },
+            paths[0]
+        ));
+    }
+    let lib: Vec<&str> = missing
+        .iter()
+        .filter_map(|m| match m {
+            Missing::Library(p) => Some(p.as_str()),
+            _ => None,
+        })
+        .collect();
+    match lib.len() {
+        0 => {}
+        1 => notes.push(format!(
+            "3D model left out: no STEP file found for {} (is KiCad's 3D library installed? \
+             KICADn_3DMODEL_DIR points to it)",
+            lib[0]
+        )),
+        n => notes.push(format!(
+            "{n} 3D models left out: no STEP file found for them (is KiCad's 3D library \
+             installed? KICADn_3DMODEL_DIR points to it); first: no STEP file found for {}",
+            lib[0]
+        )),
+    }
+    let rest: Vec<String> = missing
+        .iter()
+        .filter_map(|m| match m {
+            Missing::File(p, e) if p == e => Some(format!("no STEP file found for {p}")),
+            Missing::File(p, e) => Some(format!("no STEP file found for {p} ({e})")),
+            Missing::Bad(e) => Some(e.clone()),
+            _ => None,
+        })
+        .collect();
+    match rest.len() {
+        0 => {}
+        1 => notes.push(format!("3D model left out: {}", rest[0])),
+        n => notes.push(format!(
+            "{n} 3D models left out: no STEP file found for them; first: {}",
+            rest[0]
+        )),
+    }
+    notes
+}
+
 /// A model's STEP data, if it can be found
 fn load(
     m: &Model,
     fp: &Footprint,
     b: &Board,
     board_dir: &Path,
-) -> Result<(String, Vec<u8>), String> {
+    vars: &PathVars,
+) -> Result<(String, Vec<u8>), Missing> {
     if let Some(name) = m.path.strip_prefix("kicad-embed://") {
+        let bad = |e: String| Missing::Bad(format!("{name}: {e}"));
         let data = fp
             .embedded
             .get(name)
             .or_else(|| b.embedded.get(name))
-            .ok_or(format!("embedded {name} has no data"))?;
+            .ok_or(Missing::Bad(format!("embedded {name} has no data")))?;
         let z = base64::engine::general_purpose::STANDARD
             .decode(data)
-            .map_err(|e| format!("{name}: {e}"))?;
+            .map_err(|e| bad(e.to_string()))?;
         let mut out = Vec::new();
         ruzstd::decoding::StreamingDecoder::new(z.as_slice())
-            .map_err(|e| format!("{name}: {e}"))?
+            .map_err(|e| bad(e.to_string()))?
             .read_to_end(&mut out)
-            .map_err(|e| format!("{name}: {e}"))?;
+            .map_err(|e| bad(e.to_string()))?;
         return Ok((name.to_string(), out));
     }
-    for c in candidates(&m.path, board_dir) {
+    for c in candidates(&m.path, board_dir, vars) {
         let is_step = matches!(
             c.extension()
                 .and_then(|e| e.to_str())
@@ -103,12 +200,23 @@ fn load(
             Some("step" | "stp")
         );
         if is_step && c.is_file() {
-            let data = std::fs::read(&c).map_err(|e| format!("{}: {e}", c.display()))?;
+            let data =
+                std::fs::read(&c).map_err(|e| Missing::Bad(format!("{}: {e}", c.display())))?;
             let name = c.file_name().unwrap().to_string_lossy().into_owned();
             return Ok((name, data));
         }
     }
-    Err(format!("no STEP file found for {}", m.path))
+    let path = m.path.clone();
+    let var = path.strip_prefix("${").and_then(|r| r.split_once('}'));
+    Err(match vars.expand(&path) {
+        Err(unset) if !unset.iter().all(|v| is_library_var(v)) => Missing::Unset(
+            unset.into_iter().filter(|v| !is_library_var(v)).collect(),
+            path,
+        ),
+        _ if var.is_some_and(|(v, _)| is_library_var(v)) => Missing::Library(path),
+        Err(_) => Missing::Library(path),
+        Ok(e) => Missing::File(path, e),
+    })
 }
 
 /// Altium's GUID form: {XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX}, derived from the content
@@ -199,13 +307,13 @@ fn outline(fp: &Footprint) -> Vec<Pt> {
 pub const BODY_TOP: u16 = 57;
 pub const BODY_BOTTOM: u16 = 58;
 
-pub fn write(doc: &mut Doc, b: &Board, board_dir: &Path, report: &mut Report) {
+pub fn write(doc: &mut Doc, b: &Board, board_dir: &Path, vars: &PathVars, report: &mut Report) {
     // Each STEP file once, by content
     let mut index: HashMap<u32, (String, String)> = HashMap::new();
     let mut missing = Vec::new();
     for (ci, fp) in b.footprints.iter().enumerate() {
         for m in fp.models.iter().filter(|m| !m.hide) {
-            let (name, data) = match load(m, fp, b, board_dir) {
+            let (name, data) = match load(m, fp, b, board_dir, vars) {
                 Ok(x) => x,
                 Err(e) => {
                     if !missing.contains(&e) {
@@ -249,17 +357,7 @@ pub fn write(doc: &mut Doc, b: &Board, board_dir: &Path, report: &mut Report) {
             body(doc, fp, ci as u16, m, &id, &name, sum, b.thickness);
         }
     }
-    match missing.len() {
-        0 => {}
-        1 => report
-            .warnings
-            .push(format!("3D model left out: {}", missing[0])),
-        n => report.warnings.push(format!(
-            "{n} 3D models left out: no STEP file found for them (is KiCad's 3D library installed? \
-             KICADn_3DMODEL_DIR points to it); first: {}",
-            missing[0]
-        )),
-    }
+    report.warnings.extend(missing_notes(&missing, vars));
 }
 
 /// The component body: the inverse of how KiCad's importer places an Altium body

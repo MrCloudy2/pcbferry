@@ -293,3 +293,91 @@ fn no_net_copper_connects_nothing() {
         "no violation reported for the no-net via: {violations:#?}"
     );
 }
+
+/// 3D models under path variables (#38): `${VAR}` from the environment, else the project's text
+/// variables, else the path variables in the KiCad settings of the version that saved the board
+/// (kicad_common.json under KICAD_CONFIG_HOME/9.0; 8.0 and 10.0 point elsewhere). A model under
+/// a variable nothing defines is left out with a note naming the variable. Runs kicad2altium
+/// itself, so KICAD_CONFIG_HOME stays out of this process's environment.
+#[test]
+fn models_under_path_variables() {
+    let data = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/path-var-models");
+    let dir = std::env::temp_dir().join(format!("k2a-{}-path-var-models", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let out = Command::new(env!("CARGO_BIN_EXE_kicad2altium"))
+        .arg(data.join("board.kicad_pcb"))
+        .arg(dir.join("board.PcbDoc"))
+        .env("KICAD_CONFIG_HOME", data.join("kicad-config"))
+        // Over the settings' (wrong) one
+        .env("PCBFERRY_TEST_ENV_DIR", data.join("models"))
+        .env_remove("PCBFERRY_TEST_SETTINGS_DIR")
+        .env_remove("PCBFERRY_TEST_PROJECT_DIR")
+        .env_remove("PCBFERRY_TEST_UNSET_DIR")
+        .output()
+        .expect("kicad2altium");
+    let _ = std::fs::remove_dir_all(&dir);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    println!("{stdout}");
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    // M1 (settings, a .wrl's STEP twin), M2 (project), M3 (environment): three models, a body
+    // each
+    assert!(
+        stdout.contains(" 3 models, 3 componentbodies"),
+        "models not found"
+    );
+    let notes: Vec<&str> = stdout.lines().filter(|l| l.contains("left out")).collect();
+    assert_eq!(notes.len(), 1, "{notes:#?}");
+    assert!(
+        notes[0].contains("${PCBFERRY_TEST_UNSET_DIR} is not defined")
+            && notes[0].contains("${PCBFERRY_TEST_UNSET_DIR}/Part.3dshapes/d.step")
+            && notes[0].contains("kicad-config/9.0/kicad_common.json")
+            && !notes[0].contains("KiCad's 3D library"),
+        "{}",
+        notes[0]
+    );
+}
+
+/// A custom pad whose anchor is 1 nm (#38): Altium holds 2.54 nm steps, so it comes back at
+/// KiCad's smallest pad, 1 µm. The copper is the pad's shape, the same both ways: no difference.
+#[test]
+fn tiny_anchor_of_a_custom_pad() {
+    let Some(cli) = kicad_cli() else {
+        eprintln!("skipped: set KICAD_CLI");
+        return;
+    };
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/tiny-anchor-pad.kicad_pcb");
+    let dir = std::env::temp_dir().join(format!("k2a-{}-tiny-anchor-pad", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let doc = dir.join("board.PcbDoc");
+    pcbferry_k2a::convert_file(&src, &doc).expect("convert");
+    let back = dir.join("back.kicad_pcb");
+    let out = Command::new(&cli)
+        .args(["pcb", "import", "--format", "altium"])
+        .arg(&doc)
+        .arg("-o")
+        .arg(&back)
+        .current_dir(&dir)
+        .output()
+        .expect("kicad-cli");
+    assert!(
+        out.status.success() && back.exists(),
+        "import failed: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let orig = kicad::read(&std::fs::read_to_string(&src).unwrap()).unwrap();
+    let got = kicad::read(&std::fs::read_to_string(&back).unwrap()).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+    let c = compare::compare(&orig, &got);
+    println!("{}", c.summary());
+    let pads = c.get("pads");
+    assert_eq!(pads.total, 2);
+    assert!(pads.ok(), "{:?}", pads.examples);
+    // It did come back at 1 µm
+    let k1 = got.footprints.iter().find(|f| f.reference == "K1").unwrap();
+    let p1 = k1.pads.iter().find(|p| p.number == "1").unwrap();
+    assert_eq!((p1.size.x, p1.size.y), (1000, 1000));
+}

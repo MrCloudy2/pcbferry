@@ -9,6 +9,7 @@ pub mod geom;
 pub mod kicad;
 pub mod models;
 pub mod outline;
+pub mod pathvars;
 pub mod project;
 pub mod rules;
 pub mod sch;
