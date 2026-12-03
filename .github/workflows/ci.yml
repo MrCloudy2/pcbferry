@@ -39,7 +39,7 @@ jobs:
         run: |
           python3 -m py_compile pcbferry pcbferry_dru.py pcbferry-container plugin/*.py plugin/src/*.py plugin/src/olefile/*.py app/tests/*.py
           python3 pcbferry --help > /dev/null
-          shellcheck build.sh plugin/engine/*.sh plugin/src/*.sh
+          shellcheck build.sh plugin/engine/*.sh plugin/src/*.sh app/packaging/*.sh app/packaging/linux/*.sh
 
       - name: Patches apply to the pinned KiCad
         run: |
@@ -289,10 +289,13 @@ jobs:
     if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
     uses: ./.github/workflows/engine-windows.yml
 
+  # The app packages carry the engines built above
   app:
-    needs: checks
+    needs: [checks, build, engine-macos, engine-windows]
     if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch')
     uses: ./.github/workflows/app.yml
+    with:
+      engines: run
 
   release:
     needs: [build, engine-macos, engine-windows, app]
@@ -343,7 +346,8 @@ jobs:
           unzip -p "dist/pcbferry-kicad-plugin-$version.zip" plugins/engine.json > dist/engine.json
           app_version=$(sed -n 's/^version = "\(.*\)"/\1/p' app/Cargo.toml | head -1)
           [ "$app_version" = "$version" ] || { echo "app/Cargo.toml says $app_version, the release is $version"; exit 1; }
-          ls dist/pcbferry-app-linux-x86_64.tar.gz dist/pcbferry-app-macos-arm64.zip dist/pcbferry-app-windows-x86_64.zip
+          ls dist/pcbferry-app-linux-x86_64.tar.xz dist/pcbferry-app-macos-arm64.zip \
+            dist/pcbferry-app-windows-x86_64.zip dist/pcbferry-app-windows-x86_64-setup.exe
           # A manual run (workflow_dispatch) stops here: it checks the release without making one
           if [[ $GITHUB_REF != refs/tags/v* ]]; then ls -l dist; exit 0; fi
           gh release create "$GITHUB_REF_NAME" --generate-notes \

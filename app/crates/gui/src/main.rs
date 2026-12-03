@@ -4,14 +4,22 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 use eframe::egui;
-use pcbferry_core::{a2k, altium, engine, k2a};
+use pcbferry_core::{a2k, altium, engine, k2a, update};
 use std::path::{Path, PathBuf};
-use std::sync::mpsc;
+use std::sync::{mpsc, Arc, Mutex};
 
 fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("pcbferry")
+            // Wayland matches the window to pcbferry-app.desktop (and its icon) by this
+            .with_app_id("pcbferry-app")
+            .with_icon(
+                eframe::icon_data::from_png_bytes(include_bytes!(
+                    "../../../packaging/icons/pcbferry-256.png"
+                ))
+                .unwrap_or_default(),
+            )
             .with_inner_size([760.0, 640.0])
             .with_min_inner_size([520.0, 420.0])
             .with_drag_and_drop(true),
@@ -27,6 +35,7 @@ fn main() -> eframe::Result {
         options,
         Box::new(move |cc| {
             let mut app = App::new();
+            app.check_for_updates(&cc.egui_ctx);
             if let Some(p) = input {
                 app.set_input(std::path::absolute(&p).unwrap_or(p));
                 if convert {
@@ -91,6 +100,9 @@ struct App {
     opts: a2k::Options,
     k2a_check: bool,
     engine: Option<engine::Engine>,
+    /// The "check for updates" setting, and a newer release the check found
+    update_check: bool,
+    newer: Arc<Mutex<Option<update::Release>>>,
     state: State,
     log: Vec<String>,
     result: Option<Result<Finished, String>>,
@@ -112,10 +124,28 @@ impl App {
             },
             k2a_check: true,
             engine: engine::find(),
+            update_check: update::enabled_setting(),
+            newer: Arc::default(),
             state: State::Idle,
             log: Vec::new(),
             result: None,
         }
+    }
+
+    /// Ask GitHub, on a thread, whether there is a newer release; quietly does nothing when
+    /// it can't (offline) or when the check is off
+    fn check_for_updates(&self, ctx: &egui::Context) {
+        if !self.update_check || update::disabled_by_env() {
+            return;
+        }
+        let newer = self.newer.clone();
+        let ctx = ctx.clone();
+        std::thread::spawn(move || {
+            if let Ok(Some(r)) = update::check() {
+                *newer.lock().unwrap() = Some(r);
+                ctx.request_repaint();
+            }
+        });
     }
 
     fn running(&self) -> bool {
@@ -322,7 +352,7 @@ fn unique(path: &Path) -> PathBuf {
 }
 
 /// Open a file or folder with what the system uses for it
-fn open(path: &Path) {
+fn open(path: impl AsRef<std::ffi::OsStr>) {
     let program = if cfg!(windows) {
         "explorer"
     } else if cfg!(target_os = "macos") {
@@ -416,6 +446,16 @@ impl eframe::App for App {
                 });
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.weak(format!("v{}", engine::VERSION));
+                    let newer = self.newer.lock().unwrap().clone();
+                    if let Some(r) = newer {
+                        if ui
+                            .link(format!("pcbferry {} is out", r.version))
+                            .on_hover_text(format!("Open the release page: {}", r.url))
+                            .clicked()
+                        {
+                            open(&r.url);
+                        }
+                    }
                 });
             });
             ui.add_space(6.0);
@@ -431,6 +471,21 @@ impl eframe::App for App {
                 }
                 None => {
                     ui.weak("The converter engine (about 150 MB) is downloaded on the first Altium to KiCad conversion.");
+                }
+            });
+            ui.horizontal(|ui| {
+                let env_off = update::disabled_by_env();
+                let mut on = self.update_check && !env_off;
+                let r = ui
+                    .add_enabled(!env_off, egui::Checkbox::new(&mut on, "Check for a newer release at start"))
+                    .on_hover_text("Asks GitHub once at start; it only shows a link to the new release")
+                    .on_disabled_hover_text("Off: PCBFERRY_NO_UPDATE_CHECK is set");
+                if r.changed() {
+                    self.update_check = on;
+                    let _ = update::save_setting(on);
+                    if !on {
+                        *self.newer.lock().unwrap() = None;
+                    }
                 }
             });
             ui.add_space(4.0);

@@ -1,9 +1,12 @@
-//! The converter engine: pcbferry's patched kicad-cli, downloaded once per version.
+//! The converter engine: pcbferry's patched kicad-cli, bundled with the app or downloaded once
+//! per version.
 //!
 //! KiCad's own Altium importer, with pcbferry's patches, does the Altium -> KiCad conversion;
 //! each release publishes it built for Linux, macOS and Windows, with `engine.json` naming
-//! each platform's file and its SHA-256. The KiCad plugin downloads the same engine into the
-//! same folder, so the two share it.
+//! each platform's file and its SHA-256. The app's packages carry it in an `engine` folder next
+//! to the executables (macOS: `pcbferry.app/Contents/Resources/engine`). Without one (a
+//! cargo-built binary) it is downloaded into the folder the KiCad plugin uses, so the two share
+//! it.
 //!
 //! Environment: `KICAD_CLI` a kicad-cli to use instead; `PCBFERRY_ENGINE_DIR` an unpacked
 //! engine (its `pcbferry-engine` folder) to use instead.
@@ -46,7 +49,7 @@ pub fn data_dir() -> PathBuf {
     base.join("pcbferry")
 }
 
-fn exe(name: &str) -> String {
+fn exe_name(name: &str) -> String {
     if cfg!(windows) {
         format!("{name}.exe")
     } else {
@@ -58,19 +61,19 @@ fn exe(name: &str) -> String {
 pub fn cli_in(root: &Path) -> PathBuf {
     root.join("pcbferry-engine")
         .join("bin")
-        .join(exe("kicad-cli"))
+        .join(exe_name("kicad-cli"))
 }
 
 /// A kicad-cli that can run pcbferry's conversions
 #[derive(Debug, Clone)]
 pub struct Engine {
     pub cli: PathBuf,
-    /// Downloaded by pcbferry (rather than one the user pointed us at)
+    /// pcbferry's own engine, bundled or downloaded (rather than one the user pointed us at)
     pub bundled: bool,
 }
 
-/// The engine to use, if there is one: `KICAD_CLI`, `PCBFERRY_ENGINE_DIR`, then the one
-/// downloaded for this version
+/// The engine to use, if there is one: `KICAD_CLI`, `PCBFERRY_ENGINE_DIR`, the one bundled
+/// with the app, then the one downloaded for this version
 pub fn find() -> Option<Engine> {
     if let Some(cli) = std::env::var_os("KICAD_CLI").filter(|s| !s.is_empty()) {
         let cli = PathBuf::from(cli);
@@ -80,10 +83,44 @@ pub fn find() -> Option<Engine> {
         });
     }
     if let Some(dir) = std::env::var_os("PCBFERRY_ENGINE_DIR") {
-        let cli = PathBuf::from(dir).join("bin").join(exe("kicad-cli"));
+        let cli = PathBuf::from(dir).join("bin").join(exe_name("kicad-cli"));
         return cli.is_file().then_some(Engine { cli, bundled: true });
     }
-    installed()
+    with_app().or_else(installed)
+}
+
+/// Without the `\\?\` that canonicalize puts before Windows paths (shown to the user, and
+/// passed to kicad-cli as its own path)
+fn plain(p: PathBuf) -> PathBuf {
+    match p.to_str().and_then(|s| s.strip_prefix(r"\\?\")) {
+        Some(rest) if cfg!(windows) && !rest.starts_with("UNC\\") => PathBuf::from(rest),
+        _ => p,
+    }
+}
+
+/// Where an app package keeps its engine, for an executable at `exe` (symlinks resolved):
+/// `engine` next to it, or in the macOS bundle's `Resources`
+pub fn bundled_dirs(exe: &Path) -> Vec<PathBuf> {
+    let Some(dir) = exe.parent() else {
+        return Vec::new();
+    };
+    let mut dirs = vec![dir.join("engine")];
+    if cfg!(target_os = "macos") {
+        dirs.push(dir.join("..").join("Resources").join("engine"));
+    }
+    dirs
+}
+
+/// The engine bundled with the app, next to this executable (a symlink to it, as in
+/// `~/.local/bin`, is followed)
+pub fn with_app() -> Option<Engine> {
+    let exe = std::env::current_exe().ok()?;
+    let exe = std::fs::canonicalize(&exe).map(plain).unwrap_or(exe);
+    bundled_dirs(&exe)
+        .into_iter()
+        .map(|d| d.join("bin").join(exe_name("kicad-cli")))
+        .find(|cli| cli.is_file())
+        .map(|cli| Engine { cli, bundled: true })
 }
 
 pub fn installed() -> Option<Engine> {
@@ -266,6 +303,18 @@ pub fn unpack(archive: &Path, dest: &Path) -> Result<(), String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bundled_next_to_the_exe() {
+        let exe = Path::new("/opt/pcbferry-app/pcbferry-app");
+        let dirs = bundled_dirs(exe);
+        assert_eq!(dirs[0], Path::new("/opt/pcbferry-app/engine"));
+        if cfg!(target_os = "macos") {
+            assert_eq!(dirs[1], Path::new("/opt/pcbferry-app/../Resources/engine"));
+        } else {
+            assert_eq!(dirs.len(), 1);
+        }
+    }
 
     #[test]
     fn manifest() {
