@@ -1,0 +1,43 @@
+# Maintainer: MrCloudy2 <https://github.com/MrCloudy2>
+#
+# The released Linux app as it is: pcbferry-app (the window), pcbferry (the command line)
+# and the converter engine (pcbferry's patched kicad-cli, with the libraries it needs),
+# under /opt/pcbferry. Bump with ./update.sh VERSION.
+
+pkgname=pcbferry-bin
+pkgver=0.3.0
+pkgrel=1
+pkgdesc='Convert Altium designs to KiCad, and KiCad designs to Altium (app and command line)'
+arch=('x86_64')
+url='https://github.com/MrCloudy2/pcbferry'
+license=('GPL-3.0-or-later')
+# The window (eframe) loads OpenGL, Wayland or X11, xkbcommon and D-Bus at run time;
+# the engine brings its own libraries.
+depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libglvnd' 'libxkbcommon'
+         'dbus' 'wayland' 'libx11' 'libxcursor' 'libxi' 'libxrender')
+optdepends=('xdg-desktop-portal: file dialogs (with a portal backend for your desktop)')
+provides=('pcbferry')
+conflicts=('pcbferry')
+# Leave the engine and its own glibc as they were built
+options=('!strip' '!debug')
+_dir=pcbferry-app-linux-$CARCH
+source=("$_dir-$pkgver.tar.xz::$url/releases/download/v$pkgver/$_dir.tar.xz")
+sha256sums=('1e9dd1a45a3064814eec7b10d5cfedff554592d341c8964f448e14fcb09a77b8')
+
+package() {
+    cd "$_dir"
+    install -d "$pkgdir/opt/pcbferry"
+    cp -a pcbferry-app pcbferry engine "$pkgdir/opt/pcbferry/"
+
+    # pacman updates it, so the app doesn't look for new releases itself
+    install -d "$pkgdir/usr/bin"
+    printf '#!/bin/sh\nPCBFERRY_NO_UPDATE_CHECK=1 exec /opt/pcbferry/pcbferry-app "$@"\n' \
+        > "$pkgdir/usr/bin/pcbferry-app"
+    chmod 755 "$pkgdir/usr/bin/pcbferry-app"
+    ln -s /opt/pcbferry/pcbferry "$pkgdir/usr/bin/pcbferry"
+
+    install -Dm644 pcbferry-app.desktop -t "$pkgdir/usr/share/applications"
+    install -Dm644 pcbferry-app.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/pcbferry-app.png"
+    install -Dm644 pcbferry-app.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/pcbferry-app.svg"
+    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+}
