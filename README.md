@@ -97,7 +97,8 @@ KiCad, and KiCad → Altium (the PcbDoc, SchDocs and a .PrjPcb). From the
 
 - Linux: `pcbferry-app-linux-x86_64.tar.xz`; unpack it and start `pcbferry-app`, or run
   `./install.sh` to add it to your menu and `~/.local/bin` (`./install.sh --uninstall` removes
-  it);
+  it). On Arch Linux, the PKGBUILD in [`app/packaging/aur`](app/packaging/aur) builds a
+  `pcbferry-bin` package from it (`makepkg -si` there);
 - Windows: `pcbferry-app-windows-x86_64-setup.exe` (installs for you, no administrator
   needed), or the portable `pcbferry-app-windows-x86_64.zip`;
 - macOS: `pcbferry-app-macos-arm64.zip` with `pcbferry.app` (it is not signed yet, so open it
