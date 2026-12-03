@@ -14,6 +14,10 @@ pub const TOL: Nm = 100;
 /// KiCad's importer joins track ends that Altium left this close apart
 pub const SNAP: Nm = 10_100;
 
+/// The smallest pad that comes back: Altium holds 2.54 nm steps, so a pad of 1 nm is none there,
+/// and KiCad pins a pad of no size to 1 µm. Any size up to this one comes back as it
+pub const MIN_PAD: Nm = 1_000;
+
 #[derive(Debug, Default)]
 pub struct Category {
     pub name: &'static str,
@@ -255,8 +259,13 @@ pub fn compare(orig: &Board, back: &Board) -> Comparison {
             if !rot_ok {
                 why.push(format!("rot {} -> {}", p.rot, q.rot));
             }
-            let size_ok = (closen(p.size.x, q.size.x) && closen(p.size.y, q.size.y))
-                || (p.kind == PadKind::Npth && closen(q.size.x, p.drill.x));
+            // Below the smallest pad Altium and KiCad hold, sizes compare as that one; a custom
+            // pad's anchor hidden inside its shape adds no copper, whatever its size
+            let floor = |n: Nm| n.max(MIN_PAD);
+            let size_ok = (closen(floor(p.size.x), floor(q.size.x))
+                && closen(floor(p.size.y), floor(q.size.y)))
+                || (p.kind == PadKind::Npth && closen(q.size.x, p.drill.x))
+                || (ps == "custom" && anchor_hidden(p, p.size) && anchor_hidden(p, q.size));
             if !size_ok {
                 why.push(format!("size {:?} -> {:?}", p.size, q.size));
             }
@@ -968,6 +977,81 @@ fn aperture_at(orig: &Board, layer: &str, s: &Shape, mv: &dyn Fn(Pt) -> Pt) -> b
     })
 }
 
+/// Whether a custom pad's anchor, at `size`, lies inside the pad's own shapes: its corners (a
+/// round anchor's points every 45°) each within a primitive
+fn anchor_hidden(p: &crate::kicad::Pad, size: Pt) -> bool {
+    let place = crate::kicad::Placement {
+        at: p.at,
+        rot: p.rot,
+    };
+    let (w, h) = (size.x as f64 / 2.0, size.y as f64 / 2.0);
+    let pts: Vec<Pt> = if p.anchor_circle {
+        (0..8)
+            .map(|i| {
+                let a = (i as f64 * 45.0).to_radians();
+                Pt::new((w * a.cos()).round() as Nm, (w * a.sin()).round() as Nm)
+            })
+            .collect()
+    } else {
+        let (w, h) = (w.round() as Nm, h.round() as Nm);
+        vec![
+            Pt::new(-w, -h),
+            Pt::new(w, -h),
+            Pt::new(w, h),
+            Pt::new(-w, h),
+        ]
+    };
+    !p.primitives.is_empty()
+        && pts.iter().all(|&c| {
+            let c = place.apply(c);
+            p.primitives
+                .iter()
+                .any(|d| inside(&d.shape, d.filled, d.width, c))
+        })
+}
+
+/// Whether a point is on a shape's copper (an arc's never, to be safe)
+fn inside(s: &Shape, filled: bool, width: Nm, c: Pt) -> bool {
+    let r = width as f64 / 2.0 + TOL as f64;
+    let seg = |a: Pt, b: Pt| {
+        let (dx, dy) = ((b.x - a.x) as f64, (b.y - a.y) as f64);
+        let (px, py) = ((c.x - a.x) as f64, (c.y - a.y) as f64);
+        let l = dx * dx + dy * dy;
+        let t = if l > 0.0 {
+            ((px * dx + py * dy) / l).clamp(0.0, 1.0)
+        } else {
+            0.0
+        };
+        (px - t * dx).hypot(py - t * dy) <= r
+    };
+    let ring = |pts: &[Pt]| {
+        let n = pts.len();
+        let on_edge = (0..n).any(|i| seg(pts[i], pts[(i + 1) % n]));
+        // Crossings of a ray to +x
+        let mut odd = false;
+        for i in 0..n {
+            let (a, b) = (pts[i], pts[(i + 1) % n]);
+            if (a.y > c.y) != (b.y > c.y) {
+                let x = a.x as f64 + (c.y - a.y) as f64 * (b.x - a.x) as f64 / (b.y - a.y) as f64;
+                if (c.x as f64) < x {
+                    odd = !odd;
+                }
+            }
+        }
+        on_edge || (filled && odd)
+    };
+    match s {
+        Shape::Line { a, b } => seg(*a, *b),
+        Shape::Rect { a, b } => ring(&[*a, Pt::new(b.x, a.y), *b, Pt::new(a.x, b.y)]),
+        Shape::Poly(pts) => ring(pts),
+        Shape::Circle { center, radius } => {
+            let d = ((c.x - center.x) as f64).hypot((c.y - center.y) as f64);
+            d <= *radius as f64 + r && (filled || d >= *radius as f64 - r)
+        }
+        Shape::Arc { .. } => false,
+    }
+}
+
 /// A pad on paste or mask alone (a hole is a pad even without copper)
 fn is_aperture(p: &crate::kicad::Pad) -> bool {
     matches!(p.kind, PadKind::Smd | PadKind::Connect)
@@ -979,5 +1063,92 @@ fn carried(m: &crate::kicad::Model, f: &crate::kicad::Footprint, b: &Board) -> b
     match m.path.strip_prefix("kicad-embed://") {
         Some(n) => f.embedded.contains_key(n) || b.embedded.contains_key(n),
         None => false,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A board of one footprint at 50,50 (turned 90°) with these pads
+    fn board(pads: &[(&str, &str, &str, &str)]) -> Board {
+        let pads: String = pads
+            .iter()
+            .map(|(n, shape, size, rest)| {
+                format!(r#"(pad "{n}" smd {shape} (at 0 0) (size {size}) (layers "F.Cu") {rest})"#)
+            })
+            .collect();
+        crate::kicad::read(&format!(
+            r#"(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")
+                 (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
+                 (footprint "L:F" (layer "F.Cu") (at 50 50 90)
+                   (property "Reference" "K1" (at 0 0) (layer "F.SilkS")) {pads}))"#
+        ))
+        .unwrap()
+    }
+
+    /// A custom pad: its anchor (rect or circle) and a filled 2 mm square
+    fn custom(anchor: &str) -> String {
+        format!(
+            r#"(options (clearance outline) (anchor {anchor}))
+               (primitives (gr_poly (pts (xy -1 -1) (xy 1 -1) (xy 1 1) (xy -1 1)) (width 0)))"#
+        )
+    }
+
+    fn pad_misses(orig: &Board, back: &Board) -> Vec<String> {
+        compare(orig, back).get("pads").examples.clone()
+    }
+
+    #[test]
+    fn a_pad_below_altiums_smallest_comes_back_at_it() {
+        let (rect, circle) = (custom("rect"), custom("circle"));
+        let orig = board(&[
+            ("1", "custom", "0.000001 0.000001", &rect),
+            ("2", "rect", "0.000001 0.000001", ""),
+            ("3", "custom", "0.0000005 0.0000005", &circle),
+            ("4", "rect", "1 0.5", ""),
+        ]);
+        let back = board(&[
+            ("1", "custom", "0.001 0.001", &rect),
+            ("2", "rect", "0.001 0.001", ""),
+            ("3", "custom", "0.001 0.001", &circle),
+            ("4", "rect", "1 0.5", ""),
+        ]);
+        assert_eq!(pad_misses(&orig, &back), Vec::<String>::new());
+        // A real difference still counts: a pad that grew, one that shrank to the smallest
+        let back = board(&[
+            ("1", "custom", "0.001 0.001", &rect),
+            ("2", "rect", "0.002 0.001", ""),
+            ("3", "custom", "0.001 0.001", &circle),
+            ("4", "rect", "0.001 0.001", ""),
+        ]);
+        let m = pad_misses(&orig, &back);
+        assert_eq!(m.len(), 2, "{m:?}");
+        assert!(m[0].starts_with("K1 pad 2: size"), "{m:?}");
+        assert!(m[1].starts_with("K1 pad 4: size"), "{m:?}");
+    }
+
+    #[test]
+    fn a_custom_pads_anchor_counts_only_outside_its_shape() {
+        let rect = custom("rect");
+        let orig = board(&[
+            ("1", "custom", "0.5 1.5", &rect),
+            ("2", "custom", "3 0.5", &rect),
+        ]);
+        // Pad 1's anchor stays inside the 2 mm square: the copper is the same
+        let back = board(&[
+            ("1", "custom", "0.3 0.4", &rect),
+            ("2", "custom", "3 0.5", &rect),
+        ]);
+        assert_eq!(pad_misses(&orig, &back), Vec::<String>::new());
+        // Pad 2's anchor sticks out of it (3 mm): its size is copper; pad 1's at 2.5 mm too
+        let back = board(&[
+            ("1", "custom", "0.5 2.5", &rect),
+            ("2", "custom", "1.5 0.5", &rect),
+        ]);
+        let m = pad_misses(&orig, &back);
+        assert_eq!(m.len(), 2, "{m:?}");
+        assert!(m[0].starts_with("K1 pad 1: size"), "{m:?}");
+        assert!(m[1].starts_with("K1 pad 2: size"), "{m:?}");
     }
 }

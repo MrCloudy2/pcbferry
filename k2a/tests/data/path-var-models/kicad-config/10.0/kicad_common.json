@@ -1,0 +1,8 @@
+{
+  "environment": {
+    "show_warning_dialog": false,
+    "vars": {
+      "PCBFERRY_TEST_SETTINGS_DIR": "${KIPRJMOD}/wrong"
+    }
+  }
+}

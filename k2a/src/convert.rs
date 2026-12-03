@@ -1399,7 +1399,8 @@ pub fn convert(
         ));
     }
 
-    crate::models::write(&mut c.doc, b, board_dir, &mut c.report);
+    let vars = crate::pathvars::PathVars::new(project, b.generator_version.as_deref(), board_dir);
+    crate::models::write(&mut c.doc, b, board_dir, &vars, &mut c.report);
     let polygons = crate::zones::write(&mut c.doc, b, &mut c.report);
     crate::rules::write(&mut c.doc, b, project, &polygons);
     if project.is_none() {

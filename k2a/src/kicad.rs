@@ -269,6 +269,8 @@ pub struct Board {
     pub zones: Vec<Zone>,
     /// Files embedded in the board: name -> base64 of zstd
     pub embedded: HashMap<String, String>,
+    /// The KiCad version that saved the board ("9.0"), from KiCad 8 on
+    pub generator_version: Option<String>,
 }
 
 #[derive(Debug)]
@@ -794,6 +796,7 @@ pub fn read(source: &str) -> Result<Board, Box<dyn std::error::Error>> {
     let mut b = Board::default();
     let mut nets = Nets::new();
 
+    b.generator_version = root.arg_text("generator_version", 0).map(String::from);
     b.thickness = root
         .child("general")
         .and_then(|g| g.arg_num("thickness", 0))

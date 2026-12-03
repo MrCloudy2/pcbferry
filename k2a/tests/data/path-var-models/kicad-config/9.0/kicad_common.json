@@ -1,0 +1,10 @@
+{
+  "environment": {
+    "show_warning_dialog": false,
+    "vars": {
+      "PCBFERRY_TEST_SETTINGS_DIR": "${KIPRJMOD}/models",
+      "PCBFERRY_TEST_PROJECT_DIR": "${KIPRJMOD}/wrong",
+      "PCBFERRY_TEST_ENV_DIR": "${KIPRJMOD}/wrong"
+    }
+  }
+}

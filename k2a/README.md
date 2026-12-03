@@ -32,7 +32,12 @@ kicad2altium --check project.kicad_sch      # compare the netlists
   plain text
 - 3D models, embedded as Altium does: the STEP files KiCad embeds in the board, or the ones it
   finds on disk (`${KICADn_3DMODEL_DIR}`, KiCad's install, a `.step` next to a `.wrl`), each
-  stored once, with a component body per footprint at KiCad's offset and rotation
+  stored once, with a component body per footprint at KiCad's offset and rotation. A
+  `${VARIABLE}` in a model's path comes from the environment, else the project's text
+  variables, else the path variables of the user's KiCad settings (Preferences » Configure
+  Paths: `kicad_common.json` of the KiCad version that saved the board, in `$KICAD_CONFIG_HOME`
+  or `~/.config/kicad/<version>`, `~/Library/Preferences/kicad/<version>`,
+  `%APPDATA%\kicad\<version>`); a model under a variable nothing defines is noted with its name
 - Copper zones as polygons, with their fill
 - Rule areas as keep-outs (vias, tracks, copper, pads)
 - Net classes (from the `.kicad_pro` next to the board: classes, patterns, assignments) as
@@ -75,7 +80,7 @@ net. All 29 come back the same.
 `tests/roundtrip.rs` converts each of KiCad's demo boards, reads the PcbDoc back with KiCad's
 Altium importer (pcbferry's engine) and compares the two boards object by object: every net,
 footprint, pad, track, arc, via, zone fill, keep-out and outline loop within 0.1 µm (Altium
-stores 2.54 nm steps), every text within a third of its height, and every embedded 3D model at
+stores 2.54 nm steps; a pad smaller than 1 µm comes back at 1 µm, KiCad's smallest), every text within a third of its height, and every embedded 3D model at
 its offset and rotation. All 19 demos come back the same.
 
 ```
