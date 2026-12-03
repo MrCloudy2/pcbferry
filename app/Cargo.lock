@@ -2182,7 +2182,7 @@ dependencies = [
 
 [[package]]
 name = "pcbferry-app"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "eframe",
  "pcbferry-core",
@@ -2193,14 +2193,14 @@ dependencies = [
 
 [[package]]
 name = "pcbferry-cli"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "pcbferry-core",
 ]
 
 [[package]]
 name = "pcbferry-core"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "cfb",
  "lzma-rust2",
