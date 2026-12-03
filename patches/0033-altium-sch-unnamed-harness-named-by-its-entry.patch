@@ -1,0 +1,91 @@
+diff --git a/eeschema/sch_io/altium/sch_io_altium.cpp b/eeschema/sch_io/altium/sch_io_altium.cpp
+index 4ed0127..0282bcd 100644
+--- a/eeschema/sch_io/altium/sch_io_altium.cpp
++++ b/eeschema/sch_io/altium/sch_io_altium.cpp
+@@ -1123,6 +1123,72 @@ void SCH_IO_ALTIUM::CreateAliases()
+                 return nullptr;
+             };
+ 
++    // The name of a sheet entry or port of harness type aType (NAME{aType}) on the bus that
++    // aStart belongs to, or empty if there is none. Bus lines join end to end and end to side.
++    auto typedEntryOnBus =
++            [&]( SCH_LINE* aStart, const wxString& aType ) -> wxString
++            {
++                auto nameOf = [&]( const wxString& aText ) -> wxString
++                {
++                    int brace = groupBrace( aText );
++
++                    if( brace <= 0 || aText.Mid( brace + 1 ).BeforeLast( '}' ) != aType )
++                        return wxEmptyString;
++
++                    return aText.Left( brace );
++                };
++
++                std::set<SCH_LINE*>    visited = { aStart };
++                std::vector<SCH_LINE*> todo = { aStart };
++
++                while( !todo.empty() )
++                {
++                    SCH_LINE* line = todo.back();
++                    todo.pop_back();
++
++                    for( SCH_ITEM* item : screen->Items().Overlapping( line->GetBoundingBox() ) )
++                    {
++                        if( item->Type() == SCH_LINE_T )
++                        {
++                            SCH_LINE* other = static_cast<SCH_LINE*>( item );
++
++                            if( other->IsBus() && !visited.contains( other )
++                                && ( line->HitTest( other->GetStartPoint() )
++                                     || line->HitTest( other->GetEndPoint() )
++                                     || other->HitTest( line->GetStartPoint() )
++                                     || other->HitTest( line->GetEndPoint() ) ) )
++                            {
++                                visited.insert( other );
++                                todo.push_back( other );
++                            }
++                        }
++                        else if( item->Type() == SCH_HIER_LABEL_T )
++                        {
++                            SCH_HIERLABEL* port = static_cast<SCH_HIERLABEL*>( item );
++
++                            if( line->HitTest( port->GetPosition() ) )
++                            {
++                                if( wxString name = nameOf( port->GetText() ); !name.IsEmpty() )
++                                    return name;
++                            }
++                        }
++                        else if( item->Type() == SCH_SHEET_T )
++                        {
++                            for( SCH_SHEET_PIN* pin : static_cast<SCH_SHEET*>( item )->GetPins() )
++                            {
++                                if( !line->HitTest( pin->GetPosition() ) )
++                                    continue;
++
++                                if( wxString name = nameOf( pin->GetText() ); !name.IsEmpty() )
++                                    return name;
++                            }
++                        }
++                    }
++                }
++
++                return wxEmptyString;
++            };
++
+     // Harnesses with no name of their own, per type, to keep their member nets apart.
+     std::map<wxString, int> unnamedHarnesses;
+ 
+@@ -1236,7 +1302,13 @@ void SCH_IO_ALTIUM::CreateAliases()
+         if( label )
+             prefix = groupPrefix( label->GetText() );
+ 
++        // A harness with no name of its own that reaches a sheet entry or port of its type
++        // (NAME{TYPE}) carries that entry's members: name them after it. The entry drives the bus
++        // already; a label added here would outrank it and rename the members on this sheet.
+         if( !label )
++            prefix = typedEntryOnBus( busLine, harness.m_name );
++
++        if( !label && prefix.IsEmpty() )
+         {
+             // Name the group after the harness type so its members are TYPE.member, the names
+             // Altium gives them; a second unnamed harness of the same type on this sheet gets

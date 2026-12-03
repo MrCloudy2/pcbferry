@@ -228,19 +228,27 @@ fn no_net_copper_connects_nothing() {
     // TP1, TP2, TP3 and TP4 (all GND) apart: three connections missing. With no-net copper
     // taking the pads' net, TP1-TP2 and TP3-TP4 join and one is missing.
     assert_eq!(unconnected.len(), 3, "unconnected: {unconnected:#?}");
-    let shorts: Vec<String> = report["violations"]
+    let violations: Vec<(String, String)> = report["violations"]
         .as_array()
         .unwrap()
         .iter()
-        .filter(|v| v["type"] == "shorting_items")
-        .map(|v| v.to_string())
+        .map(|v| (v["type"].as_str().unwrap_or("").to_string(), v.to_string()))
         .collect();
-    for what in ["Via", "Line"] {
-        assert!(
-            shorts
-                .iter()
-                .any(|s| s.contains("<no net>") && s.contains(what)),
-            "no short reported for the no-net {what}: {shorts:#?}"
-        );
-    }
+    // The track (a copper graphic, "Segment") touches TP1 and TP2: a short with no net
+    assert!(
+        violations.iter().any(|(t, v)| t == "shorting_items"
+            && v.contains("Segment [<no net>]")
+            && v.contains("[GND]")),
+        "no short reported for the no-net track: {violations:#?}"
+    );
+    // The via sits wholly inside TP3 and TP4. KiCad's DRC reports a via inside a pad of
+    // another net as a clearance violation, not a short, so either counts.
+    assert!(
+        violations
+            .iter()
+            .any(|(t, v)| (t == "shorting_items" || t == "clearance")
+                && v.contains("Via [<no net>]")
+                && v.contains("[GND]")),
+        "no violation reported for the no-net via: {violations:#?}"
+    );
 }

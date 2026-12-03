@@ -244,6 +244,9 @@ struct Out<'a> {
     /// The sheet's local label names: KiCad joins a hierarchical label to a local label of its
     /// name anywhere on the sheet, Altium joins a port only to what it touches
     local_names: std::collections::HashSet<String>,
+    /// The bits of the sheet's vector net labels (`USERIO_A.IO[8..15]`: `USERIO_A.IO8`...):
+    /// a group's members that leave it on a sub-bus
+    local_bits: std::collections::HashSet<String>,
     /// How the sheet's group buses become harnesses
     plan: super::harness::Plan,
     /// The Additional stream: harness connectors, their entries and types, signal harnesses
@@ -677,6 +680,8 @@ impl Out<'_> {
         let horizontal = l.angle == 0 || l.angle == 180;
         match l.kind {
             LabelKind::Local => {
+                // A group label on a harness that members leave here names the harness
+                let text = self.plan.relabel.get(&li).unwrap_or(&l.text).clone();
                 let mut p = record(25);
                 p.num("IndexInSheet", -1).num("OwnerPartId", -1).at(
                     "Location.X",
@@ -692,7 +697,7 @@ impl Out<'_> {
                 }
                 p.num("Color", DARK)
                     .num("FontID", 1)
-                    .set("Text", l.text.as_str());
+                    .set("Text", text.as_str());
                 self.push(p);
             }
             LabelKind::Global if self.global_power => {
@@ -822,7 +827,7 @@ impl Out<'_> {
                     let free = at + P { x: width, y: 0 };
                     let height = (members.len() as Iu + 3) * 100 * MIL;
                     self.strip_y += height;
-                    self.connector(free, P { x: 1, y: 0 }, &t, &members, &names);
+                    self.connector(free, P { x: 1, y: 0 }, &t, &members, &names, false);
                 }
                 if bus_members(&l.text)
                     .iter()
@@ -855,6 +860,52 @@ impl Out<'_> {
 }
 
 impl Out<'_> {
+    /// A harness between sheet entries that members leave on this sheet, to a connector whose
+    /// entries carry the members to net labels: hung off the harness where nothing is in the way
+    /// when it has no group label, else down the strip right of the sheet on a short harness
+    /// labelled as the harness is
+    fn named_harness(&mut self, n: &super::harness::Named) {
+        let names = vec![(n.prefix.clone(), n.members.clone())];
+        if !n.attach.is_empty() {
+            for &(at, dir) in &n.attach {
+                if self.connector(at, dir, &n.harness_type, &n.members, &names, true) {
+                    return;
+                }
+            }
+            self.report.warnings.push(format!(
+                "no room on the sheet for harness {}'s connector: its members that leave it here stay open in Altium",
+                n.prefix
+            ));
+            return;
+        }
+        let at = P {
+            x: self.sh.size.x + 1000 * MIL,
+            y: self.strip_y,
+        };
+        let mut p = record(25);
+        p.num("IndexInSheet", -1)
+            .num("OwnerPartId", -1)
+            .at(
+                "Location.X",
+                "Location.Y",
+                at + P { x: 50 * MIL, y: 0 },
+                &self.sh,
+            )
+            .num("Color", DARK)
+            .num("FontID", 1)
+            .set("Text", n.prefix.as_str());
+        self.push(p);
+        self.strip_y += (n.members.len() as Iu + 3) * 100 * MIL;
+        self.connector(
+            at,
+            P { x: 1, y: 0 },
+            &n.harness_type,
+            &n.members,
+            &names,
+            false,
+        );
+    }
+
     /// A harness connector for a group port whose members leave its bus on this sheet: a signal
     /// harness from the port's free end, the connector, and one entry per member, each wired to
     /// net labels naming the member as the sheet's groups name it (`PREFIX.MEMBER`), so the
@@ -866,7 +917,8 @@ impl Out<'_> {
         t: &str,
         members: &[String],
         names: &[(String, Vec<String>)],
-    ) {
+        strict: bool,
+    ) -> bool {
         let step = 100 * MIL;
         let font = 80 * MIL;
         let labels_of = |m: &String| -> Vec<String> {
@@ -875,7 +927,10 @@ impl Out<'_> {
                 // Only members the sheet names: a new label would name the net here instead
                 // of where KiCad names it
                 .filter(|(p, ms)| {
-                    ms.contains(m) && self.local_names.contains(&super::harness::member_net(p, m))
+                    ms.contains(m) && {
+                        let net = super::harness::member_net(p, m);
+                        self.local_names.contains(&net) || self.local_bits.contains(&net)
+                    }
                 })
                 .map(|(p, _)| super::harness::member_net(p, m))
                 .collect()
@@ -950,7 +1005,7 @@ impl Out<'_> {
                     labels.clone(),
                 ));
             }
-            let clash = wires.iter().any(|(a, b, _)| {
+            let mut clash = wires.iter().any(|(a, b, _)| {
                 let mut x = a.x.min(b.x);
                 let mut hit = false;
                 while x <= a.x.max(b.x) {
@@ -959,7 +1014,33 @@ impl Out<'_> {
                 }
                 hit
             });
+            if strict {
+                // On the sheet, the harness and the connector touch nothing but where they start
+                for w in pts.windows(2) {
+                    let (a, b) = (w[0], w[1]);
+                    let n = ((b.x - a.x).abs() + (b.y - a.y).abs()) / (step / 2);
+                    for k in 1..=n {
+                        let q = P {
+                            x: a.x + (b.x - a.x).signum() * k * (step / 2),
+                            y: a.y + (b.y - a.y).signum() * k * (step / 2),
+                        };
+                        clash |= taken(self, q);
+                    }
+                }
+                let mut y = top;
+                while y <= top + ysize {
+                    let mut x = left;
+                    while x <= left + xsize {
+                        clash |= taken(self, P { x, y });
+                        x += step / 2;
+                    }
+                    y += step / 2;
+                }
+            }
             if !clash || reach > 60 * step {
+                if clash && strict {
+                    return false;
+                }
                 break (pts, left, top, wires);
             }
             reach += 3 * step;
@@ -1042,6 +1123,12 @@ impl Out<'_> {
                 x += side * (crate::font::text_width(&l, font) + 2 * step);
             }
         }
+        if strict {
+            for w in pts.windows(2) {
+                self.segments.push((w[0], w[1]));
+            }
+        }
+        true
     }
 }
 
@@ -1354,6 +1441,13 @@ pub fn convert(
         extra: Vec::new(),
         strip_y: 1000 * MIL,
         global_power: hierarchical,
+        local_bits: sch
+            .labels
+            .iter()
+            .filter(|l| l.kind == LabelKind::Local)
+            .filter_map(|l| super::harness::bits(&expand_alias(&l.text, aliases)))
+            .flatten()
+            .collect(),
         local_names: sch
             .labels
             .iter()
@@ -1529,6 +1623,9 @@ pub fn convert(
     let labels = sch.labels.clone();
     for (li, l) in labels.iter().enumerate() {
         out.label(li, l);
+    }
+    for named in out.plan.named.clone() {
+        out.named_harness(&named);
     }
     for n in &sch.notes {
         let lines: Vec<&str> = n.text.lines().collect();
