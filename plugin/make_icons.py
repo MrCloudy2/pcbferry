@@ -1,13 +1,17 @@
-"""Draw the plugin icons (no dependencies): a white ferry on a teal tile."""
+"""Draw the plugin icons (no dependencies): a white ferry on a teal tile (Altium to KiCad),
+or on an orange one (export: KiCad to Altium)."""
 import struct
 import sys
 import zlib
 from pathlib import Path
 
 
-def png(path: Path, size: int) -> None:
+TEAL, ORANGE = (0, 128, 128, 255), (196, 92, 22, 255)
+
+
+def png(path: Path, size: int, tile=TEAL) -> None:
     s = size / 48.0
-    teal, white, clear = (0, 128, 128, 255), (255, 255, 255, 255), (0, 0, 0, 0)
+    teal, white, clear = tile, (255, 255, 255, 255), (0, 0, 0, 0)
 
     def pixel(x, y):
         x, y = (x + 0.5) / s, (y + 0.5) / s  # in 48-unit space
@@ -35,3 +39,5 @@ if __name__ == "__main__":
     out = Path(sys.argv[1])
     for n in (24, 48, 64):
         png(out / f"pcbferry-{n}.png", n)
+    for n in (24, 48):
+        png(out / f"pcbferry-export-{n}.png", n, ORANGE)

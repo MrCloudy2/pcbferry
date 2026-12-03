@@ -2,7 +2,8 @@
 
 KiCad's own importer can't be replaced from a plugin, so the plugin runs the patched
 kicad-cli that the container image also uses, built for this platform and published with
-each release. engine.json (written by package.py) names the file and its SHA-256 for
+each release. Next to it is pcbferry, the command line of the app, which converts KiCad to
+Altium (since 0.3.0). engine.json (written by package.py) names the file and its SHA-256 for
 every platform.
 
 Environment: PCBFERRY_ENGINE_DIR  an unpacked engine to use instead (development)
@@ -46,6 +47,11 @@ def manifest() -> dict:
 
 def cli_path(root: Path) -> Path:
     return root / "pcbferry-engine" / "bin" / ("kicad-cli.exe" if sys.platform == "win32" else "kicad-cli")
+
+
+def converter(cli: Path) -> Path:
+    """The KiCad -> Altium converter of the engine whose kicad-cli is `cli`: next to it."""
+    return cli.with_name("pcbferry.exe" if sys.platform == "win32" else "pcbferry")
 
 
 def installed() -> Path | None:

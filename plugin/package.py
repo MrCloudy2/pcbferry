@@ -56,19 +56,21 @@ def main() -> None:
                                f"pcbferry-kicad-plugin-{args.version}.zip"}
     metadata = {
         "$schema": "https://go.kicad.org/pcm/schemas/v1",
-        "name": "pcbferry: Altium importer",
-        "description": "Convert Altium Designer projects to KiCad, with library links and rules",
+        "name": "pcbferry: Altium converter",
+        "description": "Convert Altium Designer projects to KiCad and KiCad projects to Altium",
         "description_full": (
             "Converts an Altium project (.PrjPcb) into a KiCad project: schematics, board, "
             "libraries and design rules, every symbol and footprint linked to a library. "
-            "Uses KiCad's Altium importer with pcbferry's fixes; on first use it downloads "
-            "the converter engine for your system from GitHub.\n\n" + URL),
+            "Uses KiCad's Altium importer with pcbferry's fixes. Export to Altium converts "
+            "the open KiCad project the other way: a PcbDoc, SchDocs and a .PrjPcb, read "
+            "back with KiCad's importer to check them. On first use it downloads the "
+            "converter engine for your system from GitHub.\n\n" + URL),
         "identifier": ID,
         "type": "plugin",
         "author": {"name": "MrCloudy2", "contact": {"github": URL}},
         "license": "GPL-3.0",
         "resources": {"homepage": URL},
-        "tags": ["altium", "import", "converter"],
+        "tags": ["altium", "import", "export", "converter"],
         "versions": [version],
     }
 

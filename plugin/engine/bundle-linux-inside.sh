@@ -11,6 +11,8 @@ cp -a $P/share/doc $E/share/
 rm -f $E/share/doc/pcbferry/*.tar.xz
 cp $P/bin/_*.kiface $E/bin/
 cp $P/bin/kicad-cli $E/bin/kicad-cli.bin
+# KiCad -> Altium (see bundle-linux.sh)
+install -m755 /pcbferry-bin $E/bin/pcbferry
 
 # The library closure, resolved by the image's own loader
 # (libSDL3: Arch's SDL2 is sdl2-compat, which dlopens it)
@@ -46,5 +48,6 @@ SH
 chmod 755 $E/bin/kicad-cli $E/bin/ld-linux-x86-64.so.2
 
 $E/bin/kicad-cli version
+$E/bin/pcbferry --version
 tar -C /tmp -cf - pcbferry-engine | xz -9 -T0 > "$1"
 ls -la "$1"

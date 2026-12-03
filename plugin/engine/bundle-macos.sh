@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Pack a macOS build of the patched kicad-cli into a self-contained engine:
 #
-#     plugin/engine/bundle-macos.sh BUILD_DIR SOURCE_DIR OUT.tar.xz
+#     plugin/engine/bundle-macos.sh BUILD_DIR SOURCE_DIR OUT.tar.xz PCBFERRY
 #
 # KiCad on macOS finds its kifaces from the app bundle it runs in, so the engine is a
 # minimal KiCad.app: Contents/MacOS/kicad-cli, Contents/PlugIns/*.kiface, and every
 # Homebrew library they load in Contents/Frameworks (install names rewritten by
 # dylibbundler). bin/kicad-cli points KiCad at the bundled data and starts it.
 # Everything is signed ad hoc, which Apple Silicon requires of any code it runs.
+# PCBFERRY is the app's command line (KiCad -> Altium, cargo-built): bin/pcbferry.
 set -euo pipefail
-build=$1 src=$2 out=$(python3 -c 'import os,sys; print(os.path.abspath(sys.argv[1]))' "$3")
+build=$1 src=$2 out=$(python3 -c 'import os,sys; print(os.path.abspath(sys.argv[1]))' "$3") pcbferry=$4
 E=$(mktemp -d)/pcbferry-engine
 app=$E/KiCad.app/Contents
 mkdir -p "$app/MacOS" "$app/PlugIns" "$app/Frameworks" "$E/bin" \
@@ -78,6 +79,14 @@ done
 
 machos | while read -r f; do codesign --force -s - "$f"; done
 
+# KiCad -> Altium: Rust links only the system's libraries
+cp "$pcbferry" "$E/bin/pcbferry"
+chmod 755 "$E/bin/pcbferry"
+if otool -L "$E/bin/pcbferry" | awk 'NR>1{print $1}' | grep -Ev '^(/usr/lib/|/System/)'; then
+    echo "  ^ referenced by bin/pcbferry" >&2; exit 1
+fi
+codesign --force -s - "$E/bin/pcbferry"
+
 cp "$src/resources/project_template/kicad.kicad_pro" "$E/share/kicad/template/"
 cp "$src"/api/schemas/*.json "$src"/resources/schemas/*.json "$E/share/kicad/schemas/"
 cp "$src"/LICENSE* "$E/share/doc/pcbferry/"
@@ -91,5 +100,6 @@ SH
 chmod 755 "$E/bin/kicad-cli"
 
 "$E/bin/kicad-cli" version
+"$E/bin/pcbferry" --version
 tar -C "$(dirname "$E")" -cf - pcbferry-engine | xz -9 -T0 > "$out"
 ls -la "$out"

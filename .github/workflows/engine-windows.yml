@@ -78,11 +78,21 @@ jobs:
           ninja -C build -j4 kicad-cli eeschema_kiface pcbnew_kiface cvpcb_kiface
           ccache -s
 
+      # KiCad -> Altium in the engine (the plugin's export): the app's command line, built
+      # with the runner's Rust (MSVC) outside MSYS2, as app.yml does; the static C runtime
+      # needs no Visual C++ redistributable
+      - name: pcbferry command line for the engine
+        shell: bash
+        env:
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: cargo build --release --manifest-path app/Cargo.toml -p pcbferry-cli
+
       - name: Bundle
         timeout-minutes: 30
         run: |
           mkdir -p dist
-          bash plugin/engine/bundle-windows.sh build kicad dist/pcbferry-engine-windows-x86_64.tar.xz
+          bash plugin/engine/bundle-windows.sh build kicad dist/pcbferry-engine-windows-x86_64.tar.xz \
+            app/target/release/pcbferry.exe
 
       - uses: actions/upload-artifact@v4
         with:
@@ -113,6 +123,10 @@ jobs:
           git -C attiny checkout -q 98ad05c3af666577e37e6065dfea6969bdd86c8b
           python pcbferry --check --fill-zones attiny/hardware/ATTiny85.PrjPcb out/ATTiny85
           python -c "import json,sys; s=json.load(open('out/ATTiny85/import-reports/summary.json')); assert s['ok'], s; print('ok')"
+          # KiCad -> Altium with the engine's pcbferry, read back with its kicad-cli
+          & engine\pcbferry-engine\bin\pcbferry.exe --check kicad\demos\ecc83\ecc83-pp.kicad_pro out\ecc83-altium
+          if ($LASTEXITCODE -ne 0) { throw "pcbferry --check failed ($LASTEXITCODE)" }
+          Get-Item out\ecc83-altium\ecc83-pp.PrjPcb, out\ecc83-altium\ecc83-pp.PcbDoc, out\ecc83-altium\ecc83-pp.SchDoc
 
       - uses: actions/upload-artifact@v4
         if: always()

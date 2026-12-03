@@ -2,6 +2,8 @@
 # KiCad starts this (exec runtime). Run the plugin with the system's Python, outside
 # whatever environment KiCad itself runs in: AppImages point PYTHONHOME at their own
 # Python and preload their own libraries, which break other programs.
+# pcbferry-export.sh starts this with export_altium.py.
+script=${1:-import_altium.py}
 unset PYTHONHOME PYTHONPATH LD_PRELOAD LD_LIBRARY_PATH GIO_MODULE_DIR GIO_EXTRA_MODULES \
     GDK_PIXBUF_MODULE_FILE APPDIR SHARUN_DIR KICAD_STOCK_DATA_HOME
 cd "$(dirname "$0")" || exit 1
@@ -11,9 +13,9 @@ case $(uname -s) in
     *) log_dir="${XDG_DATA_HOME:-$HOME/.local/share}/pcbferry" ;;
 esac
 mkdir -p "$log_dir" && exec >>"$log_dir/plugin.log" 2>&1
-echo "--- $(date)"
+echo "--- $(date) $script"
 for py in python3 python; do
-    command -v "$py" >/dev/null 2>&1 && exec "$py" import_altium.py
+    command -v "$py" >/dev/null 2>&1 && exec "$py" "$script"
 done
 msg="pcbferry needs Python 3, which isn't installed."
 command -v kdialog >/dev/null 2>&1 && exec kdialog --title pcbferry --error "$msg"

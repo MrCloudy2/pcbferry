@@ -55,8 +55,10 @@ Windows KiCad can't start the plugin's launcher (a shell script): use the contai
 No Docker needed: install `pcbferry-kicad-plugin-VERSION.zip` from the
 [latest release](https://github.com/MrCloudy2/pcbferry/releases/latest) in KiCad 10 with
 **Plugin and Content Manager → Install from File…**, and answer *Yes* when KiCad
-asks to enable its API. The PCB and schematic editors then have a pcbferry button with
-two ways to convert:
+asks to enable its API. The PCB and schematic editors then have two pcbferry buttons:
+the teal one imports from Altium, the orange one exports to Altium.
+
+The teal one has two ways to convert:
 
 - **Here, in place of the open project.** Make an empty KiCad project where the design
   should go, open it, click the button and pick the `.PrjPcb`. When pcbferry asks, quit
@@ -64,6 +66,13 @@ two ways to convert:
   with the converted project, named as in Altium.
 - **Into a new folder.** Pick a project, a single `.SchDoc` or a single `.PcbDoc`, then a
   folder: the result goes in `NAME-kicad/` inside it.
+
+**Export to Altium** (the orange one, since v0.3.0) converts the KiCad project you have
+open into `NAME-altium/` next to it: the board as a PcbDoc, every sheet as a SchDoc and a
+`.PrjPcb` holding them. It then reads the result back with KiCad's Altium importer and
+shows how it compares with your project, with a button to open the folder. It converts
+the saved files, so save first; it can also export another project you pick. It runs
+`pcbferry`, the app's command line, which the engine carries next to `kicad-cli`.
 
 Install it from a recent KiCad 10 (10.0.7 works): KiCad 10.0.0's package manager drops the plugin
 script's executable bit, and the button then does nothing. KiCads that share the same
@@ -78,7 +87,7 @@ nothing happens on a click, `plugin.log` says why; it is in `~/.local/share/pcbf
 
 The engine is the same patched `kicad-cli` as in the container, so results are
 identical. It is built for Linux (x86_64), macOS (Apple Silicon) and Windows (x86_64), and
-CI converts a real Altium project with each.
+CI converts a real Altium project with each and exports a KiCad demo project to Altium.
 
 ## Desktop app (preview)
 
