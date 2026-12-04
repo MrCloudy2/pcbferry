@@ -1,0 +1,28 @@
+rule_kind	rule	name	description	x_mil	y_mil	layer	obj1	net1	layer1	x1	y1	detail1	obj2	net2	layer2	x2	y2	detail2
+16	UnRoutedNet	86675: Track / Via		506,5	1238,5	Top Layer	track	SW_SENSOR2	Top Layer	384	1147	Track: (Net: SW_SENSOR2 Width:0.2mm Length:1.575mm)	via	SW_SENSOR2	Multi Layer	598	1330	Net:SW_SENSOR2 Size: 0.6mm Hole: 0.3mm
+16	UnRoutedNet	86689: Track	Dead Copper - Net Not Assigned.	-186,85	3119,606	Top Layer	track		Top Layer	-186,85	3119,606	Track: ( Width:0.254mm Length:1.606mm)						
+16	UnRoutedNet	86695: Track	Dead Copper - Net Not Assigned.	-196,85	2499,66	Top Layer	track		Top Layer	-196,85	2499,66	Track: ( Width:0.254mm Length:33.017mm)						
+16	UnRoutedNet	86693: Track	Dead Copper - Net Not Assigned.	-196,85	633,946	Top Layer	track		Top Layer	-196,85	633,946	Track: ( Width:0.254mm Length:32.204mm)						
+16	UnRoutedNet	86687: Track	Dead Copper - Net Not Assigned.	-186,85	30	Top Layer	track		Top Layer	-186,85	30	Track: ( Width:0.254mm Length:1.606mm)						
+16	UnRoutedNet	86715: Track	Dead Copper - Net Not Assigned.	1968,504	-88,74	Top Layer	track		Top Layer	1968,504	-88,74	Track: ( Width:0.254mm Length:4mm)						
+16	UnRoutedNet	86691: Track	Dead Copper - Net Not Assigned.	-206,85	3119,606	Top Layer	track		Top Layer	-206,85	3119,606	Track: ( Width:0.254mm Length:1.606mm)						
+16	UnRoutedNet	86685: Track	Dead Copper - Net Not Assigned.	-206,85	30	Top Layer	track		Top Layer	-206,85	30	Track: ( Width:0.254mm Length:1.606mm)						
+16	UnRoutedNet	86699: Track	Dead Copper - Net Not Assigned.	-108,425	3149,606	Top Layer	track		Top Layer	-108,425	3149,606	Track: ( Width:0.254mm Length:5mm)						
+16	UnRoutedNet	86697: Track	Dead Copper - Net Not Assigned.	-103,425	0	Top Layer	track		Top Layer	-103,425	0	Track: ( Width:0.254mm Length:5.254mm)						
+16	UnRoutedNet	86705: Track	Dead Copper - Net Not Assigned.	1938,504	-167,48	Top Layer	track		Top Layer	1938,504	-167,48	Track: ( Width:0.254mm Length:1.606mm)						
+16	UnRoutedNet	86707: Track	Dead Copper - Net Not Assigned.	1938,504	-147,48	Top Layer	track		Top Layer	1938,504	-147,48	Track: ( Width:0.254mm Length:1.606mm)						
+16	UnRoutedNet	86711: Track	Dead Copper - Net Not Assigned.	1613,833	-157,48	Top Layer	track		Top Layer	1613,833	-157,48	Track: ( Width:0.254mm Length:18.017mm)						
+16	UnRoutedNet	86709: Track	Dead Copper - Net Not Assigned.	338,67	-157,48	Top Layer	track		Top Layer	338,67	-157,48	Track: ( Width:0.254mm Length:17.204mm)						
+16	UnRoutedNet	86703: Track	Dead Copper - Net Not Assigned.	30	-167,48	Top Layer	track		Top Layer	30	-167,48	Track: ( Width:0.254mm Length:1.606mm)						
+16	UnRoutedNet	86701: Track	Dead Copper - Net Not Assigned.	30	-147,48	Top Layer	track		Top Layer	30	-147,48	Track: ( Width:0.254mm Length:1.606mm)						
+16	UnRoutedNet	86713: Track	Dead Copper - Net Not Assigned.	0	-83,74	Top Layer	track		Top Layer	0	-83,74	Track: ( Width:0.254mm Length:4.254mm)						
+16	UnRoutedNet	86719: Poly	Dead Copper - Net Not Assigned.	980,773	1574,803	Mid Layer 2	polygon		Mid Layer 2	980,773	1574,803							
+16	UnRoutedNet	86717: Poly	Dead Copper - Net Not Assigned.	980,773	1574,803	Mid Layer 1	polygon		Mid Layer 1	980,773	1574,803							
+16	UnRoutedNet	86667: Pad / Track		1299,212	196,85	Top Layer	pad	CCOUNT+	Top Layer	1299,212	196,85	Net:CCOUNT+ X-Size:0.25mm Y-Size:0.7mm Hole Type:Round Hole:0mm	track	CCOUNT+	Bottom Layer	1299,212	204,925	Track: (Net: CCOUNT+ Width:0.2mm Length:0.41mm)
+16	UnRoutedNet	86669: Pad / Track		1259,842	620,078	Top Layer	pad	CCOUNT+	Top Layer	1259,842	620,078	Net:CCOUNT+ X-Size:0.6mm Y-Size:0.9mm Hole Type:Round Hole:0mm	track	CCOUNT+	Bottom Layer	1271,652	620,078	Track: (Net: CCOUNT+ Width:0.2mm Length:0.6mm)
+16	UnRoutedNet	86673: Pad / Pad		1283,464	524,606	Top Layer	pad	CCOUNT+	Top Layer	1259,842	620,078	Net:CCOUNT+ X-Size:0.6mm Y-Size:0.9mm Hole Type:Round Hole:0mm	pad	CCOUNT+	Top Layer	1299,212	431,102	Net:CCOUNT+ X-Size:0.7mm Y-Size:1.3mm Hole Type:Round Hole:0mm
+16	UnRoutedNet	86671: Pad / Track		1653,544	155,512	Top Layer	pad	CCOUNT+	Top Layer	1653,544	155,512	Net:CCOUNT+ X-Size:0.9mm Y-Size:1.3mm Hole Type:Round Hole:0mm	track	CCOUNT+	Bottom Layer	1666,772	155,512	Track: (Net: CCOUNT+ Width:0.2mm Length:0.672mm)
+15	ShortCircuit	86681: Track / Track	Location : [X = 58.5mm][Y = 31.841mm]	1303,15	253,587	Bottom Layer	track	CCOUNT+	Bottom Layer	1303,15	236,469	Track: (Net: CCOUNT+ Width:0.2mm Length:0.992mm)	track	NetU8_5	Bottom Layer	1272,017	287,983	Track: (Net: NetU8_5 Width:0.2mm Length:4.913mm)
+15	ShortCircuit	86677: Track / Track	Location : [X = 58.383mm][Y = 32.019mm]	1298,54	260,61	Bottom Layer	track	NetU8_5	Bottom Layer	1272,017	287,983	Track: (Net: NetU8_5 Width:0.2mm Length:4.913mm)	track	CCOUNT+	Bottom Layer	1298,54	260,61	Track: (Net: CCOUNT+ Width:0.2mm Length:0.331mm)
+15	ShortCircuit	86679: Track / Track	Location : [X = 58.205mm][Y = 32.137mm]	1291,517	265,22	Bottom Layer	track	NetU8_5	Bottom Layer	1272,017	287,983	Track: (Net: NetU8_5 Width:0.2mm Length:4.913mm)	track	CCOUNT+	Bottom Layer	1284,612	265,22	Track: (Net: CCOUNT+ Width:0.2mm Length:0.473mm)
+15	ShortCircuit	86683: Track / Track	Location : [X = 55.88mm][Y = 36.957mm]	1200	455	Bottom Layer	track	CCOUNT+	Bottom Layer	1205,341	455	Track: (Net: CCOUNT+ Width:0.2mm Length:2.934mm)	track	NetU8_5	Bottom Layer	1200	556,61	Track: (Net: NetU8_5 Width:0.2mm Length:5.862mm)

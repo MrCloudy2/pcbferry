@@ -1,0 +1,3 @@
+Un-routed connections by net (2 nets, 5 connections):
+  CCOUNT+                                  4
+  SW_SENSOR2                               1

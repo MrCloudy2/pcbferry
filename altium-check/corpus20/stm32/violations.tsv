@@ -1,0 +1,13 @@
+rule_kind	rule	name	description	x_mil	y_mil	layer	obj1	net1	layer1	x1	y1	detail1	obj2	net2	layer2	x2	y2	detail2
+16	UnRoutedNet	50585: Track	Dead Copper - Net Not Assigned.	3695,472	3661,417	Top Layer	track		Top Layer	3695,472	3661,417	Track: ( Width:0.2mm Length:25.73mm)						
+16	UnRoutedNet	50593: Track	Dead Copper - Net Not Assigned.	3135,236	3661,417	Top Layer	track		Top Layer	3135,236	3661,417	Track: ( Width:0.2mm Length:2.73mm)						
+16	UnRoutedNet	50589: Track	Dead Copper - Net Not Assigned.	3641,732	2362,205	Top Layer	track		Top Layer	3641,732	2362,205	Track: ( Width:0.2mm Length:28.46mm)						
+16	UnRoutedNet	50591: Track	Dead Copper - Net Not Assigned.	3031,496	3011,811	Top Layer	track		Top Layer	3031,496	3011,811	Track: ( Width:0.2mm Length:30.46mm)						
+16	UnRoutedNet	50587: Track	Dead Copper - Net Not Assigned.	4251,968	3011,811	Top Layer	track		Top Layer	4251,968	3011,811	Track: ( Width:0.2mm Length:30.46mm)						
+16	UnRoutedNet	50573: Via / Pad		3340,551	3438,976	Top Layer	via	GND	Multi Layer	3328,74	3407,48	Net:GND Size: 0.5mm Hole: 0.2mm	pad	GND	Top Layer	3356,299	3464,567	Net:GND X-Size:1.003mm Y-Size:0.503mm Hole Type:Round Hole:0mm
+16	UnRoutedNet	50571: Pad / Via		3480,315	3174,213	Top Layer	pad	GND	Top Layer	3478,347	3194,882	Net:GND X-Size:0.453mm Y-Size:1.003mm Hole Type:Round Hole:0mm	via	GND	Multi Layer	3480,315	3147,638	Net:GND Size: 0.5mm Hole: 0.2mm
+16	UnRoutedNet	50575: Pad / Pad		4134,289	2522,683	Top Layer	pad	GND	Top Layer	4074,803	2618,11	Net:GND X-Size:1.105mm Y-Size:1.356mm Hole Type:Round Hole:0mm	pad	GND	Multi Layer	4157,48	2468,504	Net:GND X-Size:3.2mm Y-Size:3.2mm Hole Type:Round Hole:3mm
+16	UnRoutedNet	50583: Arc	Dead Copper - Net Not Assigned.	3056,496	3636,417	Top Layer	arc		Top Layer	3056,496	3636,417	Net:  Radius:1.27mm Angle1:90.00 Angle2:180.00						
+16	UnRoutedNet	50581: Arc	Dead Copper - Net Not Assigned.	3056,496	2387,205	Top Layer	arc		Top Layer	3056,496	2387,205	Net:  Radius:1.27mm Angle1:180.00 Angle2:270.00						
+16	UnRoutedNet	50577: Arc	Dead Copper - Net Not Assigned.	4226,968	3636,417	Top Layer	arc		Top Layer	4226,968	3636,417	Net:  Radius:1.27mm Angle1:0.00 Angle2:90.00						
+16	UnRoutedNet	50579: Arc	Dead Copper - Net Not Assigned.	4226,968	2387,205	Top Layer	arc		Top Layer	4226,968	2387,205	Net:  Radius:1.27mm Angle1:270.00 Angle2:360.00						

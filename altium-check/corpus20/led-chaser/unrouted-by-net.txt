@@ -1,0 +1,2 @@
+Un-routed connections by net (1 nets, 1 connections):
+  NetC2_1                                  1

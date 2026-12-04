@@ -1,0 +1,411 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+        h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+            padding: 0.3em;
+        }
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+        body {
+			font-family : segoe ui;
+        }
+
+        td, th {
+            padding: 0.5em;
+			text-align : left;
+			width: 10em;
+        }
+        th {
+			background-color : #EEEEEE;
+
+        }
+        th.column1, td.column1 {
+            text-align: left;
+            width : auto;
+        }
+        table {
+            width : 100%;
+			font-size: 0.9em;
+        }
+        
+        .DRC_summary_header {                           
+            padding-bottom : 0.1em;
+            border : 0px solid black;                           
+            width: 100%;
+			align: left;
+        }
+
+        .DRC_summary_header_col1, 
+        .DRC_summary_header_col2, 
+        .DRC_summary_header_col3  {
+            color : black;
+            font-size:100%;
+                        padding : 0em;
+            padding-top : 0.2em;
+            padding-bottom 0.2em;
+            border : 0px solid black;
+            vertical-align: top;
+			text-align: left;
+        }
+        
+        .DRC_summary_header_col1 {                              
+			font-weight: bold;
+			width: 8em;
+        }
+
+        .DRC_summary_header_col2 {       
+			width: 0.1em;
+		
+        }
+
+        .DRC_summary_header_col3 {       
+			width : auto;
+        }
+
+        .header_holder  {
+        Width = 100%;
+        border = 0px solid green;
+        padding = 0;
+        }
+        
+        
+        .front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+                {
+            left:0;
+            top:0;
+			padding: 0em;
+            padding-top : 0.1em;            
+            border : 0px solid black;
+            width : 100%;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .front_matter_column1 {
+            width : 8em;   
+			font-weight: bold;
+        }
+        
+        .front_matter_column2 {
+            width: 0.1em;
+        }
+
+        .front_matter_column3 {
+            width         : auto;  
+        }
+        
+        .total_column1, .total_column {
+            font-weight : bold;
+        }
+        .total_column1 {
+			text-align : left;
+        }
+        .warning, .error {
+            color : red;
+            font-weight : bold;
+        }
+        tr.onmouseout_odd {
+			background-color : #white;
+        }
+        tr.onmouseout_even { 
+			background-color : #FAFAFA;
+        }
+        tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+        } 
+        a:link, a:visited, .q a:link,.q a:active,.q {
+            color: #21489e; 
+        }
+        a:link.callback, a:visited.callback { 
+            color: #21489e; 
+        }
+        p.contents_level1 {
+            font-weight : bold;
+            font-size : 110%;
+            margin : 0.5em;
+        }
+        p.contents_level2 {
+            position : relative;
+            left : 20px;
+            margin : 0.5em;
+        }
+    </style><script type="text/javascript">
+        function coordToMils(coord) {
+            var number = coord / 10000;
+            
+            if (number != number.toFixed(3))
+                number = number.toFixed(3);
+
+            return number + 'mil'
+        }
+
+        function coordToMM(coord) {
+            var number = 0.0254 * coord / 10000;
+            
+            if (number != number.toFixed(4))
+                number = number.toFixed(4);
+            
+            return number + 'mm'
+        }
+    
+        function convertCoord(coordNode, units) {
+            for (var i = 0; i < coordNode.childNodes.length; i++) {
+                coordNode.removeChild(coordNode.childNodes[i]);
+            }
+
+            var coord = coordNode.getAttribute('value');
+            if (coord != null) {
+                if (units == 'mm') {
+                    textNode = document.createTextNode(coordToMM(coord));
+                    coordNode.appendChild(textNode);
+                } else if (units == 'mil') {
+                    textNode = document.createTextNode(coordToMils(coord));     
+                    coordNode.appendChild(textNode);    
+                }
+            }
+        }
+    
+        function convertUnits(unitNode, units) {
+            for (var i = 0; i < unitNode.childNodes.length; i++) {
+                unitNode.removeChild(unitNode.childNodes[i]);       
+            }
+        
+            textNode = document.createTextNode(units); 
+            unitNode.appendChild(textNode);
+        }
+    
+        function changeUnits(radio_input, units) {
+            if (radio_input.checked) {
+            
+                var elements = document.getElementsByName('coordinate');
+                if (elements) {
+                    for (var i = 0; i < elements.length; i++) {
+                        convertCoord(elements[i], units);
+                    }
+                }
+    
+                var elements = document.getElementsByName('units');
+                if (elements) {
+                    for (var i = 0; i < elements.length; i++) {
+                        convertUnits(elements[i], units);
+                    }
+                }
+            }
+        }
+    </script></head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+        "><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">03/12/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">19:09:15</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc" class="file"><acronym title="C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc">C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">27</td></tr>
+</table>
+</td>
+</table><a name="IDJ42YVYI0N5MFP4WAF15VPXRA2LSIUFFYLDOKKDPD1CCGR5Y2XCRF"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBJ5ZBJD3HUHWOWMV0WHM4V1WGZA25TEWJ0302CTYZH3U5ZFRJGC">Clearance Constraint (Gap=0.254mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBPI3CTVWATVWIUFBPMMN05KD2GLBXUSD5KNJDLPTCTYOOGVL2TZK">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDFS2SRUFC3YZ3JGPHAEAHN5U3HH32QSDAAHASQABDC3HFAY3QF0XM">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">23</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKHZAM21SZYCZL1G1GJMMLHDCHPQ1C1X2SUS0J1435J0PVKM05D">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUL4DTXKHTTN1CZE4E1AAAFR3ZMRWUM3HR0E0DHO1I4T5K5BGVRNH">Width Constraint (Min=0.15mm) (Max=0.254mm) (Preferred=0.2mm) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKV1GZRFFLC3ILDHZX4QQRR3UZIXDD0GK1B4TBGQ2USWNZKTVXJ">Routing Topology Rule(Topology=Shortest) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDASBFEW3FQGJFMY3KG2RKGVYTKCART2GJCIQYDOMNNL1WPHIMUN3F">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDT0NIRFAVN1N30S00RKJZO5ABHCQLN2JR3WGYYNRJ555KLFZGCFI">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVVA1MCASZTPEEYQYWPIW51LPLHI4AAFWOBMCVGL31GWLAAORUPH">Hole To Hole Clearance (Gap=0.254mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBTP3BUMEZCY4DGAJILH2EKSVPJZAXDYWFA0IGKOMDKCSMGTBTXK">Minimum Solder Mask Sliver (Gap=0.05mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXB0JHBAWETYFEUFBUOTTQQVDLBH0KLQCRMS1KGI0YB0BNFV4IQ1P">Silk To Solder Mask (Clearance=0.05mm) (Disabled)(IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDEQM5ESQPBVV2IEZMILIJJJX0KFRTAOT142TVNPGNSODSNQH5YIRD">Silk to Silk (Clearance=0.1mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4IZQG5U3JOWCBJ4OONNZ3NFLQDX5O3PPTFZFOOIGD21DGZ5KV4EH">Net Antennae (Tolerance=0mm) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDE25VAEHSRU0IIWLYYWTDUL4SQFBZH1NEDFTBWDD5RD4T5CSL5ISF">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">27</td>
+</tr>
+</table><br><a name="IDBPI3CTVWATVWIUFBPMMN05KD2GLBXUSD5KNJDLPTCTYOOGVL2TZK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Short-Circuit Constraint (Allowed=No) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2192.823mil|Location2.X=2207.177mil|Location1.Y=1447.823mil|Location2.Y=1462.177mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2192.823mil|Location2.X=2207.177mil|Location1.Y=1447.823mil|Location2.Y=1462.177mil|Absolute=True">Short-Circuit Constraint: Between Track (29.149mm,11.557mm)(32.083mm,11.557mm) on Bottom Layer And Track (30.48mm,11.207mm)(30.48mm,17.069mm) on Bottom Layer Location : [X = 55.88mm][Y = 36.957mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2282.439mil|Location2.X=2300.595mil|Location1.Y=1256.142mil|Location2.Y=1274.298mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2282.439mil|Location2.X=2300.595mil|Location1.Y=1256.142mil|Location2.Y=1274.298mil|Absolute=True">Short-Circuit Constraint: Between Track (30.572mm,9.052mm)(34.046mm,5.578mm) on Bottom Layer And Track (32.392mm,6.737mm)(32.866mm,6.737mm) on Bottom Layer Location : [X = 58.205mm][Y = 32.137mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2284.844mil|Location2.X=2312.236mil|Location1.Y=1246.914mil|Location2.Y=1274.306mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2284.844mil|Location2.X=2312.236mil|Location1.Y=1246.914mil|Location2.Y=1274.306mil|Absolute=True">Short-Circuit Constraint: Between Track (30.572mm,9.052mm)(34.046mm,5.578mm) on Bottom Layer And Track (32.866mm,6.737mm)(33.1mm,6.502mm) on Bottom Layer Location : [X = 58.383mm][Y = 32.019mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2294.072mil|Location2.X=2312.228mil|Location1.Y=1244.509mil|Location2.Y=1262.665mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2294.072mil|Location2.X=2312.228mil|Location1.Y=1244.509mil|Location2.Y=1262.665mil|Absolute=True">Short-Circuit Constraint: Between Track (30.572mm,9.052mm)(34.046mm,5.578mm) on Bottom Layer And Track (33.1mm,5.51mm)(33.1mm,6.502mm) on Bottom Layer Location : [X = 58.5mm][Y = 31.841mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDFS2SRUFC3YZ3JGPHAEAHN5U3HH32QSDAAHASQABDC3HFAY3QF0XM"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2553.544mil|Location2.X=2753.544mil|Location1.Y=1055.512mil|Location2.Y=1255.512mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2553.544mil|Location2.X=2753.544mil|Location1.Y=1055.512mil|Location2.Y=1255.512mil|Absolute=True">Un-Routed Net Constraint: Net CCOUNT+ Between Pad C27-2(42mm,3.95mm) on Top Layer And Track (42mm,3.95mm)(42.672mm,3.95mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2242.126mil|Location2.X=2324.802mil|Location1.Y=1417.322mil|Location2.Y=1631.889mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2242.126mil|Location2.X=2324.802mil|Location1.Y=1417.322mil|Location2.Y=1631.889mil|Absolute=True">Un-Routed Net Constraint: Net CCOUNT+ Between Pad R20-2(32mm,15.75mm) on Top Layer And Pad R23-2(33mm,10.95mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2159.842mil|Location2.X=2359.842mil|Location1.Y=1520.078mil|Location2.Y=1720.078mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2159.842mil|Location2.X=2359.842mil|Location1.Y=1520.078mil|Location2.Y=1720.078mil|Absolute=True">Un-Routed Net Constraint: Net CCOUNT+ Between Pad R20-2(32mm,15.75mm) on Top Layer And Track (32mm,15.75mm)(32.6mm,15.75mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2199.212mil|Location2.X=2399.212mil|Location1.Y=1096.85mil|Location2.Y=1296.85mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2199.212mil|Location2.X=2399.212mil|Location1.Y=1096.85mil|Location2.Y=1296.85mil|Absolute=True">Un-Routed Net Constraint: Net CCOUNT+ Between Pad U8-9(33mm,5mm) on Top Layer And Track (33mm,5mm)(33mm,5.41mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=993.043mil|Location2.X=2968.504mil|Location1.Y=1000mil|Location2.Y=4149.606mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=993.043mil|Location2.X=2968.504mil|Location1.Y=1000mil|Location2.Y=4149.606mil|Absolute=True">Un-Routed Net Constraint: Polygon  (NONET_L02_P002) on Inner 1 Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=993.043mil|Location2.X=2968.504mil|Location1.Y=1000mil|Location2.Y=4149.606mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=993.043mil|Location2.X=2968.504mil|Location1.Y=1000mil|Location2.Y=4149.606mil|Absolute=True">Un-Routed Net Constraint: Polygon  (NONET_L03_P003) on Inner 2 Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=1005mil|Location1.Y=827.52mil|Location2.Y=1005mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=1005mil|Location1.Y=827.52mil|Location2.Y=1005mil|Absolute=True">Un-Routed Net Constraint: Track (0mm,-4.254mm)(0mm,0mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=1065mil|Location1.Y=837.52mil|Location2.Y=867.52mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=1065mil|Location1.Y=837.52mil|Location2.Y=867.52mil|Absolute=True">Un-Routed Net Constraint: Track (0mm,-4mm)(1.524mm,-3.492mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=1065mil|Location1.Y=817.52mil|Location2.Y=847.52mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=1065mil|Location1.Y=817.52mil|Location2.Y=847.52mil|Absolute=True">Un-Routed Net Constraint: Track (0mm,-4mm)(1.524mm,-4.508mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=1682.341mil|Location1.Y=837.52mil|Location2.Y=847.52mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=995mil|Location2.X=1682.341mil|Location1.Y=837.52mil|Location2.Y=847.52mil|Absolute=True">Un-Routed Net Constraint: Track (0mm,-4mm)(17.204mm,-4mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2254.163mil|Location2.X=2973.504mil|Location1.Y=837.52mil|Location2.Y=847.52mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2254.163mil|Location2.X=2973.504mil|Location1.Y=837.52mil|Location2.Y=847.52mil|Absolute=True">Un-Routed Net Constraint: Track (31.983mm,-4mm)(50mm,-4mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2903.504mil|Location2.X=2973.504mil|Location1.Y=837.52mil|Location2.Y=867.52mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2903.504mil|Location2.X=2973.504mil|Location1.Y=837.52mil|Location2.Y=867.52mil|Absolute=True">Un-Routed Net Constraint: Track (48.476mm,-3.492mm)(50mm,-4mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2903.504mil|Location2.X=2973.504mil|Location1.Y=817.52mil|Location2.Y=847.52mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2903.504mil|Location2.X=2973.504mil|Location1.Y=817.52mil|Location2.Y=847.52mil|Absolute=True">Un-Routed Net Constraint: Track (48.476mm,-4.508mm)(50mm,-4mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=788.15mil|Location2.X=1005mil|Location1.Y=995mil|Location2.Y=1005mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=788.15mil|Location2.X=1005mil|Location1.Y=995mil|Location2.Y=1005mil|Absolute=True">Un-Routed Net Constraint: Track (-5.254mm,0mm)(0mm,0mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=788.15mil|Location2.X=995mil|Location1.Y=4144.606mil|Location2.Y=4154.606mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=788.15mil|Location2.X=995mil|Location1.Y=4144.606mil|Location2.Y=4154.606mil|Absolute=True">Un-Routed Net Constraint: Track (-5.254mm,80mm)(-0.254mm,80mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=778.15mil|Location2.X=808.15mil|Location1.Y=995mil|Location2.Y=1065mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=778.15mil|Location2.X=808.15mil|Location1.Y=995mil|Location2.Y=1065mil|Absolute=True">Un-Routed Net Constraint: Track (-5.508mm,1.524mm)(-5mm,0mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=778.15mil|Location2.X=808.15mil|Location1.Y=4084.606mil|Location2.Y=4154.606mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=778.15mil|Location2.X=808.15mil|Location1.Y=4084.606mil|Location2.Y=4154.606mil|Absolute=True">Un-Routed Net Constraint: Track (-5.508mm,78.476mm)(-5mm,80mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2963.504mil|Location2.X=2973.504mil|Location1.Y=827.52mil|Location2.Y=995mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2963.504mil|Location2.X=2973.504mil|Location1.Y=827.52mil|Location2.Y=995mil|Absolute=True">Un-Routed Net Constraint: Track (50mm,-4.254mm)(50mm,-0.254mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=798.15mil|Location2.X=828.15mil|Location1.Y=995mil|Location2.Y=1065mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=798.15mil|Location2.X=828.15mil|Location1.Y=995mil|Location2.Y=1065mil|Absolute=True">Un-Routed Net Constraint: Track (-5mm,0mm)(-4.492mm,1.524mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=798.15mil|Location2.X=808.15mil|Location1.Y=995mil|Location2.Y=2272.892mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=798.15mil|Location2.X=808.15mil|Location1.Y=995mil|Location2.Y=2272.892mil|Absolute=True">Un-Routed Net Constraint: Track (-5mm,0mm)(-5mm,32.204mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=798.15mil|Location2.X=808.15mil|Location1.Y=2844.714mil|Location2.Y=4154.606mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=798.15mil|Location2.X=808.15mil|Location1.Y=2844.714mil|Location2.Y=4154.606mil|Absolute=True">Un-Routed Net Constraint: Track (-5mm,46.983mm)(-5mm,80mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=798.15mil|Location2.X=828.15mil|Location1.Y=4084.606mil|Location2.Y=4154.606mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=798.15mil|Location2.X=828.15mil|Location1.Y=4084.606mil|Location2.Y=4154.606mil|Absolute=True">Un-Routed Net Constraint: Track (-5mm,80mm)(-4.492mm,78.476mm) on Top Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1315mil|Location2.X=1698mil|Location1.Y=2047mil|Location2.Y=2430mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\lorawan\Libraries\PCB1.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1315mil|Location2.X=1698mil|Location1.Y=2047mil|Location2.Y=2430mil|Absolute=True">Un-Routed Net Constraint: Net SW_SENSOR2 Between Track (8.966mm,29.134mm)(10.541mm,29.134mm) on Top Layer And Via (15.189mm,33.782mm) from Top Layer to Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

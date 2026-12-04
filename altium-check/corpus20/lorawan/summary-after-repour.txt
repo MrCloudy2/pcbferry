@@ -1,0 +1,12 @@
+violations on the board: 27 (Un-Routed Net 23, Short-Circuit 4, other 0)
+ratsnest connections after the check: 4
+report: rule violations 27
+
+Un-Routed Net items by kind:
+      16  no-net copper (Dead Copper - Net Not Assigned): track
+       5  un-routed connection
+       2  no-net copper (Dead Copper - Net Not Assigned): polygon
+un-routed connections: 5 on 2 nets; by objects: pad/track 3, track/via 1, pad/pad 1
+
+Short-Circuit: 4
+       4  CCOUNT+ / NetU8_5
