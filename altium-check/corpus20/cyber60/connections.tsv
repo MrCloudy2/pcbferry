@@ -1,0 +1,7 @@
+net	x1_mil	y1_mil	layer1	x2_mil	y2_mil	layer2
+GND	-5574,213	769,685	Top Layer	-5454,409	705	Top Layer
+GND	-6807,795	314,961	Top Layer	-6807,795	551,181	Top Layer
+GND	-3985	780	Bottom Layer	-3833,386	769,685	Top Layer
+GND	-2010	3070	Bottom Layer	-1948,819	3151,575	Top Layer
+GND	-525,591	789,961	Top Layer	-525	925	Top Layer
+GND	-415,354	2207,283	Top Layer	-410	2270	Top Layer

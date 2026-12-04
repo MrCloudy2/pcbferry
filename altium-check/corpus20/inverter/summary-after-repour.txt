@@ -1,0 +1,50 @@
+violations on the board: 1870 (Un-Routed Net 3, Short-Circuit 1867, other 0)
+ratsnest connections after the check: 3
+report: rule violations 1870
+
+Un-Routed Net items by kind:
+       3  un-routed connection
+un-routed connections: 3 on 1 nets; by objects: via/via 2, track/via 1
+
+Short-Circuit: 1867
+     244  (no net region) / GND
+     113  (no net region) / AVCC
+     112  (no net region) / VCC
+      89  (no net) / (no net)
+      69  (no net region) / AGND
+      63  (no net region) / 12V
+      32  (no net region) / 2PH_B_Q
+      32  (no net region) / 2PH_A_Q
+      32  (no net region) / 1PH_C
+      32  (no net region) / 1PH_B_Q
+      32  (no net region) / 1PH_A_Q
+      32  (no net region) / 3PH_C
+      32  (no net region) / 3PH_B_Q
+      32  (no net region) / 3PH_A_Q
+      30  (no net region) / 2PH_C
+      24  (no net region) / DCBUS
+      19  (no net region) / ENC_V
+      17  (no net region) / 1.65VREF
+      16  (no net region) / 5V
+      14  (no net region) / Net1Q1_G
+      13  (no net region) / Net2Q1_G
+      13  (no net region) / Net3Q1_G
+      12  (no net region) / TCK
+      11  (no net region) / NetD4_K
+      10  (no net region) / TDI
+      10  (no net region) / Net2Q5_G
+       8  (no net region) / NCONFIG
+       8  (no net region) / RESET_N
+       8  (no net region) / BOOT_SEL
+       8  (no net region) / DEV_OE
+       8  (no net region) / JTAGEN
+       8  (no net region) / TMS
+       8  (no net region) / Net2Q3_G
+       8  (no net region) / Net2Q9_G
+       8  (no net region) / Net2Q7_G
+       8  (no net region) / Net1Q9_G
+       8  (no net region) / Net3Q7_G
+       8  (no net region) / Net1C4_2
+       8  (no net region) / Net1Q5_G
+       8  (no net region) / Net3Q5_G
+  ... 159 more pairs

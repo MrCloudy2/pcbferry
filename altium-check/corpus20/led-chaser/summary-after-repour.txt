@@ -1,0 +1,28 @@
+violations on the board: 262 (Un-Routed Net 5, Short-Circuit 257, other 0)
+ratsnest connections after the check: 1
+report: rule violations 262
+
+Un-Routed Net items by kind:
+       4  no-net copper (Dead Copper - Net Not Assigned): via
+       1  un-routed connection
+un-routed connections: 1 on 1 nets; by objects: pad/pad 1
+
+Short-Circuit: 257
+      33  (no net region) / NetR3_2
+      31  (no net region) / NetD5_1
+      26  (no net region) / NetD1_2
+      23  (no net region) / NetC1_2
+      20  (no net region) / NetR1_2
+      18  (no net region) / NetD4_1
+      17  (no net region) / GND
+      16  (no net region) / VCC
+      12  (no net region) / NetD3_1
+      10  (no net region) / NetD8_1
+      10  (no net region) / NetD6_1
+       9  (no net region) / NetD7_1
+       8  (no net region) / NetD1_1
+       8  (no net region) / NetD2_1
+       6  (no net region) / NetD10_1
+       4  (no net region) / NetC2_1
+       4  (no net region) / NetD9_1
+       2  (no net) / (no net)

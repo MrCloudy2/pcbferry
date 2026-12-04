@@ -1,0 +1,6 @@
+Un-routed connections by net (5 nets, 14 connections):
+  NetC145A_2                               3
+  NetC145B_2                               3
+  NetC161A_2                               3
+  NetC161B_2                               3
+  NetC61_2                                 2
