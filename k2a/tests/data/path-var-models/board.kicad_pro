@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "filename": "board.kicad_pro",
+    "version": 3
+  },
+  "text_variables": {
+    "PCBFERRY_TEST_PROJECT_DIR": "${KIPRJMOD}/models"
+  }
+}

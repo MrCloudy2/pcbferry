@@ -1,0 +1,53 @@
+(kicad_pcb
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(general
+		(thickness 1.6)
+	)
+	(paper "A4")
+	(layers
+		(0 "F.Cu" signal)
+		(2 "B.Cu" signal)
+		(25 "Edge.Cuts" user)
+		(1 "F.Mask" user)
+		(13 "F.Paste" user)
+		(5 "F.SilkS" user "F.Silkscreen")
+	)
+	(setup
+		(pad_to_mask_clearance 0)
+	)
+	(net 0 "")
+	(net 1 "SIG")
+	(footprint "tiny-anchor-pad:Contact"
+		(layer "F.Cu")
+		(at 105 100 90)
+		(property "Reference" "K1"
+			(at 0 -3 90)
+			(layer "F.SilkS")
+			(effects (font (size 0.5 0.5) (thickness 0.1)))
+		)
+		(attr smd)
+		(pad "1" smd custom
+			(at 0 0 90)
+			(size 0.000001 0.000001)
+			(layers "F.Cu" "F.Mask")
+			(net 1 "SIG")
+			(options (clearance outline) (anchor rect))
+			(primitives
+				(gr_poly
+					(pts (xy -1 -1.5) (xy 1 -1.5) (xy 1 1.5) (xy -1 1.5))
+					(width 0)
+					(fill yes)
+				)
+			)
+		)
+		(pad "2" smd rect
+			(at 0 2.5 90)
+			(size 1 0.6)
+			(layers "F.Cu" "F.Paste" "F.Mask")
+			(net 1 "SIG")
+		)
+	)
+	(gr_rect (start 100 95) (end 110 105) (stroke (width 0.1) (type solid)) (fill no) (layer "Edge.Cuts"))
+)

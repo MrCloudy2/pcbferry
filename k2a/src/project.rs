@@ -38,6 +38,8 @@ pub struct Project {
     /// (net, class) set net by net
     pub assignments: Vec<(String, String)>,
     pub rules: Rules,
+    /// The project's text variables (name, value): ${NAME} in paths too, as in KiCad
+    pub text_vars: Vec<(String, String)>,
 }
 
 fn len(v: &Value, key: &str) -> Option<Nm> {
@@ -95,6 +97,13 @@ pub fn parse(text: &str) -> Result<Project, serde_json::Error> {
         dangling_via_error: error(sev, "via_dangling"),
         dangling_track_error: error(sev, "track_dangling"),
     };
+    if let Some(t) = v["text_variables"].as_object() {
+        for (k, val) in t {
+            if let Some(val) = val.as_str() {
+                p.text_vars.push((k.clone(), val.to_string()));
+            }
+        }
+    }
     Ok(p)
 }
 
