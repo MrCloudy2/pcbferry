@@ -265,7 +265,11 @@ pub fn compare(orig: &Board, back: &Board) -> Comparison {
             let size_ok = (closen(floor(p.size.x), floor(q.size.x))
                 && closen(floor(p.size.y), floor(q.size.y)))
                 || (p.kind == PadKind::Npth && closen(q.size.x, p.drill.x))
-                || (ps == "custom" && anchor_hidden(p, p.size) && anchor_hidden(p, q.size));
+                || (ps == "custom"
+                    && angle_eq(p.rot, q.rot)
+                    && (qs != "custom" || p.anchor_circle == q.anchor_circle)
+                    && anchor_hidden(p, p.size)
+                    && anchor_hidden(p, q.size));
             if !size_ok {
                 why.push(format!("size {:?} -> {:?}", p.size, q.size));
             }
@@ -977,79 +981,70 @@ fn aperture_at(orig: &Board, layer: &str, s: &Shape, mv: &dyn Fn(Pt) -> Pt) -> b
     })
 }
 
-/// Whether a custom pad's anchor, at `size`, lies inside the pad's own shapes: its corners (a
-/// round anchor's points every 45°) each within a primitive
+/// Prove containment in one filled primitive. Sampling the anchor misses notches
+/// and gaps between primitives. If only a union covers it, report the change.
 fn anchor_hidden(p: &crate::kicad::Pad, size: Pt) -> bool {
-    let place = crate::kicad::Placement {
-        at: p.at,
-        rot: p.rot,
+    let (sin, cos) = p.rot.to_radians().sin_cos();
+    let local = |v: Pt| {
+        let x = v.x as f64 - p.at.x as f64;
+        let y = v.y as f64 - p.at.y as f64;
+        (x * cos - y * sin, x * sin + y * cos)
     };
-    let (w, h) = (size.x as f64 / 2.0, size.y as f64 / 2.0);
-    let pts: Vec<Pt> = if p.anchor_circle {
-        (0..8)
-            .map(|i| {
-                let a = (i as f64 * 45.0).to_radians();
-                Pt::new((w * a.cos()).round() as Nm, (w * a.sin()).round() as Nm)
-            })
-            .collect()
-    } else {
-        let (w, h) = (w.round() as Nm, h.round() as Nm);
-        vec![
-            Pt::new(-w, -h),
-            Pt::new(w, -h),
-            Pt::new(w, h),
-            Pt::new(-w, h),
-        ]
-    };
-    !p.primitives.is_empty()
-        && pts.iter().all(|&c| {
-            let c = place.apply(c);
-            p.primitives
-                .iter()
-                .any(|d| inside(&d.shape, d.filled, d.width, c))
-        })
-}
-
-/// Whether a point is on a shape's copper (an arc's never, to be safe)
-fn inside(s: &Shape, filled: bool, width: Nm, c: Pt) -> bool {
-    let r = width as f64 / 2.0 + TOL as f64;
-    let seg = |a: Pt, b: Pt| {
-        let (dx, dy) = ((b.x - a.x) as f64, (b.y - a.y) as f64);
-        let (px, py) = ((c.x - a.x) as f64, (c.y - a.y) as f64);
-        let l = dx * dx + dy * dy;
-        let t = if l > 0.0 {
-            ((px * dx + py * dy) / l).clamp(0.0, 1.0)
-        } else {
-            0.0
-        };
-        (px - t * dx).hypot(py - t * dy) <= r
-    };
-    let ring = |pts: &[Pt]| {
-        let n = pts.len();
-        let on_edge = (0..n).any(|i| seg(pts[i], pts[(i + 1) % n]));
-        // Crossings of a ray to +x
+    let (w, h) = (size.x as f64 / 2., size.y as f64 / 2.);
+    let circle = p.anchor_circle;
+    // The centre must be inside and no boundary edge may enter the anchor.
+    // Test separation on the box axes and the edge normal (or closest
+    // distance for a disc). A shared boundary is harmless.
+    let contains = |points: &[Pt]| {
+        if points.len() < 3 {
+            return false;
+        }
         let mut odd = false;
-        for i in 0..n {
-            let (a, b) = (pts[i], pts[(i + 1) % n]);
-            if (a.y > c.y) != (b.y > c.y) {
-                let x = a.x as f64 + (c.y - a.y) as f64 * (b.x - a.x) as f64 / (b.y - a.y) as f64;
-                if (c.x as f64) < x {
-                    odd = !odd;
-                }
+        let mut a = local(points[points.len() - 1]);
+        for &v in points {
+            let b = local(v);
+            let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+            if dx == 0. && dy == 0. {
+                continue;
             }
+            let cross = a.0 * b.1 - a.1 * b.0;
+            if (a.1 > 0.) != (b.1 > 0.) && cross / dy > 0. {
+                odd = !odd;
+            }
+            let enters = if circle {
+                let t = (-(a.0 * dx + a.1 * dy) / (dx * dx + dy * dy)).clamp(0., 1.);
+                (a.0 + t * dx).hypot(a.1 + t * dy) < w
+            } else {
+                a.0.min(b.0) < w
+                    && a.0.max(b.0) > -w
+                    && a.1.min(b.1) < h
+                    && a.1.max(b.1) > -h
+                    && cross.abs() < w * dy.abs() + h * dx.abs()
+            };
+            if enters {
+                return false;
+            }
+            a = b;
         }
-        on_edge || (filled && odd)
+        odd
     };
-    match s {
-        Shape::Line { a, b } => seg(*a, *b),
-        Shape::Rect { a, b } => ring(&[*a, Pt::new(b.x, a.y), *b, Pt::new(a.x, b.y)]),
-        Shape::Poly(pts) => ring(pts),
-        Shape::Circle { center, radius } => {
-            let d = ((c.x - center.x) as f64).hypot((c.y - center.y) as f64);
-            d <= *radius as f64 + r && (filled || d >= *radius as f64 - r)
-        }
-        Shape::Arc { .. } => false,
-    }
+    p.primitives.iter().any(|d| {
+        d.filled
+            && match &d.shape {
+                Shape::Poly(pts) => contains(pts),
+                Shape::Rect { a, b } => contains(&[*a, Pt::new(b.x, a.y), *b, Pt::new(a.x, b.y)]),
+                Shape::Circle { center, radius } => {
+                    let (x, y) = local(*center);
+                    let farthest = if circle {
+                        x.hypot(y) + w
+                    } else {
+                        (x.abs() + w).hypot(y.abs() + h)
+                    };
+                    farthest <= *radius as f64
+                }
+                _ => false,
+            }
+    })
 }
 
 /// A pad on paste or mask alone (a hole is a pad even without copper)
@@ -1150,5 +1145,25 @@ mod tests {
         assert_eq!(m.len(), 2, "{m:?}");
         assert!(m[0].starts_with("K1 pad 1: size"), "{m:?}");
         assert!(m[1].starts_with("K1 pad 2: size"), "{m:?}");
+    }
+
+    #[test]
+    fn concave_anchor_regression() {
+        // A 2 mm square with a notch down from the top edge to y=0.25.
+        let shape = r#"(options (clearance outline) (anchor rect))
+          (primitives (gr_poly (pts (xy -1 -1) (xy 1 -1) (xy 1 1)
+          (xy 0.1 1) (xy 0.1 0.25) (xy -0.1 0.25) (xy -0.1 1) (xy -1 1)) (width 0)))"#;
+        for shape in [
+            shape.to_owned(),
+            shape.replace("anchor rect", "anchor circle"),
+        ] {
+            let shape = shape.as_str();
+            let old = board(&[("1", "custom", "0.4 0.4", shape)]);
+            let new = board(&[("1", "custom", "1.5 1.5", shape)]);
+            assert!(
+                !pad_misses(&old, &new).is_empty(),
+                "changed copper passed as identical"
+            );
+        }
     }
 }
