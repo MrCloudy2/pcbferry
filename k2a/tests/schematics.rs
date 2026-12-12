@@ -93,6 +93,18 @@ fn hierarchy_with_a_sheet_used_twice() {
     .unwrap();
 }
 
+/// A symbol placed as unit 0 (Altium imports write it for single-part symbols): KiCad draws
+/// every unit's pins on it, so its pins are on their nets (#37)
+#[test]
+fn symbol_placed_as_unit_zero() {
+    let Some(cli) = std::env::var_os("KICAD_CLI").map(PathBuf::from) else {
+        eprintln!("skipped: set KICAD_CLI");
+        return;
+    };
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/unit-zero.kicad_sch");
+    roundtrip(&cli, &src).unwrap();
+}
+
 #[test]
 fn all_demos() {
     let Some((cli, demos)) = setup() else {
