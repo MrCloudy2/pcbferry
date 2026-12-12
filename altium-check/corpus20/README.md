@@ -47,7 +47,7 @@ Per board: `drc-report.html` (Altium's report), `violations.tsv`, `connections.t
 
 Altium's *Un-Routed Net* connections and *Short-Circuit* violations (pours as stored), against the
 unconnected items of KiCad's DRC on pcbferry's output (`--check --fill-zones`), with the engine of
-main (patches 0001–0034):
+the original study (patches 0001–0034):
 
 | board | Altium un-routed | Altium shorts | KiCad unconnected | nets match |
 |---|---|---|---|---|
@@ -84,7 +84,14 @@ Net by net (`unrouted-by-net.txt` against `import-reports/drc.json`):
 Before the patches of #23 and #25 (0033, 0034), the same run gave KiCad 9 items on cyber60 (7 arcs
 into rectangular pads) and 36 on AMC_FMC_Carrier.
 
-Short circuits (Altium's violations; KiCad's `shorting_items`, which lists most pairs twice), by net pair:
+The historical short comparison below counts KiCad's `shorting_items` only. A single
+pair of objects can produce repeated reports. For new comparisons, run KiCad DRC with
+`--all-track-errors` and include `tracks_crossing`. Otherwise the check can stop at the
+first contact. On LoRaWAN PCB1 the follow-up found three `shorting_items` and one
+`tracks_crossing`, matching the four Altium violations. Keep the raw reports when
+grouping contacts by object pair.
+
+Short circuits by net pair in the original run
 
 | board | both | Altium only | KiCad only |
 |---|---|---|---|
