@@ -1,0 +1,43 @@
+diff --git a/pcbnew/connectivity/connectivity_algo.cpp b/pcbnew/connectivity/connectivity_algo.cpp
+index b3a3023..e43ec24 100644
+--- a/pcbnew/connectivity/connectivity_algo.cpp
++++ b/pcbnew/connectivity/connectivity_algo.cpp
+@@ -1023,7 +1023,7 @@ bool CN_VISITOR::operator()( CN_ITEM* aCandidate )
+         }
+ 
+         if( parentA->GetEffectiveShape( layer, flashingA )->Collide(
+-                    parentB->GetEffectiveShape( layer, flashingB ).get() ) )
++                    parentB->GetEffectiveShape( layer, flashingB ).get(), CN_TOUCH_TOLERANCE ) )
+         {
+             m_item->Connect( aCandidate );
+             aCandidate->Connect( m_item );
+diff --git a/pcbnew/connectivity/connectivity_items.h b/pcbnew/connectivity/connectivity_items.h
+index 6d5d05a..62175bb 100644
+--- a/pcbnew/connectivity/connectivity_items.h
++++ b/pcbnew/connectivity/connectivity_items.h
+@@ -45,6 +45,14 @@ class CN_ITEM;
+ class CN_CLUSTER;
+ class PCB_SHAPE;
+ 
++/**
++ * Copper items closer than this connect (pcbferry). Altium connects copper that touches, and KiCad's
++ * collision tests need an overlap, so a pad and a via that meet edge to edge stay apart. Importing
++ * also moves edges by some tens of nm: Altium's 0.1 uinch units are rounded to 10 nm, and placed
++ * footprints take their library geometry within 50 nm. Far below anything a fab can make.
++ */
++static constexpr int CN_TOUCH_TOLERANCE = 100; // nm
++
+ 
+ /**
+  * CN_ANCHOR represents a physical location that can be connected: a pad or a track/arc/via
+@@ -472,7 +480,9 @@ public:
+     template <class T>
+     void FindNearby( CN_ITEM* aItem, T aFunc )
+     {
+-        m_index.Query( aItem->BBox(), aItem->StartLayer(), aItem->EndLayer(), aFunc );
++        BOX2I bbox = aItem->BBox();
++        bbox.Inflate( CN_TOUCH_TOLERANCE );
++        m_index.Query( bbox, aItem->StartLayer(), aItem->EndLayer(), aFunc );
+     }
+ 
+     void SetHasInvalid( bool aInvalid = true ) { m_hasInvalid = aInvalid; }
