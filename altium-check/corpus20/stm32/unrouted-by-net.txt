@@ -1,0 +1,2 @@
+Un-routed connections by net (1 nets, 3 connections):
+  GND                                      3

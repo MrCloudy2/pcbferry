@@ -96,6 +96,15 @@ KiCad's DRC reports 178 shorts with it, and 42 clearance violations where a via 
 inside a pad.
 Altium's reports: [altium-check/ertm15](altium-check/ertm15/README.md).
 
+**The #20 boards** (ten more, from public repositories; outside the 19 above). Altium 26.11.1's
+*Un-Routed Net* against KiCad's unconnected items with patches 0001–0034: LED Chaser 1 / 1,
+lorawan 5 / 5 and AMC_CPU_COM_EXPRESS 14 / 14 match pad for pad, Microhard 0 / 0, STM32_PCB_Design
+2 / 2 after a repour. The rest are converter differences, each in its own issue: copper that only
+touches (PSM_REV_C, Inverter: 0 / 1 each, #27), regions in a footprint on another pad's net
+(cyber60: 0 / 2, #28), duplicate net names and island copper (AMC_FMC_Carrier: 0 / 7, #44, #45),
+islands of tracks and teardrops (AFCKU: 0 / 11, #47).
+Altium's reports: [altium-check/corpus20](altium-check/corpus20/README.md).
+
 ## Design rules
 
 Of 877 enabled Altium rules in the corpus: 251 become KiCad board settings, net classes

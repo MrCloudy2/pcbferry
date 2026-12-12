@@ -1,0 +1,55 @@
+violations on the board: 38879 (Un-Routed Net 39, Short-Circuit 38840, other 0)
+ratsnest connections after the check: 49
+report: rule violations 38879
+
+Un-Routed Net items by kind:
+      29  no-net copper (Dead Copper - Net Not Assigned): track
+       6  no-net copper (Dead Copper - Net Not Assigned): region
+       1  no-net copper (Dead Copper - Net Not Assigned): via
+       1  no-net copper (Dead Copper - Net Not Assigned): polygon
+       1  no-net copper (Dead Copper - Net Not Assigned): fill
+       1  no-net copper (Dead Copper - Net Not Assigned): arc
+un-routed connections: 0 on 0 nets; by objects: 
+
+Short-Circuit: 38840
+    1768  (no net region) / GND
+    1019  (no net region) / P3V3
+     964  (no net region) / P1V8
+     833  (no net region) / P3V3MP
+     506  (no net region) / P1V5
+     498  (no net region) / P12V
+     478  (no net) / (no net)
+     406  (no net region) / P0V95
+     221  (no net region) / PAYLOAD_PWR
+     217  (no net region) / P3V3_USB
+     197  (no net region) / P3V3_CLKSW
+     191  (no net region) / MGTAVTT
+     181  (no net region) / MGTAVCC
+     167  (no net region) / FMC1_P3V3
+     163  (no net region) / VTT
+     150  (no net region) / FMC2_P3V3
+     127  (no net region) / PM.PGOOD
+     126  (no net region) / DDR3_VREF
+     115  (no net region) / PVADJ2
+     113  (no net region) / PVADJ1
+     111  (no net region) / P3V3_CLEAN
+     101  (no net region) / PM_I2C.SDA
+      97  (no net region) / P12V_AUX
+      93  (no net region) / OVERTEMPn
+      92  (no net region) / SCL0
+      91  (no net region) / PM_I2C.SCL
+      89  (no net region) / SDA0
+      87  (no net region) / P3V3_PMON
+      86  (no net region) / VREF2.VREF_A_M2C
+      83  (no net region) / Vbias_CLKSW
+      81  (no net region) / DDR3_CLK_P
+      79  (no net region) / 3.3V_FMC2
+      79  (no net region) / 1.8V_FMC2
+      79  (no net region) / DDR3_CLK_N
+      78  (no net region) / MUX1_VDD
+      77  (no net region) / I_FMC1_P12V0-
+      75  (no net region) / 1.8V_FMC1
+      73  (no net region) / TRACEDATA1
+      73  (no net region) / VREF2V5_WR
+      72  (no net region) / I_FMC1_P12V0+
+  ... 1431 more pairs

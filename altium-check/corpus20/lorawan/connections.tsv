@@ -1,0 +1,5 @@
+net	x1_mil	y1_mil	layer1	x2_mil	y2_mil	layer2
+CCOUNT+	1259,842	620,078	Top Layer	1299,212	431,102	Top Layer
+CCOUNT+	1653,544	155,512	Top Layer	1653,544	155,512	Bottom Layer
+CCOUNT+	1259,842	620,078	Top Layer	1259,842	620,078	Bottom Layer
+CCOUNT+	1299,212	196,85	Top Layer	1299,212	196,85	Bottom Layer

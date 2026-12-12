@@ -1,0 +1,49 @@
+violations on the board: 3341 (Un-Routed Net 0, Short-Circuit 3341, other 0)
+ratsnest connections after the check: 6
+report: rule violations 3341
+
+Un-Routed Net items by kind:
+un-routed connections: 0 on 0 nets; by objects: 
+
+Short-Circuit: 3341
+     455  (no net) / (no net)
+     148  (no net region) / VCC_EXT
+     115  (no net region) / col7
+     104  (no net region) / col1
+     104  (no net region) / col6
+      99  (no net region) / col5
+      93  (no net region) / col2
+      91  (no net region) / col3
+      86  (no net region) / P0.29/AIN5
+      80  (no net region) / col4
+      75  (no net region) / P0.02/AIN0
+      65  (no net region) / VBUS
+      60  (no net region) / P1.04
+      57  (no net region) / P0.31/AIN7
+      56  (no net region) / VSYS
+      56  (no net region) / P1.00
+      51  (no net region) / P0.09/NFC1
+      50  (no net region) / P0.08
+      48  (no net region) / P1.11
+      48  (no net region) / P0.22
+      41  (no net region) / P0.26
+      34  (no net region) / D_P
+      32  (no net region) / P0.30/AIN6
+      31  (no net region) / D_N
+      30  (no net region) / VDD
+      26  (no net region) / ENC_B
+      25  (no net region) / CHG
+      25  (no net region) / ENC_A
+      25  (no net region) / VBAT
+      25  (no net region) / GREEN
+      23  (no net region) / P0.06
+      22  (no net region) / P0.20
+      22  (no net region) / NetD228_1
+      21  (no net region) / SWDIO
+      21  (no net region) / BLUE
+      20  (no net region) / NetD229_1
+      20  (no net region) / NetD413_2
+      20  (no net region) / NetD401_2
+      19  (no net region) / ROT_SW_A1
+      18  (no net region) / NetD215_1
+  ... 112 more pairs

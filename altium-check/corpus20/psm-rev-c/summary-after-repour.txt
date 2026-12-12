@@ -1,0 +1,49 @@
+violations on the board: 462 (Un-Routed Net 0, Short-Circuit 462, other 0)
+ratsnest connections after the check: 0
+report: rule violations 462
+
+Un-Routed Net items by kind:
+un-routed connections: 0 on 0 nets; by objects: 
+
+Short-Circuit: 462
+      69  (no net region) / VDD_5V_IN
+      44  (no net region) / VDD_5V_BACKUP
+      33  (no net region) / VBUS
+      29  (no net region) / VDD_5V_BRICK
+      26  (no net region) / NetD3_3
+      18  (no net region) / V\D\D\_\5\V\_\P\E\R\I\P\H\_\E\N\
+      16  (no net) / (no net)
+      13  (no net region) / NetD1_3
+      13  (no net region) / VDD_5V_HIPOWER
+      11  (no net region) / NC
+      11  (no net region) / NetC808_P$1
+      11  (no net region) / NetU802_P2
+      10  (no net region) / V\D\D\_\B\A\C\K\U\P\_\V\A\L\I\D\
+      10  (no net region) / NetC6_P$1
+       9  (no net region) / VDD_3V3_SPEKTRUM_EN
+       9  (no net region) / V\D\D\_\B\R\I\C\K\_\V\A\L\I\D\
+       9  (no net region) / V\B\U\S\_\V\A\L\I\D\
+       9  (no net region) / SERVO_POWER_IN
+       8  (no net region) / NetC809_P$1
+       6  (no net region) / NetC807_P$1
+       6  (no net region) / VDD_5V_PERIPH
+       6  (no net region) / NetR802_P$2
+       6  (no net region) / VDD_3V3_SPEKTRUM
+       5  (no net region) / NetR805_P$2
+       5  (no net region) / V\D\D\_\5\V\_\P\E\R\I\P\H\_\O\C\
+       5  (no net region) / V\D\D\_\5\V\_\H\I\P\O\W\E\R\_\O\C\
+       5  (no net region) / BUZZER_OUT
+       5  (no net region) / VDD_5V_IN_PROT
+       4  (no net region) / NetD4_A
+       4  (no net region) / ALARM
+       4  (no net region) / RX
+       3  (no net region) / NetF3_1
+       3  (no net region) / NetU803_P$13
+       3  (no net region) / NetR808_P$2
+       3  (no net region) / NetC806_P$1
+       3  (no net region) / NetC804_P$1
+       3  (no net region) / NetU801_P2
+       3  (no net region) / NetC802_P$1
+       3  (no net region) / NetR3_P$2
+       3  (no net region) / NetR1_P$2
+  ... 8 more pairs

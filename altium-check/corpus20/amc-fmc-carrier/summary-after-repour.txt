@@ -1,0 +1,53 @@
+violations on the board: 37397 (Un-Routed Net 251, Short-Circuit 37146, other 0)
+ratsnest connections after the check: 211
+report: rule violations 37397
+
+Un-Routed Net items by kind:
+     211  un-routed connection
+      34  no-net copper (Dead Copper - Net Not Assigned): track
+       5  no-net copper (Dead Copper - Net Not Assigned): arc
+       1  no-net copper (Dead Copper - Net Not Assigned): polygon
+un-routed connections: 211 on 22 nets; by objects: via/via 55, pad/via 45, track/track 22, track/via 20, pad/pad 19, arc/track 15, arc/via 10, arc/arc 10, pad/track 8, arc/pad 7
+
+Short-Circuit: 37146
+    1237  (no net region) / P1V0
+     944  (no net region) / P1V5
+     862  (no net) / (no net)
+     759  (no net region) / PVADJ2
+     713  (no net region) / P3V3
+     657  (no net region) / PVADJ1
+     640  (no net region) / P12V
+     553  (no net region) / P3V3MP
+     405  (no net region) / GND
+     353  (no net region) / VCCAUX
+     260  (no net region) / P3V3_CLKSW
+     221  (no net region) / P3V3_CLEAN
+     207  (no net region) / VCCBRAM
+     173  (no net region) / VTT
+     169  (no net region) / VREF
+     156  (no net region) / I2C_CPU.SCL
+     154  (no net region) / I2C_CPU.SDA
+     152  (no net region) / FMC1_P3V3
+     144  (no net region) / FMC2_P3V3
+     135  (no net region) / MGTAVTT_G10
+     125  (no net region) / FDDR.CLK0_P
+     122  (no net region) / FDDR.CLK0_N
+     118  (no net region) / FDDR.ODT0
+     117  (no net region) / FDDR.CKE0
+     116  (no net region) / FDDR.BA0
+     115  (no net region) / P1V8
+     114  (no net region) / MGTAVTT_G11
+     114  (no net region) / FDDR.WE_N
+     112  (no net region) / FDDR.BA1
+     111  (no net region) / MGTAVCC_G11
+     109  (no net region) / FDDR.RAS_N
+     107  (no net region) / FDDR.BA2
+     107  (no net region) / FDDR.A10
+     107  (no net region) / FDDR.A4
+     106  (no net region) / FDDR.A3
+     105  (no net region) / FDDR.CAS_N
+     103  (no net region) / FDDR.A2
+     100  (no net region) / FDDR.A15
+      99  (no net region) / FDDR.A7
+      98  (no net region) / FDDR.A1
+  ... 1299 more pairs

@@ -1,0 +1,643 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+        h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+            padding: 0.3em;
+        }
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+        body {
+			font-family : segoe ui;
+        }
+
+        td, th {
+            padding: 0.5em;
+			text-align : left;
+			width: 10em;
+        }
+        th {
+			background-color : #EEEEEE;
+
+        }
+        th.column1, td.column1 {
+            text-align: left;
+            width : auto;
+        }
+        table {
+            width : 100%;
+			font-size: 0.9em;
+        }
+        
+        .DRC_summary_header {                           
+            padding-bottom : 0.1em;
+            border : 0px solid black;                           
+            width: 100%;
+			align: left;
+        }
+
+        .DRC_summary_header_col1, 
+        .DRC_summary_header_col2, 
+        .DRC_summary_header_col3  {
+            color : black;
+            font-size:100%;
+                        padding : 0em;
+            padding-top : 0.2em;
+            padding-bottom 0.2em;
+            border : 0px solid black;
+            vertical-align: top;
+			text-align: left;
+        }
+        
+        .DRC_summary_header_col1 {                              
+			font-weight: bold;
+			width: 8em;
+        }
+
+        .DRC_summary_header_col2 {       
+			width: 0.1em;
+		
+        }
+
+        .DRC_summary_header_col3 {       
+			width : auto;
+        }
+
+        .header_holder  {
+        Width = 100%;
+        border = 0px solid green;
+        padding = 0;
+        }
+        
+        
+        .front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+                {
+            left:0;
+            top:0;
+			padding: 0em;
+            padding-top : 0.1em;            
+            border : 0px solid black;
+            width : 100%;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .front_matter_column1 {
+            width : 8em;   
+			font-weight: bold;
+        }
+        
+        .front_matter_column2 {
+            width: 0.1em;
+        }
+
+        .front_matter_column3 {
+            width         : auto;  
+        }
+        
+        .total_column1, .total_column {
+            font-weight : bold;
+        }
+        .total_column1 {
+			text-align : left;
+        }
+        .warning, .error {
+            color : red;
+            font-weight : bold;
+        }
+        tr.onmouseout_odd {
+			background-color : #white;
+        }
+        tr.onmouseout_even { 
+			background-color : #FAFAFA;
+        }
+        tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+        } 
+        a:link, a:visited, .q a:link,.q a:active,.q {
+            color: #21489e; 
+        }
+        a:link.callback, a:visited.callback { 
+            color: #21489e; 
+        }
+        p.contents_level1 {
+            font-weight : bold;
+            font-size : 110%;
+            margin : 0.5em;
+        }
+        p.contents_level2 {
+            position : relative;
+            left : 20px;
+            margin : 0.5em;
+        }
+    </style><script type="text/javascript">
+        function coordToMils(coord) {
+            var number = coord / 10000;
+            
+            if (number != number.toFixed(3))
+                number = number.toFixed(3);
+
+            return number + 'mil'
+        }
+
+        function coordToMM(coord) {
+            var number = 0.0254 * coord / 10000;
+            
+            if (number != number.toFixed(4))
+                number = number.toFixed(4);
+            
+            return number + 'mm'
+        }
+    
+        function convertCoord(coordNode, units) {
+            for (var i = 0; i < coordNode.childNodes.length; i++) {
+                coordNode.removeChild(coordNode.childNodes[i]);
+            }
+
+            var coord = coordNode.getAttribute('value');
+            if (coord != null) {
+                if (units == 'mm') {
+                    textNode = document.createTextNode(coordToMM(coord));
+                    coordNode.appendChild(textNode);
+                } else if (units == 'mil') {
+                    textNode = document.createTextNode(coordToMils(coord));     
+                    coordNode.appendChild(textNode);    
+                }
+            }
+        }
+    
+        function convertUnits(unitNode, units) {
+            for (var i = 0; i < unitNode.childNodes.length; i++) {
+                unitNode.removeChild(unitNode.childNodes[i]);       
+            }
+        
+            textNode = document.createTextNode(units); 
+            unitNode.appendChild(textNode);
+        }
+    
+        function changeUnits(radio_input, units) {
+            if (radio_input.checked) {
+            
+                var elements = document.getElementsByName('coordinate');
+                if (elements) {
+                    for (var i = 0; i < elements.length; i++) {
+                        convertCoord(elements[i], units);
+                    }
+                }
+    
+                var elements = document.getElementsByName('units');
+                if (elements) {
+                    for (var i = 0; i < elements.length; i++) {
+                        convertUnits(elements[i], units);
+                    }
+                }
+            }
+        }
+    </script></head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+        "><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">03/12/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">19:23:14</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:09</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc" class="file"><acronym title="C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc">C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">39</td></tr>
+</table>
+</td>
+</table><a name="IDJ42YVYI0N5MFP4WAF15VPXRA2LSIUFFYLDOKKDPD1CCGR5Y2XCRF"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJYXC2MOSGJOBORJ45GLVBZFPFFZNRLP2ACXNEXFHGRC0ZZGYXQ3H">Clearance Constraint (Gap=0.1mm) (Disabled)(InNetClass('POWER')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHPRWIEGOVZY2LFHCTF44G4JEVNNEDCQU1HMHRVIBGOV1DDSNVDWL">Clearance Constraint (Gap=0.201mm) (Disabled)(inPoly    and    OnOutside),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBPI3CTVWATVWIUFBPMMN05KD2GLBXUSD5KNJDLPTCTYOOGVL2TZK">Clearance Constraint (Gap=0.2mm) (Disabled)(InNet('P12V')  or InNet('POWER1.12P0V') or InNet('POWER2.12P0V')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDO0P2MDRDBCXUIZ4VE0MODGQDUI2SJSSE242ZGPP3PPJVLQXBO4NI">Clearance Constraint (Gap=0.1mm) (Disabled)((IsTrack or IsArc)),(InNetClass('POWER'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIKTQ0CC5OEKCMPGBRW4KYELQVCWUUYHUKCFFXJBUZX2A4P2EYT0K">Clearance Constraint (Gap=0.08mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNXRMHAMSWKJ3NRAQ1GKLS52FHNGR3RBGAC3S44CHZLABTG52TNZ">Clearance Constraint (Gap=0.15mm) (Disabled)((istrack or isArc) and InNetClass('SE_SIG')),((istrack or isArc) and InNetClass('SE_SIG'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDP3NPIPQRYKVINMME42ID33F41BXCYY3S0FMUSOI5GBL0MOB4NNEF">Clearance Constraint (Gap=0.1mm) (Disabled)((isvia)),((istrack or isArc or isvia))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDY3D3BBKP0NDODYWKUCFUOIQNNBS3VVAGDHONHUHMH2RDAKMBBBGH">Clearance Constraint (Gap=0.206mm) (Disabled)(inPoly),(inPoly)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID04Q2QXJ5VHIKLOJLEQWOEKG3XDEZDPOPAOJB5PBGDS41CNAXHYUE">Clearance Constraint (Gap=0.95mm) (Disabled)(InPoly and InNet('GND')),((InNetClass('MGT') and not InNetClass('MGT_CLKS')) or InNetClass('PIPE2') or InNetClass('PORT') or InNetClass('P2P'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3I5TSCOVOTFOGSWUEDRWP40XTF0VNJ1DVZWGYULNP0WJGW1YCXP">Clearance Constraint (Gap=0.1mm) (Disabled)(inPoly  and OnMid  and (not InNet('GND'))),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDOPK4YFJX4OWGC5HNW4TXSV0FJDL0XXVJOJG25QGIE5T0CHW3ZKKK">Clearance Constraint (Gap=0.203mm) (Disabled)(inPoly  and OnMid and InNet('GND')),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXYHQ4CEVQZYZO33LS43Q1F03YOCAUIQYN3U1NIOA5CPYBIASREDE">Clearance Constraint (Gap=0mm) (Disabled)(IsKeepOut),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWDNNAIVGVBTYIUKUTYM535KTSKU41NELE4L4SIMCLPHW0TZ1SOVK">Clearance Constraint (Gap=0.5mm) (Disabled)(inPoly),((InNetClass('SE50') or InNetClass('SE60DE100') or InAnyDifferentialPair) and (iswire or isarc))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMFHXCCEUHWCNMDXHSSN2HZVY1CTVZ0KMZTUOSWFFBZXNACNKDJEH">Clearance Constraint (Gap=1mm) (Disabled)(InPoly and InNet('GND')),(InNetClass('DDR3x32 ADDR/CMD'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4I024EPD43NTF1YILACDK4IUEULVVXOH4TECSGIBRBKPDCZ53PM">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID20VKD4A3C5DAF54JNC2RD0TU4C4IY4GAD1SLCEBNPDRXUQQOQTPO">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">39</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCJBEIX151LC1IODKERJOYXGDCF1AO4QU3TRHVRH1DUXJZB4ME1RK">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDC5H3G1DU3KOVPD1QTEMYBFJFEECB4MDTFMWQFNH4OS2KTCCRZLWJ">Width Constraint (Min=0.08mm) (Max=0.19mm) (Preferred=0.099mm) (Disabled)(InNetClass('DDR3x32 ADDR/CMD') or InNetClass('DQ'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA33TYDSLDYDLFYWR2TVAZ0BWQPN5JAZ3QS4N5UBH5KBRPM1MZTGH">Width Constraint (Min=0.08mm) (Max=2.54mm) (Preferred=0.152mm) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDW5JK3LWZ0A2PDAPZDWVUSLKLJCOL3AZN4ZJ54EODVG0VKTUJPWBM">Width Constraint (Min=0.08mm) (Max=0.254mm) (Preferred=0.15mm) (Disabled)(InNetClass('SLOW'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID3BLY5OWVQ5YUF510CIMMA50FGMIYD5ZIRSXBVOFMJUH5WLTTI0J">Width Constraint (Min=0.076mm) (Max=0.13mm) (Preferred=0.13mm) (Disabled)(InNetClass('SE60DE100'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDWKFQNPTPEE1KCAQBAKI5YIWOYOU2MWIID5BK535PSBOQHRWH1SG">Width Constraint (Min=0.1mm) (Max=10mm) (Preferred=0.25mm) (Disabled)(InNetClass('POWER'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJHPQV4PNHJP5LOHTF3JNUIE0PGMVQMXZONLHFCIC4WL4AABGNR5J">Width Constraint (Min=0.09mm) (Max=0.18mm) (Preferred=0.09mm) (Disabled)(InNetClass('SE50'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3T0ITMQHRQERBLKHLZLZFBZZ2IZE5A45MXYMG0DZNGQP305WG5BF">Routing Via (MinHoleWidth=0.15mm) (MaxHoleWidth=0.2mm) (PreferredHoleWidth=0.2mm) (MinWidth=0.4mm) (MaxWidth=0.4mm) (PreferedWidth=0.4mm) (Disabled)(InNetClass('SE60DE100'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDGLRKUSIA1JHYCLUK550NDWGQ0DEISAOBYKC5CYBK5LSFYRRP0T1I">Routing Via (MinHoleWidth=0.2mm) (MaxHoleWidth=0.7mm) (PreferredHoleWidth=0.3mm) (MinWidth=0.4mm) (MaxWidth=1mm) (PreferedWidth=0.6mm) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID3SD2DAVLSB03KEGVIRXEPVOVBE3WWHES4OK5NXDZSOVISBABSN1B">Routing Via (MinHoleWidth=0.15mm) (MaxHoleWidth=0.2mm) (PreferredHoleWidth=0.2mm) (MinWidth=0.4mm) (MaxWidth=0.4mm) (PreferedWidth=0.4mm) (Disabled)(InNetClass('DDR'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCO21EXUKQS0OOP2DYP5F3LQHAP5SW21PUYWN10KN2YDL13OM3WKI">Routing Via (MinHoleWidth=0.15mm) (MaxHoleWidth=0.2mm) (PreferredHoleWidth=0.2mm) (MinWidth=0.4mm) (MaxWidth=0.4mm) (PreferedWidth=0.4mm) (Disabled)(InNetClass('SE50'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDEP1L3TDACQBQF1TWLFRDR1OJJNDVCMFRZCSF3QQ5ZGRJSSO1RAI">Differential Pairs Uncoupled Length using the Gap Constraints (Min=0.11mm) (Max=0.135mm) (Prefered=0.135mm)  and Width Constraints (Min=0.091mm) (Max=0.14mm) (Prefered=0.14mm) (Disabled)(InDifferentialPair('USB_D_R'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDNFYQZHHRI2MWMMR21HQZN2D51F0IKFHU4UXTYAKPPQWZX0ACADYE">Differential Pairs Uncoupled Length using the Gap Constraints (Min=0.08mm) (Max=0.1mm) (Prefered=0.1mm)  and Width Constraints (Min=0.11mm) (Max=0.165mm) (Prefered=0.165mm) (Disabled)(InNetClass('D80'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBXWS4CA3U1NAKN54DZDL0SFU5CJ44GO5I2VHAIOGYFK5KL1GHTWO">Differential Pairs Uncoupled Length using the Gap Constraints (Min=0.1mm) (Max=0.135mm) (Prefered=0.135mm)  and Width Constraints (Min=0.076mm) (Max=0.11mm) (Prefered=0.11mm) (Disabled)(InDifferentialPairClass('All Differential Pairs'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJ4XHBYS4UWAHPNFNLFEVVSHHZNB4C1JPYFY1LJKZF30C0FQ5AEWL">Differential Pairs Uncoupled Length using the Gap Constraints (Min=0.1mm) (Max=0.135mm) (Prefered=0.135mm)  and Width Constraints (Min=0.076mm) (Max=0.11mm) (Prefered=0.11mm) (Disabled)(InDifferentialPairClass('MGT'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVR1ZSKXSNZ5XJ0VCFX1FLPL1VINHV3SPJI34ZGGMXYEHYWAYXE1P">Power Plane Connect Rule(Direct Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDQPTHHKJN0ZS2LBACAR5EASK3ATSKOJAXTRFRKZAMDMBHLRU5TJ">Power Plane Connect Rule(Relief Connect )(Expansion=0.5mm) (Conductor Width=0.75mm) (Air Gap=0.25mm) (Entries=4) (Disabled)(InPadClass('All pads'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVCVIZ4HRB4RRIUCWLXHJUZJWHMLGHHCK03YCCKHX04LRIORFLINE">Power Plane Connect Rule(Direct Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (Disabled)(InComponent('HS1') or InComponent('J1') or InComponent('J2'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCZFNGHEOGDRQRGLORJYZGTDBBFEW4FO0LGJVNN5HUHJLWBIUM5E">Minimum Annular Ring (Minimum=0.1mm) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4NOVUU5V4PXIGDKT1EA1IO23WP24NTSV4NQFJADGIOJGLFM41JWE">Acute Angle Constraint (Minimum=45.000) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIRHJMQH3AZKAHPTXODY3NJQNKNPFQWMO4ESESIK3GYRPQRRWDSVD">Hole Size Constraint (Min=0.15mm) (Max=15mm) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKKX5UNYQLJVADMJ4D41FTE4PXFD3C0LVJEAC0QG4BD31RBVG2JIK">Hole To Hole Clearance (Gap=0.2mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID0YAVST0EYDM0ONSCWG01GGOLPF5UYP2HQ5ET3BOW0QDFKM0OLMUP">Silk to Silk (Clearance=0.003mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDZN5LR2JQPOS3GMFJFXZJVP3Z3EYK4POGLLLSTCIFMTCHOEHFA0OO">Net Antennae (Tolerance=0mm) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID3C5M4YJ4J3O4GUAVIA1Y4KDQ5ID2RC21DT2O5IDTAU51YQ0PRBEK">Matched Lengths(Tolerance=1.3mm) (Disabled)(InxSignalClass('DATA_BL1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBYKTHJS15GEKDCHAIQYLNOCD4IU34331OLQCR5HXXNJB3CT1431">Matched Lengths(Tolerance=1.3mm) (Disabled)(InxSignalClass('DATA_BL0'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHSM5DGZPGAANB52MKO1O4GORDMCXYEMBXTGLWFMDZC25U3PALTIK">Matched Lengths(Tolerance=2mm) (Disabled)(InxSignalClass('ADDR_PP2'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1ZIBBEKP1LIZPRR2Q1P5BRK4DK1AJSUYQJNRIHBG4QRHJJ4SUNO">Matched Lengths(Tolerance=2mm) (Disabled)(InxSignalClass('ADDR_PP3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5O42BXQHJJVGPCOAWUYWXVVSAMIWIQPF1FGDBCCKYAYNRRODBR0F">Matched Lengths(Tolerance=2mm) (Disabled)(InxSignalClass('ADDR_PP4'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKMYMM2Z0ZAHJPYUMW15TBBPA2IH1R30TX0GSIYL5CL0BE0GTI3RO">Matched Lengths(Tolerance=1.3mm) (Disabled)(InxSignalClass('DATA_BL2'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDANCFK211Z1VILF4ROU1VSNHBIL4P5O2FTSAVU1LPG4V3XUGXE5S">Matched Lengths(Delay Tolerance=11ps) (Disabled)(InxSignalClass('FMC1_GBTCLK'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDESNPAWWKKPOKODOKICV3AULZYC2FBDV4WKUYSBLE5SXDRETBGD2I">Matched Lengths(Delay Tolerance=11ps) (Disabled)(InxSignalClass('FMC2_GBTCLK'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID1HL4HY5ALRLLBQNEKZEEDOT5BOOBS1IDP21RZRPRAUBHPV5QNR3E">Matched Lengths(Tolerance=0.5mm) (Disabled)(InxSignalClass('FMC1_GTP') or InxSignalClass('FMC2_GTP') or InxSignalClass('RTM_GTP') or InxSignalClass('FP1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDX5XXZILUKFJ0LGQ30MZPVUKNNH0FK4VMRH0XVUOFTD4XD0GTLCUM">Matched Lengths(Tolerance=1.3mm) (Disabled)(InxSignalClass('DATA_BL3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDN14T2MLF5JOYLCSPFBEEGNJO5PNZBEUEPGMOS1DI3CLYNEPUOMBL">Matched Lengths(Tolerance=0.5mm) (Disabled)(InxSignalClass('ADDR_PP1') OR InxSignalClass('ADDR_PP2') OR InxSignalClass('ADDR_PP3') OR InxSignalClass('ADDR_PP4') OR InxSignalClass('DATA_BL0') OR InxSignalClass('DATA_BL1') OR InxSignalClass('DATA_BL2') OR InxSignalClass('DATA_BL3'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCIF1JPCRGNITD3VT501I00T3ICQDZGPKWSNTJRHJ3TJQLH5JQYPP">Matched Lengths(Tolerance=5mm) (Disabled)(InxSignalClass('FMC2_GTP'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPHC0RU0S44Q5NSMAXG4PMAQ02ESWUCVCHVNIPNGAXWSFP1XTBOJH">Matched Lengths(Tolerance=0.1mm) (Disabled)(InDifferentialPairClass('DDR_DIFF'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNPL2APZWVHP2IRFEYH5G4WP1BPZHGBRUMREKJBNG4QSCB5FO2KGN">Matched Lengths(Tolerance=15mm) (Disabled)(InxSignalClass('RTM_P30_P31'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXL3B551UZXSFGOS0ELVRSHKEMBI4ZDSO1PDC3GIRDYHS1YBZ2Z3G">Matched Lengths(Tolerance=5mm) (Disabled)(InxSignalClass('FMC1_GTP'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFADUB0LKAVBLPH21Q1FAX1A5OGGFVOEEMYAFLWPUJK2DPR3DR2RB">Matched Lengths(Tolerance=1mm) (Disabled)(InDifferentialPairClass('All Differential Pairs') and not InNetClass('MGT'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHHQRDD1TNMP2CTLZDKKUZMR2AL1HZ32B5I0QW0DOKUNQFGJFVAIK">Matched Lengths(Tolerance=2mm) (Disabled)(InxSignalClass('ADDR_PP1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDJWGBWBOLP4L4JQIRMBK1Y4Y35M1G512BT0SQ5MIPFU0F2SJYCKMJ">Matched Lengths(Tolerance=10mm) (Disabled)(InxSignalClass('PIPE1'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID41E2ZOTSA004JDDOIX0WOBB2EFNSRK3W1FCAYIMTAQ3Z24V15GAB">Matched Lengths(Tolerance=10mm) (Disabled)(InxSignalClass('PIPE2'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDIEPQB3PW0W3SMW1HR4FTJKG40EP44T4UD3CPWXNYHZNRY10H0EQI">Vias Under SMD Constraint (Allowed=Not Allowed) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDNKVSPYFLS2GFOG4ZWESCWYCATEJHA0EDV0AUEJKIQYWVYKPBBBPC">Vias Under SMD Constraint (Allowed=Allowed) (Disabled)(InComponent('IC41')   or     InComponent('IC40') or     InComponent('IC44') or     InComponent('IC43')  or     InComponent('IC12')  or     InComponent('IC10')  or     InComponent('IC14') or     InComponent('J12')   or     InComponent('IC62')  or     InComponent('IC63')  or     InComponent('IC21')    or     InComponent('IC73')  or     InComponent('IC38') or     InComponent('IC83') or     InComponent('IC51')   or     InComponent('IC85')   or     InComponent('IC6')     or     InComponent('IC7')  or     InComponent('IC8')  or InComponent('ic69') or InComponent('ic15')  or InComponent('IC16')    or InComponent('IC67') or InComponent('IC61'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2R55LM0SPQY1MMW0P4JHL15TELHGLFR0ZVEH2ZB0QBODAGHXMJIJ">Component Clearance Constraint ( Horizontal Gap = 0mm, Vertical Gap = 0mm ) (Disabled)(InComponent('OSC2','OSC4','R296','R295','R299','R358','R359','R362','B10','R374','R375','R385','R378','R443','R475','R442','R445','R478','R479','R530','R531','R450','R475','R362', 'R363','R482','R483','R155','R292','R154','R156','TP4','TP13','TP14','TP15','R525','R524','R536','R537','R27','R29','R460','R461','R544','R545','R546','R547','R532','R533')),(InComponent('OSC2','OSC4','R296','R295','R299','R358','R359','R362','B10','R374','R375','R385','R378','R443','R475','R442','R445','R478','R479','R530','R531','R450','R475','R362', 'R363','R482','R483','R155','R292','R154','R156','TP4','TP13','TP14','TP15','R525','R524','R536','R537','R27','R29','R460','R461','R544','R545','R546','R547','R532','R533')) </a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJOO1E52BF2QLB05RAQ4115FDQK5BLTUUPMQ1TBCJPY5XNI54U4FP">Component Clearance Constraint ( Horizontal Gap = 0mm, Vertical Gap = 0mm ) (Disabled)((ObjectKind = '3D Body')  or InComponent('HS1')      or InComponent('FTG1') or InComponent('FTG2') or InComponent('J15A') or InComponent('J15B') or InComponent('IC2')),((ObjectKind = '3D Body') or InComponent('J15A') or InComponent('J15B') or InComponent('IC2') or InComponent('B18') or InComponent('B19')   or InComponent('R135') or InComponent('C317')  or InComponent('IC18') or InComponent('TP8') or InComponent('TP3')   or InComponent('J8')  or InComponent('PB1') or InComponent('R192') or InComponent('R194') or InComponent('Q9')) </a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNRKZKI11ZD01DUUP3H5FD2O2SI21G0YNKCCPDOCZ3JKJ5POP2UPI">Component Clearance Constraint ( Horizontal Gap = 0.01mm, Vertical Gap = 0.01mm ) (Disabled)(All),(All) </a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">39</td>
+</tr>
+</table><br><a name="ID20VKD4A3C5DAF54JNC2RD0TU4C4IY4GAD1SLCEBNPDRXUQQOQTPO"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22078.724mil|Location2.X=22154.824mil|Location1.Y=15158.272mil|Location2.Y=15491.048mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22078.724mil|Location2.X=22154.824mil|Location1.Y=15158.272mil|Location2.Y=15491.048mil|Absolute=True">Un-Routed Net Constraint: Arc (-1.494mm,-51.13mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22763.78mil|Location2.X=22830.709mil|Location1.Y=17657.48mil|Location2.Y=17676.181mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22763.78mil|Location2.X=22830.709mil|Location1.Y=17657.48mil|Location2.Y=17676.181mil|Absolute=True">Un-Routed Net Constraint: Area Fill (-2.4mm,11.75mm) (-0.7mm,12.225mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19972.166mil|Location2.X=19993.952mil|Location1.Y=18302.035mil|Location2.Y=18324.416mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19972.166mil|Location2.X=19993.952mil|Location1.Y=18302.035mil|Location2.Y=18324.416mil|Absolute=True">Un-Routed Net Constraint: Polygon  (NONET_L07_P474) on L3 Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22823.442mil|Location2.X=22847.298mil|Location1.Y=15474.973mil|Location2.Y=15512.994mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22823.442mil|Location2.X=22847.298mil|Location1.Y=15474.973mil|Location2.Y=15512.994mil|Absolute=True">Un-Routed Net Constraint: Region (0 hole(s)) TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22553.548mil|Location2.X=22589.548mil|Location1.Y=15094.213mil|Location2.Y=15118.213mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22553.548mil|Location2.X=22589.548mil|Location1.Y=15094.213mil|Location2.Y=15118.213mil|Absolute=True">Un-Routed Net Constraint: Region (0 hole(s)) TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22553.548mil|Location2.X=22589.548mil|Location1.Y=15144.213mil|Location2.Y=15168.213mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22553.548mil|Location2.X=22589.548mil|Location1.Y=15144.213mil|Location2.Y=15168.213mil|Absolute=True">Un-Routed Net Constraint: Region (0 hole(s)) TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=22914.404mil|Location1.Y=15474.973mil|Location2.Y=15512.994mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=22914.404mil|Location1.Y=15474.973mil|Location2.Y=15512.994mil|Absolute=True">Un-Routed Net Constraint: Region (0 hole(s)) TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22140.455mil|Location2.X=22152.994mil|Location1.Y=15470.412mil|Location2.Y=15485.013mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22140.455mil|Location2.X=22152.994mil|Location1.Y=15470.412mil|Location2.Y=15485.013mil|Absolute=True">Un-Routed Net Constraint: Region (0 hole(s)) TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22078.623mil|Location2.X=22087.113mil|Location1.Y=15166.389mil|Location2.Y=15178.834mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22078.623mil|Location2.X=22087.113mil|Location1.Y=15166.389mil|Location2.Y=15178.834mil|Absolute=True">Un-Routed Net Constraint: Region (0 hole(s)) TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22835.298mil|Location2.X=22847.298mil|Location1.Y=15254.643mil|Location2.Y=15598.413mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22835.298mil|Location2.X=22847.298mil|Location1.Y=15254.643mil|Location2.Y=15598.413mil|Absolute=True">Un-Routed Net Constraint: Track (-0.431mm,-49.13mm)(-0.431mm,-40.703mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22835.298mil|Location2.X=22847.298mil|Location1.Y=15254.643mil|Location2.Y=15598.413mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22835.298mil|Location2.X=22847.298mil|Location1.Y=15254.643mil|Location2.Y=15598.413mil|Absolute=True">Un-Routed Net Constraint: Track (-0.431mm,-49.13mm)(-0.431mm,-40.703mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22835.298mil|Location2.X=22902.428mil|Location1.Y=15130.27mil|Location2.Y=15168.213mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22835.298mil|Location2.X=22902.428mil|Location1.Y=15130.27mil|Location2.Y=15168.213mil|Absolute=True">Un-Routed Net Constraint: Track (-0.431mm,-51.63mm)(0.969mm,-52.289mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22835.298mil|Location2.X=22902.428mil|Location1.Y=15094.213mil|Location2.Y=15132.157mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22835.298mil|Location2.X=22902.428mil|Location1.Y=15094.213mil|Location2.Y=15132.157mil|Absolute=True">Un-Routed Net Constraint: Track (-0.431mm,-53.205mm)(0.969mm,-52.546mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.428mil|Location2.X=22902.428mil|Location1.Y=15120.157mil|Location2.Y=15142.27mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.428mil|Location2.X=22902.428mil|Location1.Y=15120.157mil|Location2.Y=15142.27mil|Absolute=True">Un-Routed Net Constraint: Track (0.969mm,-52.546mm)(0.969mm,-52.289mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=22947.558mil|Location1.Y=15487.983mil|Location2.Y=15499.983mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=22947.558mil|Location1.Y=15487.983mil|Location2.Y=15499.983mil|Absolute=True">Un-Routed Net Constraint: Track (0.972mm,-43.203mm)(2.116mm,-43.203mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=22947.558mil|Location1.Y=15487.983mil|Location2.Y=15499.983mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=22947.558mil|Location1.Y=15487.983mil|Location2.Y=15499.983mil|Absolute=True">Un-Routed Net Constraint: Track (0.972mm,-43.203mm)(2.116mm,-43.203mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=23060.028mil|Location1.Y=15487.983mil|Location2.Y=15524.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=23060.028mil|Location1.Y=15487.983mil|Location2.Y=15524.593mil|Absolute=True">Un-Routed Net Constraint: Track (0.972mm,-43.203mm)(4.972mm,-42.578mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=23060.028mil|Location1.Y=15487.983mil|Location2.Y=15524.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=23060.028mil|Location1.Y=15487.983mil|Location2.Y=15524.593mil|Absolute=True">Un-Routed Net Constraint: Track (0.972mm,-43.203mm)(4.972mm,-42.578mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=23060.028mil|Location1.Y=15463.383mil|Location2.Y=15499.983mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=23060.028mil|Location1.Y=15463.383mil|Location2.Y=15499.983mil|Absolute=True">Un-Routed Net Constraint: Track (0.972mm,-43.203mm)(4.972mm,-43.828mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=23060.028mil|Location1.Y=15463.383mil|Location2.Y=15499.983mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=23060.028mil|Location1.Y=15463.383mil|Location2.Y=15499.983mil|Absolute=True">Un-Routed Net Constraint: Track (0.972mm,-43.203mm)(4.972mm,-43.828mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=22902.548mil|Location1.Y=15228.643mil|Location2.Y=15598.413mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=22902.548mil|Location1.Y=15228.643mil|Location2.Y=15598.413mil|Absolute=True">Un-Routed Net Constraint: Track (0.972mm,-49.79mm)(0.972mm,-40.703mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=22902.548mil|Location1.Y=15228.643mil|Location2.Y=15598.413mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22890.548mil|Location2.X=22902.548mil|Location1.Y=15228.643mil|Location2.Y=15598.413mil|Absolute=True">Un-Routed Net Constraint: Track (0.972mm,-49.79mm)(0.972mm,-40.703mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22778.058mil|Location2.X=22847.298mil|Location1.Y=15487.983mil|Location2.Y=15499.983mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22778.058mil|Location2.X=22847.298mil|Location1.Y=15487.983mil|Location2.Y=15499.983mil|Absolute=True">Un-Routed Net Constraint: Track (-1.885mm,-43.203mm)(-0.431mm,-43.203mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22778.058mil|Location2.X=22847.298mil|Location1.Y=15487.983mil|Location2.Y=15499.983mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22778.058mil|Location2.X=22847.298mil|Location1.Y=15487.983mil|Location2.Y=15499.983mil|Absolute=True">Un-Routed Net Constraint: Track (-1.885mm,-43.203mm)(-0.431mm,-43.203mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17286.708mil|Location2.X=17326.268mil|Location1.Y=21292.882mil|Location2.Y=21304.882mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17286.708mil|Location2.X=17326.268mil|Location1.Y=21292.882mil|Location2.Y=21304.882mil|Absolute=True">Un-Routed Net Constraint: Track (-141.365mm,104.242mm)(-140.665mm,104.242mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=15763.268mil|Location2.X=22847.298mil|Location1.Y=15156.213mil|Location2.Y=15168.213mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=15763.268mil|Location2.X=22847.298mil|Location1.Y=15156.213mil|Location2.Y=15168.213mil|Absolute=True">Un-Routed Net Constraint: Track (-180.061mm,-51.63mm)(-0.431mm,-51.63mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=15763.268mil|Location2.X=22847.298mil|Location1.Y=15094.213mil|Location2.Y=15106.213mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=15763.268mil|Location2.X=22847.298mil|Location1.Y=15094.213mil|Location2.Y=15106.213mil|Absolute=True">Un-Routed Net Constraint: Track (-180.061mm,-53.205mm)(-0.431mm,-53.205mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=15763.268mil|Location2.X=15775.268mil|Location1.Y=15094.213mil|Location2.Y=15168.213mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=15763.268mil|Location2.X=15775.268mil|Location1.Y=15094.213mil|Location2.Y=15168.213mil|Absolute=True">Un-Routed Net Constraint: Track (-180.061mm,-53.205mm)(-180.061mm,-51.63mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22026.758mil|Location2.X=22805.467mil|Location1.Y=15175.898mil|Location2.Y=15548.702mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22026.758mil|Location2.X=22805.467mil|Location1.Y=15175.898mil|Location2.Y=15548.702mil|Absolute=True">Un-Routed Net Constraint: Track (-20.968mm,-41.965mm)(-1.494mm,-51.13mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22847.298mil|Location1.Y=15487.983mil|Location2.Y=15524.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22847.298mil|Location1.Y=15487.983mil|Location2.Y=15524.593mil|Absolute=True">Un-Routed Net Constraint: Track (-4.431mm,-42.578mm)(-0.431mm,-43.203mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22847.298mil|Location1.Y=15487.983mil|Location2.Y=15524.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22847.298mil|Location1.Y=15487.983mil|Location2.Y=15524.593mil|Absolute=True">Un-Routed Net Constraint: Track (-4.431mm,-42.578mm)(-0.431mm,-43.203mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22847.298mil|Location1.Y=15463.383mil|Location2.Y=15499.983mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22847.298mil|Location1.Y=15463.383mil|Location2.Y=15499.983mil|Absolute=True">Un-Routed Net Constraint: Track (-4.431mm,-43.828mm)(-0.431mm,-43.203mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22847.298mil|Location1.Y=15463.383mil|Location2.Y=15499.983mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22847.298mil|Location1.Y=15463.383mil|Location2.Y=15499.983mil|Absolute=True">Un-Routed Net Constraint: Track (-4.431mm,-43.828mm)(-0.431mm,-43.203mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22689.818mil|Location1.Y=15463.383mil|Location2.Y=15524.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22689.818mil|Location1.Y=15463.383mil|Location2.Y=15524.593mil|Absolute=True">Un-Routed Net Constraint: Track (-4.431mm,-43.828mm)(-4.431mm,-42.578mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22689.818mil|Location1.Y=15463.383mil|Location2.Y=15524.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22677.818mil|Location2.X=22689.818mil|Location1.Y=15463.383mil|Location2.Y=15524.593mil|Absolute=True">Un-Routed Net Constraint: Track (-4.431mm,-43.828mm)(-4.431mm,-42.578mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=23048.028mil|Location2.X=23060.028mil|Location1.Y=15463.383mil|Location2.Y=15524.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=23048.028mil|Location2.X=23060.028mil|Location1.Y=15463.383mil|Location2.Y=15524.593mil|Absolute=True">Un-Routed Net Constraint: Track (4.972mm,-43.828mm)(4.972mm,-42.578mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=23048.028mil|Location2.X=23060.028mil|Location1.Y=15463.383mil|Location2.Y=15524.593mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=23048.028mil|Location2.X=23060.028mil|Location1.Y=15463.383mil|Location2.Y=15524.593mil|Absolute=True">Un-Routed Net Constraint: Track (4.972mm,-43.828mm)(4.972mm,-42.578mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22565.548mil|Location2.X=22577.548mil|Location1.Y=15094.213mil|Location2.Y=15168.213mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=22565.548mil|Location2.X=22577.548mil|Location1.Y=15094.213mil|Location2.Y=15168.213mil|Absolute=True">Un-Routed Net Constraint: Track (-7.283mm,-53.205mm)(-7.283mm,-51.63mm) on TOP Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17281.882mil|Location2.X=17301.567mil|Location1.Y=21288.055mil|Location2.Y=21307.74mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\afcku\circuit_board\AFCKU.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17281.882mil|Location2.X=17301.567mil|Location1.Y=21288.055mil|Location2.Y=21307.74mil|Absolute=True">Un-Routed Net Constraint: Via (-141.39mm,104.217mm) from TOP to BTM Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

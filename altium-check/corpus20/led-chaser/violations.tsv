@@ -1,0 +1,6 @@
+rule_kind	rule	name	description	x_mil	y_mil	layer	obj1	net1	layer1	x1	y1	detail1	obj2	net2	layer2	x2	y2	detail2
+16	UnRoutedNet	48575: Via	Dead Copper - Net Not Assigned.	2480,315	2519,685	Multi Layer	via		Multi Layer	2480,315	2519,685	Net: Size: 2.5mm Hole: 2mm						
+16	UnRoutedNet	48577: Via	Dead Copper - Net Not Assigned.	2480,315	118,11	Multi Layer	via		Multi Layer	2480,315	118,11	Net: Size: 2.5mm Hole: 2mm						
+16	UnRoutedNet	48581: Via	Dead Copper - Net Not Assigned.	78,74	2519,685	Multi Layer	via		Multi Layer	78,74	2519,685	Net: Size: 2.5mm Hole: 2mm						
+16	UnRoutedNet	48579: Via	Dead Copper - Net Not Assigned.	78,74	78,74	Multi Layer	via		Multi Layer	78,74	78,74	Net: Size: 2.5mm Hole: 2mm						
+16	UnRoutedNet	48573: Pad / Pad		983,024	992,827	Multi Layer	pad	NetC2_1	Multi Layer	964,567	708,661	Net:NetC2_1 X-Size:1.2mm Y-Size:1.2mm Hole Type:Round Hole:0.7mm	pad	NetC2_1	Multi Layer	991,575	1267,087	Net:NetC2_1 X-Size:1.703mm Y-Size:1.703mm Hole Type:Round Hole:0.9mm

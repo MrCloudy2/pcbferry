@@ -1,0 +1,372 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+        h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+            padding: 0.3em;
+        }
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+        body {
+			font-family : segoe ui;
+        }
+
+        td, th {
+            padding: 0.5em;
+			text-align : left;
+			width: 10em;
+        }
+        th {
+			background-color : #EEEEEE;
+
+        }
+        th.column1, td.column1 {
+            text-align: left;
+            width : auto;
+        }
+        table {
+            width : 100%;
+			font-size: 0.9em;
+        }
+        
+        .DRC_summary_header {                           
+            padding-bottom : 0.1em;
+            border : 0px solid black;                           
+            width: 100%;
+			align: left;
+        }
+
+        .DRC_summary_header_col1, 
+        .DRC_summary_header_col2, 
+        .DRC_summary_header_col3  {
+            color : black;
+            font-size:100%;
+                        padding : 0em;
+            padding-top : 0.2em;
+            padding-bottom 0.2em;
+            border : 0px solid black;
+            vertical-align: top;
+			text-align: left;
+        }
+        
+        .DRC_summary_header_col1 {                              
+			font-weight: bold;
+			width: 8em;
+        }
+
+        .DRC_summary_header_col2 {       
+			width: 0.1em;
+		
+        }
+
+        .DRC_summary_header_col3 {       
+			width : auto;
+        }
+
+        .header_holder  {
+        Width = 100%;
+        border = 0px solid green;
+        padding = 0;
+        }
+        
+        
+        .front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+                {
+            left:0;
+            top:0;
+			padding: 0em;
+            padding-top : 0.1em;            
+            border : 0px solid black;
+            width : 100%;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .front_matter_column1 {
+            width : 8em;   
+			font-weight: bold;
+        }
+        
+        .front_matter_column2 {
+            width: 0.1em;
+        }
+
+        .front_matter_column3 {
+            width         : auto;  
+        }
+        
+        .total_column1, .total_column {
+            font-weight : bold;
+        }
+        .total_column1 {
+			text-align : left;
+        }
+        .warning, .error {
+            color : red;
+            font-weight : bold;
+        }
+        tr.onmouseout_odd {
+			background-color : #white;
+        }
+        tr.onmouseout_even { 
+			background-color : #FAFAFA;
+        }
+        tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+        } 
+        a:link, a:visited, .q a:link,.q a:active,.q {
+            color: #21489e; 
+        }
+        a:link.callback, a:visited.callback { 
+            color: #21489e; 
+        }
+        p.contents_level1 {
+            font-weight : bold;
+            font-size : 110%;
+            margin : 0.5em;
+        }
+        p.contents_level2 {
+            position : relative;
+            left : 20px;
+            margin : 0.5em;
+        }
+    </style><script type="text/javascript">
+        function coordToMils(coord) {
+            var number = coord / 10000;
+            
+            if (number != number.toFixed(3))
+                number = number.toFixed(3);
+
+            return number + 'mil'
+        }
+
+        function coordToMM(coord) {
+            var number = 0.0254 * coord / 10000;
+            
+            if (number != number.toFixed(4))
+                number = number.toFixed(4);
+            
+            return number + 'mm'
+        }
+    
+        function convertCoord(coordNode, units) {
+            for (var i = 0; i < coordNode.childNodes.length; i++) {
+                coordNode.removeChild(coordNode.childNodes[i]);
+            }
+
+            var coord = coordNode.getAttribute('value');
+            if (coord != null) {
+                if (units == 'mm') {
+                    textNode = document.createTextNode(coordToMM(coord));
+                    coordNode.appendChild(textNode);
+                } else if (units == 'mil') {
+                    textNode = document.createTextNode(coordToMils(coord));     
+                    coordNode.appendChild(textNode);    
+                }
+            }
+        }
+    
+        function convertUnits(unitNode, units) {
+            for (var i = 0; i < unitNode.childNodes.length; i++) {
+                unitNode.removeChild(unitNode.childNodes[i]);       
+            }
+        
+            textNode = document.createTextNode(units); 
+            unitNode.appendChild(textNode);
+        }
+    
+        function changeUnits(radio_input, units) {
+            if (radio_input.checked) {
+            
+                var elements = document.getElementsByName('coordinate');
+                if (elements) {
+                    for (var i = 0; i < elements.length; i++) {
+                        convertCoord(elements[i], units);
+                    }
+                }
+    
+                var elements = document.getElementsByName('units');
+                if (elements) {
+                    for (var i = 0; i < elements.length; i++) {
+                        convertUnits(elements[i], units);
+                    }
+                }
+            }
+        }
+    </script></head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+        "><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">04/12/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:50:50</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:04</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc" class="file"><acronym title="C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc">C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">26</td></tr>
+</table>
+</td>
+</table><a name="IDWKFR1VY2X23NB15P4KCFGMUPXOXQEGDVE2HWAWHZGWJEUGYGCHTH"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXWBWLS4KRFS5DB4YBY43SES51LXO3B110PVW03IY53OERYCSB3VK">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">12</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDTCJSNZNXPHJNCQBYHUUIXVUBUDUWOIFNSMHEURNNX23HRLZK30IM">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">14</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSNUDX3H1NEIFHFKMWQELVYCUNEFV1VOLNYVTDMLK1WUMD0MGO1CP">Power Plane Connect Rule(Relief Connect )(Expansion=0.2mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDUVUWT2XJ5CTOODHSSR1BRILPILXHRHKOAEGRUGLFPXGWDFI0HRM">Power Plane Connect Rule(Direct Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (Disabled)(IsVia)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUHVXEWJTZGZXI21ICDC24DLKAMXBQI14AD0FE3OAI3ZFG3QBZO4E">Acute Angle Constraint (Minimum=45.000) (Disabled)(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">26</td>
+</tr>
+</table><br><a name="IDXWBWLS4KRFS5DB4YBY43SES51LXO3B110PVW03IY53OERYCSB3VK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Short-Circuit Constraint (Allowed=No) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4559.466mil|Location2.X=4572.818mil|Location1.Y=4906.12mil|Location2.Y=4919.472mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4559.466mil|Location2.X=4572.818mil|Location1.Y=4906.12mil|Location2.Y=4919.472mil|Absolute=True">Short-Circuit Constraint: Between Pad CON12A-SH(12.23mm,23.03mm) on Multi-Layer And Pad CON12B-SH(12.23mm,20.04mm) on Multi-Layer Location : [X = 115.98mm][Y = 124.785mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4335.844mil|Location2.X=4349.196mil|Location1.Y=4906.12mil|Location2.Y=4919.472mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4335.844mil|Location2.X=4349.196mil|Location1.Y=4906.12mil|Location2.Y=4919.472mil|Absolute=True">Short-Circuit Constraint: Between Pad CON12A-SH(6.55mm,23.03mm) on Multi-Layer And Pad CON12B-SH(6.55mm,20.04mm) on Multi-Layer Location : [X = 110.3mm][Y = 124.785mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4385.558mil|Location2.X=4436.364mil|Location1.Y=6722.564mil|Location2.Y=6773.371mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4385.558mil|Location2.X=4436.364mil|Location1.Y=6722.564mil|Location2.Y=6773.371mil|Absolute=True">Short-Circuit Constraint: Between Pad CON14A-10(7.802mm,69.427mm) on Multi-Layer And Pad CON7-8(8.655mm,67.17mm) on Multi-Layer Location : [X = 112.038mm][Y = 171.398mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4350.425mil|Location2.X=4433.163mil|Location1.Y=7319.915mil|Location2.Y=7402.652mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4350.425mil|Location2.X=4433.163mil|Location1.Y=7319.915mil|Location2.Y=7402.652mil|Absolute=True">Short-Circuit Constraint: Between Pad CON14A-10(7.802mm,82.567mm) on Multi-Layer And Pad CON15B-19(7.802mm,85.787mm) on Multi-Layer Location : [X = 111.552mm][Y = 186.977mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4350.425mil|Location2.X=4433.163mil|Location1.Y=7355.348mil|Location2.Y=7438.085mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4350.425mil|Location2.X=4433.163mil|Location1.Y=7355.348mil|Location2.Y=7438.085mil|Absolute=True">Short-Circuit Constraint: Between Pad CON14B-10(7.802mm,85.787mm) on Multi-Layer And Pad CON15A-19(7.802mm,82.567mm) on Multi-Layer Location : [X = 111.552mm][Y = 187.877mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4378.524mil|Location2.X=4435.165mil|Location1.Y=7981.319mil|Location2.Y=8037.96mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4378.524mil|Location2.X=4435.165mil|Location1.Y=7981.319mil|Location2.Y=8037.96mil|Absolute=True">Short-Circuit Constraint: Between Pad CON14B-10(7.802mm,98.927mm) on Multi-Layer And Pad CON16A-19(8.452mm,101.113mm) on Multi-Layer Location : [X = 111.934mm][Y = 203.445mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4367.771mil|Location2.X=4459.812mil|Location1.Y=6684.231mil|Location2.Y=6776.271mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4367.771mil|Location2.X=4459.812mil|Location1.Y=6684.231mil|Location2.Y=6776.271mil|Absolute=True">Short-Circuit Constraint: Between Pad CON15A-19(7.802mm,69.427mm) on Multi-Layer And Pad CON7-8(8.655mm,67.17mm) on Multi-Layer Location : [X = 112.11mm][Y = 170.948mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4329.633mil|Location2.X=4453.955mil|Location1.Y=7316.839mil|Location2.Y=7441.161mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4329.633mil|Location2.X=4453.955mil|Location1.Y=7316.839mil|Location2.Y=7441.161mil|Absolute=True">Short-Circuit Constraint: Between Pad CON15A-19(7.802mm,82.567mm) on Multi-Layer And Pad CON15B-19(7.802mm,85.787mm) on Multi-Layer Location : [X = 111.552mm][Y = 187.427mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4553.255mil|Location2.X=4677.577mil|Location1.Y=7316.839mil|Location2.Y=7441.161mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4553.255mil|Location2.X=4677.577mil|Location1.Y=7316.839mil|Location2.Y=7441.161mil|Absolute=True">Short-Circuit Constraint: Between Pad CON15A-20(13.482mm,82.567mm) on Multi-Layer And Pad CON15B-20(13.482mm,85.787mm) on Multi-Layer Location : [X = 117.232mm][Y = 187.427mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4361.97mil|Location2.X=4458.279mil|Location1.Y=7979.202mil|Location2.Y=8075.511mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4361.97mil|Location2.X=4458.279mil|Location1.Y=7979.202mil|Location2.Y=8075.511mil|Absolute=True">Short-Circuit Constraint: Between Pad CON15B-19(7.802mm,98.927mm) on Multi-Layer And Pad CON16A-19(8.452mm,101.113mm) on Multi-Layer Location : [X = 112.017mm][Y = 203.895mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8471.89mil|Location2.X=8515.51mil|Location1.Y=9398.662mil|Location2.Y=9442.282mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8471.89mil|Location2.X=8515.51mil|Location1.Y=9398.662mil|Location2.Y=9442.282mil|Absolute=True">Short-Circuit Constraint: Between Pad Free-0(111.99mm,136.03mm) on BTM And Via (111.8mm,137.8mm) from TOP to BTM Location : [X = 215.74mm][Y = 239.28mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5154.702mil|Location2.X=5172.07mil|Location1.Y=9635.607mil|Location2.Y=9652.976mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5154.702mil|Location2.X=5172.07mil|Location1.Y=9635.607mil|Location2.Y=9652.976mil|Absolute=True">Short-Circuit Constraint: Between Track (23.5mm,141.93mm)(28.99mm,141.93mm) on TOP And Via (27.4mm,141.5mm) from TOP to BTM Location : [X = 131.15mm][Y = 244.965mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDTCJSNZNXPHJNCQBYHUUIXVUBUDUWOIFNSMHEURNNX23HRLZK30IM"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3922.808mil|Location2.X=4252.362mil|Location1.Y=6130.736mil|Location2.Y=6327.952mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3922.808mil|Location2.X=4252.362mil|Location1.Y=6130.736mil|Location2.Y=6327.952mil|Absolute=True">Un-Routed Net Constraint: Net NetC61_2 Between Arc (-2.466mm,55.906mm) on TOP And Pad CON17-SHIELD(1.72mm,54.94mm) on TOP [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3922.808mil|Location2.X=4252.362mil|Location1.Y=6349.578mil|Location2.Y=6552.362mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3922.808mil|Location2.X=4252.362mil|Location1.Y=6349.578mil|Location2.Y=6552.362mil|Absolute=True">Un-Routed Net Constraint: Net NetC61_2 Between Arc (-2.466mm,59.674mm) on TOP And Pad CON17-SHIELD(1.72mm,60.64mm) on TOP [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4627.697mil|Location1.Y=4910.099mil|Location2.Y=5033.209mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4627.697mil|Location1.Y=4910.099mil|Location2.Y=5033.209mil|Absolute=True">Un-Routed Net Constraint: Net NetC145A_2 Between Pad CON12A-SH(6.55mm,23.03mm) on Multi-Layer And Pad CON12A-SH(12.23mm,23.03mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4627.697mil|Location1.Y=5427.421mil|Location2.Y=5550.531mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4627.697mil|Location1.Y=5427.421mil|Location2.Y=5550.531mil|Absolute=True">Un-Routed Net Constraint: Net NetC145A_2 Between Pad CON12A-SH(6.55mm,36.17mm) on Multi-Layer And Pad CON12A-SH(12.23mm,36.17mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4404.075mil|Location1.Y=4910.099mil|Location2.Y=5550.531mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4404.075mil|Location1.Y=4910.099mil|Location2.Y=5550.531mil|Absolute=True">Un-Routed Net Constraint: Net NetC145A_2 Between Pad CON12A-SH(6.55mm,23.03mm) on Multi-Layer And Pad CON12A-SH(6.55mm,36.17mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4627.697mil|Location1.Y=4792.383mil|Location2.Y=4915.493mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4627.697mil|Location1.Y=4792.383mil|Location2.Y=4915.493mil|Absolute=True">Un-Routed Net Constraint: Net NetC145B_2 Between Pad CON12B-SH(6.55mm,20.04mm) on Multi-Layer And Pad CON12B-SH(12.23mm,20.04mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4627.697mil|Location1.Y=4275.059mil|Location2.Y=4398.169mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4627.697mil|Location1.Y=4275.059mil|Location2.Y=4398.169mil|Absolute=True">Un-Routed Net Constraint: Net NetC145B_2 Between Pad CON12B-SH(6.55mm,6.9mm) on Multi-Layer And Pad CON12B-SH(12.23mm,6.9mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4404.075mil|Location1.Y=4275.059mil|Location2.Y=4915.493mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4280.965mil|Location2.X=4404.075mil|Location1.Y=4275.059mil|Location2.Y=4915.493mil|Absolute=True">Un-Routed Net Constraint: Net NetC145B_2 Between Pad CON12B-SH(6.55mm,6.9mm) on Multi-Layer And Pad CON12B-SH(6.55mm,20.04mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4453.349mil|Location1.Y=6701.302mil|Location2.Y=7412.602mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4453.349mil|Location1.Y=6701.302mil|Location2.Y=7412.602mil|Absolute=True">Un-Routed Net Constraint: Net NetC161A_2 Between Pad CON15A-19(7.802mm,69.427mm) on Multi-Layer And Pad CON15A-19(7.802mm,82.567mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4676.971mil|Location1.Y=6701.302mil|Location2.Y=6859.845mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4676.971mil|Location1.Y=6701.302mil|Location2.Y=6859.845mil|Absolute=True">Un-Routed Net Constraint: Net NetC161A_2 Between Pad CON15A-19(7.802mm,69.427mm) on Multi-Layer And Pad CON15A-20(13.482mm,69.427mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4676.971mil|Location1.Y=7254.059mil|Location2.Y=7412.602mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4676.971mil|Location1.Y=7254.059mil|Location2.Y=7412.602mil|Absolute=True">Un-Routed Net Constraint: Net NetC161A_2 Between Pad CON15A-19(7.802mm,82.567mm) on Multi-Layer And Pad CON15A-20(13.482mm,82.567mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4453.349mil|Location1.Y=7345.398mil|Location2.Y=8056.696mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4453.349mil|Location1.Y=7345.398mil|Location2.Y=8056.696mil|Absolute=True">Un-Routed Net Constraint: Net NetC161B_2 Between Pad CON15B-19(7.802mm,85.787mm) on Multi-Layer And Pad CON15B-19(7.802mm,98.927mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4676.971mil|Location1.Y=7345.398mil|Location2.Y=7503.941mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4676.971mil|Location1.Y=7345.398mil|Location2.Y=7503.941mil|Absolute=True">Un-Routed Net Constraint: Net NetC161B_2 Between Pad CON15B-19(7.802mm,85.787mm) on Multi-Layer And Pad CON15B-20(13.482mm,85.787mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4676.971mil|Location1.Y=7898.153mil|Location2.Y=8056.696mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\altium-check\src\amc-cpu-com6\PCB\PCB_AMC_CPU_COM_EXPRESS v2\PCB\AMC_CPU_COM_EXPRESS.lim.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4330.239mil|Location2.X=4676.971mil|Location1.Y=7898.153mil|Location2.Y=8056.696mil|Absolute=True">Un-Routed Net Constraint: Net NetC161B_2 Between Pad CON15B-19(7.802mm,98.927mm) on Multi-Layer And Pad CON15B-20(13.482mm,98.927mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

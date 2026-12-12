@@ -1,0 +1,8 @@
+violations on the board: 0 (Un-Routed Net 0, Short-Circuit 0, other 0)
+ratsnest connections after the check: 0
+report: rule violations 0
+
+Un-Routed Net items by kind:
+un-routed connections: 0 on 0 nets; by objects: 
+
+Short-Circuit: 0

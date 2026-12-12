@@ -1,0 +1,15 @@
+violations on the board: 43 (Un-Routed Net 11, Short-Circuit 32, other 0)
+ratsnest connections after the check: 2
+report: rule violations 43
+
+Un-Routed Net items by kind:
+       5  no-net copper (Dead Copper - Net Not Assigned): track
+       4  no-net copper (Dead Copper - Net Not Assigned): arc
+       2  un-routed connection
+un-routed connections: 2 on 1 nets; by objects: pad/via 2
+
+Short-Circuit: 32
+      12  (no net region) / +3V3
+      12  (no net) / (no net)
+       4  (no net region) / MCU_NRST
+       4  (no net region) / IMU _SCL

@@ -1,0 +1,40 @@
+rule_kind	rule	name	description	x_mil	y_mil	layer	obj1	net1	layer1	x1	y1	detail1	obj2	net2	layer2	x2	y2	detail2
+16	UnRoutedNet	310439: Via	Dead Copper - Net Not Assigned.	-5566,544	4103,016	Multi Layer	via		Multi Layer	-5566,544	4103,016	Net: Size: 0.4mm Hole: 0.2mm						
+16	UnRoutedNet	310451: Track	Dead Copper - Net Not Assigned.	-286,72	-2063,669	Top Layer	track		Top Layer	-286,72	-2063,669	Track: ( Width:0.305mm Length:1.575mm)						
+16	UnRoutedNet	310465: Track	Dead Copper - Net Not Assigned.	195,76	-1700,894	Top Layer	track		Top Layer	195,76	-1700,894	Track: ( Width:0.305mm Length:1.25mm)						
+16	UnRoutedNet	310485: Track	Dead Copper - Net Not Assigned.	195,76	-1700,894	Top Layer	track		Top Layer	195,76	-1700,894	Track: ( Width:0.305mm Length:1.25mm)						
+16	UnRoutedNet	310477: Track	Dead Copper - Net Not Assigned.	-174,45	-1700,894	Top Layer	track		Top Layer	-174,45	-1700,894	Track: ( Width:0.305mm Length:1.25mm)						
+16	UnRoutedNet	310457: Track	Dead Copper - Net Not Assigned.	-174,45	-1700,894	Top Layer	track		Top Layer	-174,45	-1700,894	Track: ( Width:0.305mm Length:1.25mm)						
+16	UnRoutedNet	310473: Track	Dead Copper - Net Not Assigned.	-95,71	-1713,199	Top Layer	track		Top Layer	-95,71	-1713,199	Track: ( Width:0.305mm Length:4.049mm)						
+16	UnRoutedNet	310453: Track	Dead Copper - Net Not Assigned.	-95,71	-1713,199	Top Layer	track		Top Layer	-95,71	-1713,199	Track: ( Width:0.305mm Length:4.049mm)						
+16	UnRoutedNet	310455: Track	Dead Copper - Net Not Assigned.	-95,71	-1688,593	Top Layer	track		Top Layer	-95,71	-1688,593	Track: ( Width:0.305mm Length:4.049mm)						
+16	UnRoutedNet	310475: Track	Dead Copper - Net Not Assigned.	-95,71	-1688,593	Top Layer	track		Top Layer	-95,71	-1688,593	Track: ( Width:0.305mm Length:4.049mm)						
+16	UnRoutedNet	310497: Track	Dead Copper - Net Not Assigned.	-442,155	-1832,582	Top Layer	track		Top Layer	-442,155	-1832,582	Track: ( Width:0.305mm Length:21.523mm)						
+16	UnRoutedNet	310493: Track	Dead Copper - Net Not Assigned.	-7089	-2063,669	Top Layer	track		Top Layer	-7089	-2063,669	Track: ( Width:0.305mm Length:1.575mm)						
+16	UnRoutedNet	310447: Track	Dead Copper - Net Not Assigned.	-3552,985	-2094,669	Top Layer	track		Top Layer	-3552,985	-2094,669	Track: ( Width:0.305mm Length:179.63mm)						
+16	UnRoutedNet	310443: Track	Dead Copper - Net Not Assigned.	-3552,985	-2032,669	Top Layer	track		Top Layer	-3552,985	-2032,669	Track: ( Width:0.305mm Length:179.63mm)						
+16	UnRoutedNet	310441: Track	Dead Copper - Net Not Assigned.	-5551,78	4104	Top Layer	track		Top Layer	-5551,78	4104	Track: ( Width:0.305mm Length:0.7mm)						
+16	UnRoutedNet	310479: Track	Dead Copper - Net Not Assigned.	-45,59	-1700,899	Top Layer	track		Top Layer	-45,59	-1700,899	Track: ( Width:0.305mm Length:1.454mm)						
+16	UnRoutedNet	310459: Track	Dead Copper - Net Not Assigned.	-45,59	-1700,899	Top Layer	track		Top Layer	-45,59	-1700,899	Track: ( Width:0.305mm Length:1.454mm)						
+16	UnRoutedNet	310489: Track	Dead Copper - Net Not Assigned.	38,28	-1781,354	Top Layer	track		Top Layer	38,28	-1781,354	Track: ( Width:0.305mm Length:9.087mm)						
+16	UnRoutedNet	310469: Track	Dead Copper - Net Not Assigned.	38,28	-1781,354	Top Layer	track		Top Layer	38,28	-1781,354	Track: ( Width:0.305mm Length:9.087mm)						
+16	UnRoutedNet	310463: Track	Dead Copper - Net Not Assigned.	117,02	-1713,199	Top Layer	track		Top Layer	117,02	-1713,199	Track: ( Width:0.305mm Length:4.049mm)						
+16	UnRoutedNet	310483: Track	Dead Copper - Net Not Assigned.	117,02	-1713,199	Top Layer	track		Top Layer	117,02	-1713,199	Track: ( Width:0.305mm Length:4.049mm)						
+16	UnRoutedNet	310481: Track	Dead Copper - Net Not Assigned.	117,02	-1688,593	Top Layer	track		Top Layer	117,02	-1688,593	Track: ( Width:0.305mm Length:4.049mm)						
+16	UnRoutedNet	310461: Track	Dead Copper - Net Not Assigned.	117,02	-1688,593	Top Layer	track		Top Layer	117,02	-1688,593	Track: ( Width:0.305mm Length:4.049mm)						
+16	UnRoutedNet	310467: Track	Dead Copper - Net Not Assigned.	60,785	-1700,899	Top Layer	track		Top Layer	60,785	-1700,899	Track: ( Width:0.305mm Length:1.143mm)						
+16	UnRoutedNet	310487: Track	Dead Copper - Net Not Assigned.	60,785	-1700,899	Top Layer	track		Top Layer	60,785	-1700,899	Track: ( Width:0.305mm Length:1.143mm)						
+16	UnRoutedNet	310495: Track	Dead Copper - Net Not Assigned.	38,16	-2063,669	Top Layer	track		Top Layer	38,16	-2063,669	Track: ( Width:0.305mm Length:0.257mm)						
+16	UnRoutedNet	310449: Track	Dead Copper - Net Not Assigned.	10,595	-2081,697	Top Layer	track		Top Layer	10,595	-2081,697	Track: ( Width:0.305mm Length:1.548mm)						
+16	UnRoutedNet	310445: Track	Dead Copper - Net Not Assigned.	10,595	-2045,64	Top Layer	track		Top Layer	10,595	-2045,64	Track: ( Width:0.305mm Length:1.548mm)						
+16	UnRoutedNet	310491: Track	Dead Copper - Net Not Assigned.	-16,97	-1768,354	Top Layer	track		Top Layer	-16,97	-1768,354	Track: ( Width:0.305mm Length:8.427mm)						
+16	UnRoutedNet	310471: Track	Dead Copper - Net Not Assigned.	-16,97	-1768,354	Top Layer	track		Top Layer	-16,97	-1768,354	Track: ( Width:0.305mm Length:8.427mm)						
+16	UnRoutedNet	310513: PolyRegion	Dead Copper - Net Not Assigned.	-775,4	-2022,27	Top Layer	region		Top Layer	-775,4	-2022,27	Region (0 hole(s)) TOP						
+16	UnRoutedNet	310511: PolyRegion	Dead Copper - Net Not Assigned.	-711,543	-1717,169	Top Layer	region		Top Layer	-711,543	-1717,169	Region (0 hole(s)) TOP						
+16	UnRoutedNet	310505: PolyRegion	Dead Copper - Net Not Assigned.	44,208	-1700,898	Top Layer	region		Top Layer	44,208	-1700,898	Region (0 hole(s)) TOP						
+16	UnRoutedNet	310503: PolyRegion	Dead Copper - Net Not Assigned.	-286,72	-2038,669	Top Layer	region		Top Layer	-286,72	-2038,669	Region (0 hole(s)) TOP						
+16	UnRoutedNet	310509: PolyRegion	Dead Copper - Net Not Assigned.	-286,72	-2088,669	Top Layer	region		Top Layer	-286,72	-2088,669	Region (0 hole(s)) TOP						
+16	UnRoutedNet	310507: PolyRegion	Dead Copper - Net Not Assigned.	-22,898	-1700,898	Top Layer	region		Top Layer	-22,898	-1700,898	Region (0 hole(s)) TOP						
+16	UnRoutedNet	310501: Poly	Dead Copper - Net Not Assigned.	-2875,209	1118,344	Mid Layer 5	polygon		Mid Layer 5	-2875,209	1118,344							
+16	UnRoutedNet	310499: Fill	Dead Copper - Net Not Assigned.	-61,024	471,949	Top Layer	fill		Top Layer	-61,024	471,949	Net: X-Size:1.7mm Y-Size:0.475mm						
+16	UnRoutedNet	310437: Arc	Dead Copper - Net Not Assigned.	-741,494	-1870,222	Top Layer	arc		Top Layer	-741,494	-1870,222	Net:  Radius:18.207mm Angle1:154.80 Angle2:181.57						
