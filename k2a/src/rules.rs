@@ -31,6 +31,8 @@ mod kind {
 struct Writer<'a> {
     doc: &'a mut Doc,
     n: usize,
+    /// Rule names so far: Altium wants each name once, so a repeated one gets "_2", "_3"...
+    names: std::collections::HashSet<String>,
 }
 
 impl Writer<'_> {
@@ -44,6 +46,14 @@ impl Writer<'_> {
         priority: usize,
         f: impl FnOnce(&mut Props),
     ) {
+        let mut unique = name.to_string();
+        let mut k2 = 2;
+        while self.names.contains(&unique) {
+            unique = format!("{name}_{k2}");
+            k2 += 1;
+        }
+        self.names.insert(unique.clone());
+        let name = unique;
         let mut p = Props::new();
         p.bool("SELECTION", false)
             .set("LAYER", "UNKNOWN")
@@ -63,7 +73,7 @@ impl Writer<'_> {
         p.set("LAYERKIND", "SameLayer")
             .set("SCOPE1EXPRESSION", scope1)
             .set("SCOPE2EXPRESSION", scope2);
-        p.set("NAME", name)
+        p.set("NAME", name.as_str())
             .bool("ENABLED", true)
             .num("PRIORITY", priority)
             .set("COMMENT", "");
@@ -95,11 +105,103 @@ fn scope_class(name: &str) -> String {
     format!("InNetClass('{}')", quote(name))
 }
 
-/// The polygon itself, as a Polygon Connect rule's second scope must name it. InNamedPolygon
-/// matches only the copper a polygon has poured, so a connect rule scoped with it never reaches
-/// the pour being built and Altium falls back to the board-wide rule
-fn scope_polygon(name: &str) -> String {
-    format!("IsPolygon And (Name = '{}')", quote(name))
+/// The longest scope written for a list of polygons. Altium's own KiCad importer writes a
+/// polygon clearance scope of 1265 characters (36 `InNamedPolygon` terms, jetson-nano-baseboard
+/// imported and saved by Altium Designer), the longest in the native files at hand; a list is
+/// kept well under that and split over several rules beyond it
+const MAX_SCOPE: usize = 1000;
+
+/// Terms joined with " Or ", in as few scopes as keep each within MAX_SCOPE. `wrap` makes the
+/// scope of the joined terms and their number
+fn or_scopes(terms: &[String], wrap: impl Fn(&str, usize) -> String) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut part: Vec<&str> = Vec::new();
+    for t in terms {
+        part.push(t);
+        if part.len() > 1 && wrap(&part.join(" Or "), part.len()).len() > MAX_SCOPE {
+            part.pop();
+            out.push(wrap(&part.join(" Or "), part.len()));
+            part = vec![t];
+        }
+    }
+    if !part.is_empty() {
+        out.push(wrap(&part.join(" Or "), part.len()));
+    }
+    out
+}
+
+/// Polygons themselves, as a Polygon Connect rule's second scope must name them, in one or more
+/// scopes. InNamedPolygon matches only the copper a polygon has poured, so a connect rule scoped
+/// with it never reaches the pour being built and Altium falls back to the board-wide rule.
+/// Altium's queries put each comparison in brackets of its own when they are combined
+fn scope_polygons(names: &[&str]) -> Vec<String> {
+    let terms: Vec<String> = names
+        .iter()
+        .map(|n| format!("(Name = '{}')", quote(n)))
+        .collect();
+    or_scopes(&terms, |s, n| {
+        if n == 1 {
+            format!("IsPolygon And {s}")
+        } else {
+            format!("IsPolygon And ({s})")
+        }
+    })
+}
+
+/// A length for a rule's name: "0.5mm"
+fn mm_name(nm: Nm) -> String {
+    let s = format!("{:.6}", nm as f64 / 1e6);
+    format!("{}mm", s.trim_end_matches('0').trim_end_matches('.'))
+}
+
+/// How a polygon joins copper, as a rule writes it
+#[derive(Clone, PartialEq)]
+enum Style {
+    Direct,
+    NoConnect,
+    /// Spoke width, air gap, and whether the spokes run diagonally
+    Relief(Nm, Nm, bool),
+}
+
+impl Style {
+    /// For the rule's name: "Direct", "Relief_0.5mm_0.5mm" (spoke width, then air gap)
+    fn name(&self) -> String {
+        match self {
+            Style::Direct => "Direct".into(),
+            Style::NoConnect => "NoConnect".into(),
+            Style::Relief(w, g, _) => format!("Relief_{}_{}", mm_name(*w), mm_name(*g)),
+        }
+    }
+
+    fn write(&self, p: &mut Props) {
+        match self {
+            Style::Direct => {
+                p.set("CONNECTSTYLE", "Direct");
+            }
+            Style::NoConnect => {
+                p.set("CONNECTSTYLE", "NoConnect");
+            }
+            Style::Relief(w, g, diagonal) => {
+                p.set("CONNECTSTYLE", "Relief")
+                    .set("RELIEFCONDUCTORWIDTH", mil(*w));
+                p.set("AIRGAPWIDTH", mil(*g)).num("RELIEFENTRIES", 4).set(
+                    "POLYGONRELIEFANGLE",
+                    if *diagonal { "45 Angle" } else { "90 Angle" },
+                );
+            }
+        }
+    }
+}
+
+/// Polygons that share a Polygon Connect rule: its first scope and style, and the polygons, in
+/// the order they first come
+type ConnectGroups<'a> = Vec<((String, Style), Vec<&'a str>)>;
+
+fn add_to_group<'a>(groups: &mut ConnectGroups<'a>, key: (String, Style), name: &'a str) {
+    match groups.iter_mut().find(|(k, _)| *k == key) {
+        Some((_, names)) => names.push(name),
+        None => groups.push((key, vec![name])),
+    }
 }
 
 /// Whether KiCad runs a pad's thermal spokes diagonally: Altium's relief has only two angles,
@@ -245,7 +347,11 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
         doc.storage("Classes6").push(&p.encode());
     }
 
-    let mut w = Writer { doc, n: 0 };
+    let mut w = Writer {
+        doc,
+        n: 0,
+        names: Default::default(),
+    };
     let last = classes.len() + 1;
 
     // Clearance: per class first, the board-wide one last
@@ -255,22 +361,33 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
         .unwrap_or(200_000);
     // Polygon clearance where a zone asks for more than the board does. These come first: Altium
     // takes only the first rule that matches a pair, and a class rule or the board-wide one
-    // ahead of them would leave the pour at the smaller gap
-    let mut prio = 1;
+    // ahead of them would leave the pour at the smaller gap.
+    // One rule per gap for all the polygons that ask for it (#34), the widest first: between two
+    // such polygons the wider of their gaps holds, as in KiCad, and as Altium's own KiCad
+    // importer orders them
+    let mut by_gap: std::collections::BTreeMap<Nm, Vec<String>> = Default::default();
     for (zi, z) in b.zones.iter().enumerate() {
         if z.keepout || z.clearance <= base_clear {
             continue;
         }
         for name in polygons.get(zi).into_iter().flatten() {
+            by_gap
+                .entry(z.clearance)
+                .or_default()
+                .push(format!("InNamedPolygon('{}')", quote(name)));
+        }
+    }
+    let mut prio = 1;
+    for (&g, terms) in by_gap.iter().rev() {
+        for scope in or_scopes(terms, |s, _| s.to_string()) {
             w.rule(
                 kind::CLEARANCE,
-                &format!("Clearance_{name}"),
-                &format!("InNamedPolygon('{}')", quote(name)),
+                &format!("Clearance_Polygons_{}", mm_name(g)),
+                &scope,
                 "All",
                 prio,
                 |p| {
-                    p.set("GAP", gap(z.clearance))
-                        .set("GENERICCLEARANCE", gap(z.clearance));
+                    p.set("GAP", gap(g)).set("GENERICCLEARANCE", gap(g));
                 },
             );
             prio += 1;
@@ -579,96 +696,79 @@ pub fn write(doc: &mut Doc, b: &Board, project: Option<&Project>, polygons: &[Ve
         1,
         direct,
     );
-    // Then pads, each zone as KiCad set it
-    let mut prio = 2;
+    // Then pads, each zone as KiCad set it, in three rounds so each polygon keeps its rules in
+    // order: surface pads of "thru_hole_only" zones, then pads KiCad joins with diagonal spokes,
+    // then the zone's own style. Polygons that share a rule share one (#34); a rule's second
+    // scope names only its own polygons, so the order between rules of a round does not matter
+    let mut rounds: [ConnectGroups; 3] = Default::default();
     for (zi, z) in b.zones.iter().enumerate() {
         if z.keepout {
             continue;
         }
-        for name in polygons.get(zi).into_iter().flatten() {
-            let poly = scope_polygon(name);
-            let relief_at = |angle: &'static str| {
-                move |p: &mut Props| {
-                    p.set("CONNECTSTYLE", "Relief")
-                        .set("RELIEFCONDUCTORWIDTH", mil(z.thermal_bridge));
-                    p.set("AIRGAPWIDTH", mil(z.thermal_gap))
-                        .num("RELIEFENTRIES", 4)
-                        .set("POLYGONRELIEFANGLE", angle);
-                }
-            };
-            let relief = relief_at("90 Angle");
-            let rule_name = format!("PolygonConnect_{name}");
-            // Pads KiCad joins with diagonal spokes (round pads, by default), ahead of the
-            // zone's own rule: spokes along the axes of a fine-pitch grid run into the
-            // neighbouring pads and Altium leaves the pad cut off (jetson's J18)
-            let diag = diagonal_pads(b, z);
-            let diagonal_rule = |w: &mut Writer, prio: &mut usize| {
-                if let Some(scope) = &diag {
-                    w.rule(
-                        kind::POLYGON_CONNECT,
-                        &format!("{rule_name}_45"),
-                        scope,
-                        &poly,
-                        *prio,
-                        relief_at("45 Angle"),
-                    );
-                    *prio += 1;
-                }
-            };
-            match z.connect.as_str() {
-                "solid" => w.rule(
-                    kind::POLYGON_CONNECT,
-                    &rule_name,
-                    "All",
-                    &poly,
-                    prio,
-                    direct,
-                ),
-                "none" => w.rule(
-                    kind::POLYGON_CONNECT,
-                    &rule_name,
-                    "IsPad",
-                    &poly,
-                    prio,
-                    |p| {
-                        p.set("CONNECTSTYLE", "NoConnect");
-                    },
-                ),
-                "thru_hole_only" => {
+        let names = polygons.get(zi).map(Vec::as_slice).unwrap_or_default();
+        if names.is_empty() {
+            continue;
+        }
+        let relief = |diagonal| Style::Relief(z.thermal_bridge, z.thermal_gap, diagonal);
+        let mut keys = [None, None, None];
+        match z.connect.as_str() {
+            "solid" => keys[2] = Some(("All".to_string(), Style::Direct)),
+            "none" => keys[2] = Some(("IsPad".to_string(), Style::NoConnect)),
+            connect => {
+                if connect == "thru_hole_only" {
                     // Surface pads solid, through-hole pads with thermals
-                    w.rule(
-                        kind::POLYGON_CONNECT,
-                        &format!("{rule_name}_SMD"),
-                        "IsPad And (HoleSize = 0)",
-                        &poly,
-                        prio,
-                        direct,
-                    );
-                    prio += 1;
-                    diagonal_rule(&mut w, &mut prio);
-                    w.rule(
-                        kind::POLYGON_CONNECT,
-                        &rule_name,
-                        "IsPad",
-                        &poly,
-                        prio,
-                        relief,
-                    );
+                    keys[0] = Some(("IsPad And (HoleSize = 0)".to_string(), Style::Direct));
                 }
-                _ => {
-                    diagonal_rule(&mut w, &mut prio);
-                    w.rule(
-                        kind::POLYGON_CONNECT,
-                        &rule_name,
-                        "IsPad",
-                        &poly,
-                        prio,
-                        relief,
-                    )
+                // Pads KiCad joins with diagonal spokes (round pads, by default), ahead of the
+                // zone's own rule: spokes along the axes of a fine-pitch grid run into the
+                // neighbouring pads and Altium leaves the pad cut off (jetson's J18). Grouped
+                // only with polygons whose list of such pads is the same
+                keys[1] = diagonal_pads(b, z).map(|scope| (scope, relief(true)));
+                keys[2] = Some(("IsPad".to_string(), relief(false)));
+            }
+        }
+        for (round, key) in rounds.iter_mut().zip(keys) {
+            if let Some(key) = key {
+                for name in names {
+                    add_to_group(round, key.clone(), name);
                 }
             }
-            prio += 1;
         }
+    }
+    // The zones' most common style, last, for every polygon: the others' own rules come ahead
+    // of it, so only the polygons that differ are named
+    let common = rounds[2]
+        .iter()
+        .enumerate()
+        .max_by_key(|(i, (_, names))| (names.len(), std::cmp::Reverse(*i)))
+        .map(|(i, _)| i);
+    let common = common.map(|i| rounds[2].remove(i));
+    let mut prio = 2;
+    for (round, suffix) in rounds.iter().zip(["_SMD", "_45", ""]) {
+        for ((scope1, connect), names) in round {
+            for scope2 in scope_polygons(names) {
+                w.rule(
+                    kind::POLYGON_CONNECT,
+                    &format!("PolygonConnect_{}{suffix}", connect.name()),
+                    scope1,
+                    &scope2,
+                    prio,
+                    |p| connect.write(p),
+                );
+                prio += 1;
+            }
+        }
+    }
+    if let Some(((scope1, connect), _)) = &common {
+        w.rule(
+            kind::POLYGON_CONNECT,
+            &format!("PolygonConnect_{}", connect.name()),
+            scope1,
+            "IsPolygon",
+            prio,
+            |p| connect.write(p),
+        );
+        prio += 1;
     }
     w.rule(
         kind::POLYGON_CONNECT,
@@ -768,9 +868,10 @@ mod tests {
         );
     }
 
-    #[test]
-    fn zone_rules_reach_their_polygons() {
-        let zone = |connect: &str, clearance| crate::kicad::Zone {
+    type Rules = Vec<(u16, std::collections::HashMap<String, String>)>;
+
+    fn zone(connect: &str, clearance: Nm) -> crate::kicad::Zone {
+        crate::kicad::Zone {
             net: 1,
             layers: vec!["F.Cu".into()],
             outline: Vec::new(),
@@ -787,7 +888,60 @@ mod tests {
             thermal_bridge: 300_000,
             min_thickness: 250_000,
             fills: Vec::new(),
+        }
+    }
+
+    /// Zones written with a Default class of 0.2 mm, each with the polygons named
+    fn zone_rules(zones: Vec<crate::kicad::Zone>, polys: &[&[&str]]) -> Rules {
+        let b = Board {
+            nets: vec!["".into(), "GND".into()],
+            zones,
+            ..Default::default()
         };
+        let p = crate::project::parse(
+            r#"{"net_settings": {"classes": [{"name": "Default", "clearance": 0.2}]}}"#,
+        )
+        .unwrap();
+        let polys: Vec<Vec<String>> = polys
+            .iter()
+            .map(|l| l.iter().map(|n| n.to_string()).collect())
+            .collect();
+        let mut doc = Doc::default();
+        write(&mut doc, &b, Some(&p), &polys);
+        rules(&doc)
+    }
+
+    /// The rule of a kind Altium applies first, by priority, to a polygon's copper (`scope`
+    /// "SCOPE1EXPRESSION": clearance) or to a pad joining it (`scope` "SCOPE2EXPRESSION":
+    /// Polygon Connect): the first whose scope is everything, any polygon or names this one
+    fn first_for<'a>(
+        r: &'a Rules,
+        k: (u16, &str),
+        scope: &str,
+        name: &str,
+    ) -> &'a std::collections::HashMap<String, String> {
+        let mut of_kind: Vec<_> = r
+            .iter()
+            .filter(|(id, _)| *id == k.0)
+            .map(|(_, kv)| kv)
+            .collect();
+        of_kind.sort_by_key(|kv| kv["PRIORITY"].parse::<usize>().unwrap());
+        of_kind
+            .into_iter()
+            .find(|kv| {
+                let s = &kv[scope];
+                let pad = scope == "SCOPE1EXPRESSION"
+                    || ["All", "IsPad"].contains(&kv["SCOPE1EXPRESSION"].as_str());
+                pad && (s == "All"
+                    || s == "IsPolygon"
+                    || s.contains(&format!("InNamedPolygon('{name}')"))
+                    || s.contains(&format!("(Name = '{name}')")))
+            })
+            .unwrap_or_else(|| panic!("no rule for {name}"))
+    }
+
+    #[test]
+    fn zone_rules_reach_their_polygons() {
         let b = Board {
             nets: vec!["".into(), "GND".into()],
             zones: vec![zone("solid", 500_000), zone("thru_hole_only", 0)],
@@ -819,7 +973,7 @@ mod tests {
         let s = |a: &str, b: &str, p: &str, c: &str| (a.into(), b.into(), p.into(), c.into());
         // The zone's own clearance ahead of the class and the board
         assert_eq!(
-            get("Clearance_Polygon 0"),
+            get("Clearance_Polygons_0.5mm"),
             s("InNamedPolygon('Polygon 0')", "All", "1", "")
         );
         assert_eq!(get("Clearance_pwr").2, "2");
@@ -830,23 +984,213 @@ mod tests {
             s("IsVia", "IsPolygon", "1", "Direct")
         );
         assert_eq!(
-            get("PolygonConnect_Polygon 0"),
-            s("All", "IsPolygon And (Name = 'Polygon 0')", "2", "Direct")
-        );
-        assert_eq!(
-            get("PolygonConnect_Polygon 1_SMD"),
+            get("PolygonConnect_Direct_SMD"),
             s(
                 "IsPad And (HoleSize = 0)",
                 "IsPolygon And (Name = 'Polygon 1')",
-                "3",
+                "2",
                 "Direct"
             )
         );
         assert_eq!(
-            get("PolygonConnect_Polygon 1"),
-            s("IsPad", "IsPolygon And (Name = 'Polygon 1')", "4", "Relief")
+            get("PolygonConnect_Relief_0.3mm_0.25mm"),
+            s("IsPad", "IsPolygon And (Name = 'Polygon 1')", "3", "Relief")
+        );
+        // The most common style (a tie: the first zone's) for the polygons not named
+        assert_eq!(
+            get("PolygonConnect_Direct"),
+            s("All", "IsPolygon", "4", "Direct")
         );
         assert_eq!(get("PolygonConnect").2, "5");
+    }
+
+    /// One rule per setting, not per polygon (#34): a zone on two layers and another zone like
+    /// it share their rules, a zone that differs gets its own, and every polygon still meets its
+    /// own zone's rule first
+    #[test]
+    fn polygons_share_rules_by_setting() {
+        let mut two_layers = zone("thermal", 500_000);
+        two_layers.layers = vec!["F.Cu".into(), "B.Cu".into()];
+        let mut wide = zone("thermal", 800_000);
+        wide.thermal_gap = 500_000;
+        let mut keepout = zone("thermal", 900_000);
+        keepout.keepout = true;
+        let r = zone_rules(
+            vec![
+                two_layers,
+                zone("thermal", 500_000),
+                wide,
+                zone("solid", 100_000),
+                keepout,
+                zone("none", 500_000),
+            ],
+            &[
+                &["Polygon 0", "Polygon 1"],
+                &["Polygon 2"],
+                &["Polygon 3"],
+                &["Polygon 4"],
+                &[],
+                &["Polygon 5"],
+            ],
+        );
+        let list = |k: (u16, &str)| -> Vec<(String, String, String)> {
+            let mut v: Vec<_> = r
+                .iter()
+                .filter(|(id, _)| *id == k.0)
+                .map(|(_, kv)| {
+                    (
+                        kv["PRIORITY"].clone(),
+                        kv["NAME"].clone(),
+                        kv["SCOPE1EXPRESSION"].clone() + " / " + &kv["SCOPE2EXPRESSION"],
+                    )
+                })
+                .collect();
+            v.sort_by_key(|(p, _, _)| p.parse::<usize>().unwrap());
+            v
+        };
+        let s = |p: &str, n: &str, sc: &str| (p.to_string(), n.to_string(), sc.to_string());
+        // The widest gap first; the solid zone's 0.1 mm is under the board's and needs none
+        assert_eq!(
+            list(kind::CLEARANCE),
+            vec![
+                s(
+                    "1",
+                    "Clearance_Polygons_0.8mm",
+                    "InNamedPolygon('Polygon 3') / All"
+                ),
+                s(
+                    "2",
+                    "Clearance_Polygons_0.5mm",
+                    "InNamedPolygon('Polygon 0') Or InNamedPolygon('Polygon 1') \
+                     Or InNamedPolygon('Polygon 2') Or InNamedPolygon('Polygon 5') / All"
+                ),
+                s("3", "Clearance", "All / All"),
+            ]
+        );
+        assert_eq!(
+            list(kind::POLYGON_CONNECT),
+            vec![
+                s("1", "PolygonConnect_Vias", "IsVia / IsPolygon"),
+                s(
+                    "2",
+                    "PolygonConnect_Relief_0.3mm_0.5mm",
+                    "IsPad / IsPolygon And (Name = 'Polygon 3')"
+                ),
+                s(
+                    "3",
+                    "PolygonConnect_Direct",
+                    "All / IsPolygon And (Name = 'Polygon 4')"
+                ),
+                s(
+                    "4",
+                    "PolygonConnect_NoConnect",
+                    "IsPad / IsPolygon And (Name = 'Polygon 5')"
+                ),
+                s(
+                    "5",
+                    "PolygonConnect_Relief_0.3mm_0.25mm",
+                    "IsPad / IsPolygon"
+                ),
+                s("6", "PolygonConnect", "All / All"),
+            ]
+        );
+        // Each polygon as its zone has it
+        let clear = |n: &str| first_for(&r, kind::CLEARANCE, "SCOPE1EXPRESSION", n)["GAP"].clone();
+        for n in ["Polygon 0", "Polygon 1", "Polygon 2", "Polygon 5"] {
+            assert_eq!(clear(n), gap(500_000), "{n}");
+        }
+        assert_eq!(clear("Polygon 3"), gap(800_000));
+        assert_eq!(clear("Polygon 4"), gap(200_000));
+        let connect = |n: &str| {
+            let kv = first_for(&r, kind::POLYGON_CONNECT, "SCOPE2EXPRESSION", n);
+            (
+                kv["CONNECTSTYLE"].clone(),
+                kv.get("AIRGAPWIDTH").cloned().unwrap_or_default(),
+            )
+        };
+        let relief = |g| ("Relief".to_string(), mil(g));
+        for n in ["Polygon 0", "Polygon 1", "Polygon 2"] {
+            assert_eq!(connect(n), relief(250_000), "{n}");
+        }
+        assert_eq!(connect("Polygon 3"), relief(500_000));
+        assert_eq!(connect("Polygon 4"), ("Direct".into(), String::new()));
+        assert_eq!(connect("Polygon 5"), ("NoConnect".into(), String::new()));
+    }
+
+    /// A list too long for one scope goes over several rules, each name once
+    #[test]
+    fn long_polygon_lists_split() {
+        let mut zones = Vec::new();
+        let mut names = Vec::new();
+        // 150 solid zones, the common style, and 100 that join no pads, all at 0.5 mm
+        for i in 0..250 {
+            zones.push(zone(if i < 150 { "solid" } else { "none" }, 500_000));
+            names.push(format!("Polygon {i}"));
+        }
+        let polys: Vec<[&str; 1]> = names.iter().map(|n| [n.as_str()]).collect();
+        let polys: Vec<&[&str]> = polys.iter().map(|p| p.as_slice()).collect();
+        let r = zone_rules(zones, &polys);
+        let named = |prefix: &str, scope: &str| -> Vec<(String, String, usize)> {
+            let mut v: Vec<_> = r
+                .iter()
+                .filter(|(_, kv)| kv["NAME"].starts_with(prefix))
+                .map(|(_, kv)| {
+                    (
+                        kv["NAME"].clone(),
+                        kv[scope].clone(),
+                        kv["PRIORITY"].parse::<usize>().unwrap(),
+                    )
+                })
+                .collect();
+            v.sort_by_key(|x| x.2);
+            v
+        };
+        let clear = named("Clearance_Polygons_0.5mm", "SCOPE1EXPRESSION");
+        let none = named("PolygonConnect_NoConnect", "SCOPE2EXPRESSION");
+        for (list, of_each) in [(&clear, 250), (&none, 100)] {
+            assert!(list.len() > 1);
+            let mut seen = Vec::new();
+            for (i, (name, scope, prio)) in list.iter().enumerate() {
+                assert!(scope.len() <= MAX_SCOPE, "{name}: {}", scope.len());
+                assert_eq!(*prio, list[0].2 + i, "{name}");
+                seen.extend(
+                    scope
+                        .split('\'')
+                        .filter(|t| t.starts_with("Polygon "))
+                        .map(String::from),
+                );
+            }
+            seen.sort();
+            seen.dedup();
+            assert_eq!(seen.len(), of_each);
+        }
+        // Names are unique: the first one plain, then numbered
+        assert_eq!(clear[0].0, "Clearance_Polygons_0.5mm");
+        assert_eq!(clear[1].0, "Clearance_Polygons_0.5mm_2");
+        let mut all: Vec<&String> = r.iter().map(|(_, kv)| &kv["NAME"]).collect();
+        let n = all.len();
+        all.sort();
+        all.dedup();
+        assert_eq!(all.len(), n);
+        // A split rule still names each polygon with brackets of its own
+        assert!(none[0]
+            .1
+            .starts_with("IsPolygon And ((Name = 'Polygon 150') Or (Name = "));
+        // all of them ahead of the board-wide rules
+        let prio = |name: &str| {
+            r.iter().find(|(_, kv)| kv["NAME"] == name).unwrap().1["PRIORITY"]
+                .parse::<usize>()
+                .unwrap()
+        };
+        assert_eq!(prio("Clearance"), clear.last().unwrap().2 + 1);
+        assert!(none.last().unwrap().2 < prio("PolygonConnect_Direct"));
+        assert_eq!(
+            r.iter()
+                .find(|(_, kv)| kv["NAME"] == "PolygonConnect_Direct")
+                .unwrap()
+                .1["SCOPE2EXPRESSION"],
+            "IsPolygon"
+        );
     }
 
     /// Round pads get KiCad's 45 degree spokes, the others stay along the pad's axes
@@ -863,11 +1207,16 @@ mod tests {
                 pads.join(" ")
             )
         };
+        // Two zones alike on A, and one on B
+        let zone_a = r#"(zone (net 1) (net_name "A") (layer "F.Cu") (connect_pads (clearance 0.1))
+                  (fill yes (thermal_gap 0.5) (thermal_bridge_width 0.5))
+                  (polygon (pts (xy 0 0) (xy 9 0) (xy 9 9))))"#;
         let src = format!(
             r#"(kicad_pcb (version 20240108) (layers (0 "F.Cu" signal) (31 "B.Cu" signal))
                 (net 0 "") (net 1 "A") (net 2 "B")
                 {} {} {} {}
-                (zone (net 1) (net_name "A") (layer "F.Cu") (connect_pads (clearance 0.1))
+                {zone_a} {zone_a}
+                (zone (net 2) (net_name "B") (layer "F.Cu") (connect_pads (clearance 0.1))
                   (fill yes (thermal_gap 0.5) (thermal_bridge_width 0.5))
                   (polygon (pts (xy 0 0) (xy 9 0) (xy 9 9)))))"#,
             // every pad of U1 on A is round: the part is named whole
@@ -894,23 +1243,47 @@ mod tests {
         );
         let b = crate::kicad::read(&src).unwrap();
         let mut doc = Doc::default();
-        write(&mut doc, &b, None, &[vec!["Polygon 0".to_string()]]);
+        let polys: Vec<Vec<String>> = (0..3).map(|i| vec![format!("Polygon {i}")]).collect();
+        write(&mut doc, &b, None, &polys);
         let r = rules(&doc);
         let get = |name: &str| {
             r.iter()
                 .find(|(_, kv)| kv["NAME"] == name)
                 .map(|(_, kv)| kv.clone())
+                .unwrap_or_else(|| panic!("{name}"))
         };
-        let diag = get("PolygonConnect_Polygon 0_45").unwrap();
+        let prio = |kv: &std::collections::HashMap<String, String>| {
+            kv["PRIORITY"].parse::<usize>().unwrap()
+        };
+        // A's two polygons share one rule: their zones list the same pads
+        let diag = get("PolygonConnect_Relief_0.5mm_0.5mm_45");
         assert_eq!(
             diag["SCOPE1EXPRESSION"],
             "IsPad And (InComponent('U1') Or (Name = 'U2-1') Or (Name = 'U2-4'))"
         );
+        assert_eq!(
+            diag["SCOPE2EXPRESSION"],
+            "IsPolygon And ((Name = 'Polygon 0') Or (Name = 'Polygon 1'))"
+        );
         assert_eq!(diag["POLYGONRELIEFANGLE"], "45 Angle");
         assert_eq!(diag["RELIEFCONDUCTORWIDTH"], "19.685mil");
-        let zone = get("PolygonConnect_Polygon 0").unwrap();
+        // B's pads differ: a rule of its own
+        let diag_b = get("PolygonConnect_Relief_0.5mm_0.5mm_45_2");
+        assert_eq!(
+            (
+                diag_b["SCOPE1EXPRESSION"].as_str(),
+                diag_b["SCOPE2EXPRESSION"].as_str()
+            ),
+            (
+                "IsPad And (InComponent('U4'))",
+                "IsPolygon And (Name = 'Polygon 2')"
+            )
+        );
+        // The zones' own style, the same for all three, after them
+        let zone = get("PolygonConnect_Relief_0.5mm_0.5mm");
         assert_eq!(zone["POLYGONRELIEFANGLE"], "90 Angle");
-        assert!(diag["PRIORITY"] < zone["PRIORITY"]);
+        assert_eq!(zone["SCOPE2EXPRESSION"], "IsPolygon");
+        assert!(prio(&diag) < prio(&zone) && prio(&diag_b) < prio(&zone));
     }
 
     /// The annular ring of vias and plated pads only; dangling copper checked only where KiCad
