@@ -10,6 +10,52 @@ fn kicad_cli() -> Option<PathBuf> {
     std::env::var_os("KICAD_CLI").map(PathBuf::from)
 }
 
+// KiCad creates project-local state even for DRC. Keep it out of tests/data.
+fn fixture_drc(name: &str) -> Option<serde_json::Value> {
+    fixture_drc_with(name, name, |board| board)
+}
+
+fn fixture_drc_with(
+    name: &str,
+    run: &str,
+    edit: impl FnOnce(String) -> String,
+) -> Option<serde_json::Value> {
+    let cli = kicad_cli()?;
+    let about = Command::new(&cli)
+        .args(["version", "--format", "about"])
+        .output()
+        .unwrap();
+    assert!(about.status.success(), "{about:?}");
+    if !String::from_utf8_lossy(&about.stdout).contains("pcbferry") {
+        eprintln!("skipped {name}: KICAD_CLI is not pcbferry's engine");
+        return None;
+    }
+    let dir = std::env::temp_dir().join(format!("k2a-{}-{run}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("tests/data/{name}.kicad_pcb"));
+    let board = edit(std::fs::read_to_string(src).unwrap());
+    std::fs::write(dir.join("board.kicad_pcb"), board).unwrap();
+    let out = Command::new(cli)
+        .current_dir(&dir)
+        .args([
+            "pcb",
+            "drc",
+            "--all-track-errors",
+            "--format",
+            "json",
+            "--severity-all",
+            "-o",
+            "drc.json",
+            "board.kicad_pcb",
+        ])
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{out:?}");
+    let report = serde_json::from_slice(&std::fs::read(dir.join("drc.json")).unwrap()).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+    Some(report)
+}
+
 fn demo(rel: &str) -> Option<PathBuf> {
     let p = Path::new(&std::env::var_os("KICAD_DEMOS")?).join(rel);
     p.exists().then_some(p)
@@ -221,39 +267,23 @@ fn arc_into_rectangular_pad_connects() {
 /// reports both unconnected.
 #[test]
 fn touching_copper_connects() {
-    let Some(cli) = kicad_cli() else {
-        eprintln!("skipped: set KICAD_CLI");
+    let Some(report) = fixture_drc("touching-copper") else {
         return;
     };
-    let about = Command::new(&cli)
-        .args(["version", "--format", "about"])
-        .output()
-        .expect("kicad-cli");
-    if !String::from_utf8_lossy(&about.stdout).contains("pcbferry") {
-        eprintln!("skipped: KICAD_CLI is not pcbferry's engine");
-        return;
-    }
-    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/touching-copper.kicad_pcb");
-    let dir = std::env::temp_dir().join(format!("k2a-{}-touching-copper", std::process::id()));
-    std::fs::create_dir_all(&dir).unwrap();
-    let drc = dir.join("drc.json");
-    let out = Command::new(&cli)
-        .args(["pcb", "drc", "--format", "json", "--severity-all", "-o"])
-        .arg(&drc)
-        .arg(&src)
-        .output()
-        .expect("kicad-cli");
-    assert!(
-        out.status.success(),
-        "pcb drc failed: {}",
-        String::from_utf8_lossy(&out.stderr)
-    );
-    let report: serde_json::Value =
-        serde_json::from_str(&std::fs::read_to_string(&drc).unwrap()).unwrap();
-    let _ = std::fs::remove_dir_all(&dir);
 
     let unconnected = report["unconnected_items"].as_array().unwrap();
     assert!(unconnected.is_empty(), "unconnected: {unconnected:#?}");
+}
+
+#[test]
+fn gap_beyond_contact_tolerance_stays_open() {
+    let Some(report) = fixture_drc_with("touching-copper", "gap-control", |board| {
+        assert!(board.contains("115.90002"));
+        board.replace("115.90002", "115.9002") // 200 nm, twice the tolerance
+    }) else {
+        return;
+    };
+    assert_eq!(report["unconnected_items"].as_array().unwrap().len(), 1);
 }
 
 /// Altium's copper without a net stays out of every net, as in Altium (patch 0030): a no-net
